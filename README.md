@@ -2,7 +2,7 @@
 
 سیستم مدیریت ارتباطات بین دانشجویان و اساتید با طراحی مدرن و کاربرپسند
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.2-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## ✨ ویژگی‌های اصلی
@@ -134,7 +134,7 @@ Samane Modares/
 
 ## 🔄 نسخه‌ها و تغییرات
 
-### Version 2.0.0 (نسخه فعلی)
+### Version 1.0.2 (نسخه فعلی)
 - ✨ بازطراحی کامل رابط کاربری
 - 📁 جداسازی CSS به فایل‌های ماژولار
 - 🎨 سیستم Design Tokens حرفه‌ای
