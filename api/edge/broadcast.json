@@ -1,0 +1,14 @@
+{
+  "pop": "ARVAN-EDGE",
+  "latencyMs": 12,
+  "recursionPercent": 99.4,
+  "cityDeathCount": 4182,
+  "announcement": "شهرداری اعلام کرده که وضعیت شهر کاملاً تحت کنترل است. زندگی زیباست.",
+  "stats": {
+    "mercyPercent": 64,
+    "lastShotPercent": 36,
+    "formatPercent": 52,
+    "loopPercent": 48,
+    "totalPlayers": 1248
+  }
+}

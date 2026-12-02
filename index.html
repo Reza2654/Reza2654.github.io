@@ -1,294 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="سامانه گزارش‌دهی دانشگاه تربیت مدرس - ارتباط موثر بین دانشجویان و اساتید">
-  <meta name="theme-color" content="#6366f1">
-  <title>سامانه گزارش‌دهی — دانشگاه تربیت مدرس</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/layout.css">
-</head>
-<body>
-  
-  <!-- Ambient Background -->
-  <div class="ambient-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>BEAUTIFUL ROT — پوسیدگی زیبا</title>
+    <meta
+      name="description"
+      content="BEAUTIFUL ROT — بازی سه‌بعدی داستانی و ترس روان‌شناختی روی پردازش لبه آروان‌کلاد"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-2qUYKfpR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CI6HSic1.js">
+    <link rel="modulepreload" crossorigin href="./assets/postfx-B7o7QOVd.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DCFTzfIE.css">
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="webgl-canvas"></canvas>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toast-container"></div>
+      <!-- Cinema letterbox & atmospheric overlays -->
+      <div id="letterbox-top" class="letterbox"></div>
+      <div id="letterbox-bottom" class="letterbox"></div>
+      <div id="damage-vignette"></div>
+      <div id="glitch-overlay"></div>
+      <div id="fade-curtain"></div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       AUTH PAGE
-       ═══════════════════════════════════════════════════════════════ -->
-  <div id="page-auth" class="page active" style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: var(--space-6);">
-    <div style="max-width: 440px; width: 100%; animation: fadeIn 0.5s ease;">
-      
-      <!-- Logo & Title -->
-      <div style="text-align: center; margin-bottom: var(--space-8);">
-        <div style="width: 88px; height: 88px; margin: 0 auto var(--space-4); background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 2px solid var(--glass-border); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: var(--shadow-lg);">
-          🎓
-        </div>
-        <h1 style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-extrabold); color: var(--text-primary); margin-bottom: var(--space-2); letter-spacing: -0.02em;">
-          سامانه گزارش‌دهی
-        </h1>
-        <p style="color: var(--text-secondary); font-size: var(--font-size-base);">
-          دانشگاه تربیت مدرس
-        </p>
+      <!-- Sniper / Aim / Inspection reticle -->
+      <div id="crosshair" class="hidden">
+        <span class="dot"></span>
+        <span class="ring"></span>
+      </div>
+      <div id="sniper-scope" class="hidden">
+        <div class="scope-vignette"></div>
+        <div class="scope-lines"></div>
+        <div class="scope-badge" dir="ltr">UNIT: MOHAMMAD ALI // TARGET LOCK</div>
       </div>
 
-      <!-- Login Card -->
-      <div id="auth-login-form" class="glass-card" style="animation: fadeIn 0.6s ease 0.1s backwards;">
-        <h2 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-6);">
-          ورود به سامانه
-        </h2>
-        
-        <form onsubmit="event.preventDefault(); login();">
-          <div class="form-group">
-            <label class="form-label" for="login-username">نام کاربری</label>
-            <input 
-              type="text" 
-              id="login-username" 
-              class="form-input" 
-              placeholder="نام کاربری خود را وارد کنید"
-              autocomplete="username"
-            >
+      <!-- Top HUD -->
+      <header id="hud-top" class="hidden">
+        <div class="hud-chapter-pill">
+          <div id="hud-chapter-code" dir="ltr">CHAPTER 01 — THE ROT</div>
+          <div id="hud-location">اتاق الیوت</div>
+        </div>
+        <div class="hud-objective-box">
+          <div class="obj-label">هدف فعلی</div>
+          <div id="hud-objective">بررسی اتاق و آماده شدن برای خروج</div>
+        </div>
+        <div class="hud-right-tools">
+          <div id="edge-telemetry-pill" dir="ltr" title="ArvanCloud Edge Telemetry">
+            <span class="pulse-dot"></span>
+            <span id="edge-node-label">EDGE // SYNC</span>
           </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="login-password">رمز عبور</label>
-            <input 
-              type="password" 
-              id="login-password" 
-              class="form-input" 
-              placeholder="رمز عبور خود را وارد کنید"
-              autocomplete="current-password"
-            >
-          </div>
-          
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">
-            ورود به سامانه
+          <button id="btn-journal" class="hud-icon-btn" title="پرونده و سرنخ‌ها (Tab)">
+            <span>پرونده</span>
+            <kbd>Tab</kbd>
           </button>
-        </form>
-        
-        <div class="divider"></div>
-        
-        <div style="text-align: center;">
-          <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">
-            حساب کاربری ندارید؟
-            <button onclick="showRegisterForm()" class="btn btn-ghost" style="display: inline-flex; padding: var(--space-1) var(--space-2); font-size: var(--font-size-sm);">
-              ثبت‌نام کنید
-            </button>
-          </p>
-        </div>
-      </div>
-
-      <!-- Register Card -->
-      <div id="auth-register-form" class="glass-card" style="display: none; animation: fadeIn 0.6s ease 0.1s backwards;">
-        <h2 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-6);">
-          ثبت‌نام دانشجو
-        </h2>
-        
-        <form onsubmit="event.preventDefault(); register();">
-          <div class="form-group">
-            <label class="form-label" for="register-fullname">نام و نام خانوادگی *</label>
-            <input 
-              type="text" 
-              id="register-fullname" 
-              class="form-input" 
-              placeholder="مثال: احمد رضایی"
-              autocomplete="name"
-              required
-            >
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="register-studentid">شماره دانشجویی *</label>
-            <input 
-              type="text" 
-              id="register-studentid" 
-              class="form-input" 
-              placeholder="9 رقم - مثال: 401234567"
-              autocomplete="off"
-              maxlength="9"
-              pattern="\d{9}"
-              required
-            >
-            <small style="color: var(--text-tertiary); font-size: var(--font-size-xs);">
-              این شماره به عنوان نام کاربری شما استفاده خواهد شد
-            </small>
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="register-email">ایمیل دانشگاهی *</label>
-            <input 
-              type="email" 
-              id="register-email" 
-              class="form-input" 
-              placeholder="example@modares.ac.ir"
-              autocomplete="email"
-              required
-            >
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="register-phone">شماره موبایل *</label>
-            <input 
-              type="tel" 
-              id="register-phone" 
-              class="form-input" 
-              placeholder="09123456789"
-              autocomplete="tel"
-              maxlength="11"
-              pattern="09\d{9}"
-              required
-            >
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="register-password">رمز عبور *</label>
-            <input 
-              type="password" 
-              id="register-password" 
-              class="form-input" 
-              placeholder="حداقل 6 کاراکتر"
-              autocomplete="new-password"
-              minlength="6"
-              required
-            >
-          </div>
-          
-          <div class="form-group">
-            <label class="form-label" for="register-confirm-password">تکرار رمز عبور *</label>
-            <input 
-              type="password" 
-              id="register-confirm-password" 
-              class="form-input" 
-              placeholder="رمز عبور را دوباره وارد کنید"
-              autocomplete="new-password"
-              minlength="6"
-              required
-            >
-          </div>
-          
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">
-            ثبت‌نام
+          <button id="btn-pause" class="hud-icon-btn" title="منو / تنظیمات (Esc)">
+            <span>منو</span>
+            <kbd>Esc</kbd>
           </button>
-        </form>
-        
-        <div class="divider"></div>
-        
-        <div style="text-align: center;">
-          <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">
-            قبلا ثبت‌نام کرده‌اید؟
-            <button onclick="showLoginForm()" class="btn btn-ghost" style="display: inline-flex; padding: var(--space-1) var(--space-2); font-size: var(--font-size-sm);">
-              وارد شوید
-            </button>
-          </p>
+        </div>
+      </header>
+
+      <!-- Status bars (Health / Stamina / Stealth) -->
+      <div id="hud-vitals" class="hidden">
+        <div id="stealth-eye" class="hidden">
+          <span class="eye-icon">◉</span>
+          <span id="stealth-label">پنهان</span>
+        </div>
+        <div class="vital-row" id="health-row">
+          <span class="vital-name">سلامت</span>
+          <div class="vital-track"><div id="health-fill" class="vital-fill health"></div></div>
+        </div>
+        <div class="vital-row" id="stamina-row">
+          <span class="vital-name">انرژی</span>
+          <div class="vital-track"><div id="stamina-fill" class="vital-fill stamina"></div></div>
+        </div>
+        <div id="inventory-strip"></div>
+      </div>
+
+      <!-- World interaction prompt -->
+      <div id="interact-prompt" class="hidden">
+        <span class="key-badge" id="interact-key">E</span>
+        <span id="interact-text">بررسی</span>
+      </div>
+
+      <!-- Subtitle / Dialogue Bar -->
+      <section id="dialogue-panel" class="hidden">
+        <div id="dialogue-meta">
+          <span id="dialogue-speaker">ELLIOT</span>
+          <span id="dialogue-tag" class="hidden" dir="ltr">RADIO</span>
+        </div>
+        <p id="dialogue-text"></p>
+        <div id="dialogue-choices" class="hidden"></div>
+        <div id="dialogue-hint">برای ادامه کلیک کنید یا <kbd>Space</kbd> بزنید</div>
+      </section>
+
+      <!-- Chapter Intro / Ending Title Card -->
+      <section id="title-card" class="hidden">
+        <div id="title-card-kicker" dir="ltr">CHAPTER 01</div>
+        <h2 id="title-card-main" dir="ltr">THE ROT</h2>
+        <p id="title-card-sub"></p>
+      </section>
+
+      <!-- Achievement Toast -->
+      <div id="achievement-toast" class="hidden">
+        <div class="ach-icon">◆</div>
+        <div class="ach-body">
+          <div class="ach-kicker" dir="ltr">ACHIEVEMENT UNLOCKED</div>
+          <div id="ach-title" dir="ltr">WELCOME HOME.</div>
         </div>
       </div>
-      
-      <!-- Theme Toggle -->
-      <div style="text-align: center; margin-top: var(--space-6);">
-        <button class="btn btn-ghost" onclick="toggleTheme()" style="gap: var(--space-2);">
-          <span style="font-size: var(--font-size-lg);">🌓</span>
-          <span>تغییر تم</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       DASHBOARD PAGE
-       ═══════════════════════════════════════════════════════════════ -->
-  <div id="page-dashboard" class="page" style="display: none;">
-    
-    <!-- Topbar -->
-    <div class="topbar">
-      <div class="topbar-logo">
-        <div class="topbar-logo-icon">🎓</div>
-        <span>سامانه گزارش‌دهی</span>
-      </div>
-      
-      <div class="topbar-spacer"></div>
-      
-      <div class="topbar-actions">
-        <button class="btn btn-ghost" onclick="toggleTheme()" style="width: 44px; height: 44px; padding: 0; font-size: var(--font-size-xl);">
-          🌓
-        </button>
-        
-        <div class="topbar-user">
-          <div class="topbar-user-info">
-            <div class="topbar-user-name" id="user-name">نام کاربر</div>
-            <div class="topbar-user-role" id="user-role">نقش</div>
+      <!-- Inspection Modal (Photos, Newspapers, Books, Registers) -->
+      <div id="inspect-modal" class="hidden">
+        <div class="inspect-backdrop"></div>
+        <div class="inspect-card">
+          <button id="inspect-close" class="inspect-close-btn">بستن ✕</button>
+          <div class="inspect-header">
+            <span id="inspect-type" dir="ltr">EVIDENCE</span>
+            <h3 id="inspect-title">روزنامه صبح</h3>
           </div>
-          <div class="avatar" id="user-avatar">ک</div>
+          <div id="inspect-visual" class="inspect-visual"></div>
+          <p id="inspect-caption"></p>
+          <div id="inspect-secret" class="inspect-secret hidden"></div>
         </div>
-        
-        <button class="btn btn-secondary" onclick="logout()">
-          خروج
-        </button>
       </div>
-    </div>
-    
-    <!-- Main Layout -->
-    <div class="layout-with-sidebar">
-      
-      <!-- Sidebar -->
-      <div class="sidebar">
-        <nav class="sidebar-nav">
-          <a class="sidebar-nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
-            <span class="sidebar-nav-icon">📊</span>
-            <span>داشبورد</span>
-          </a>
-          <a class="sidebar-nav-item" data-page="messages" onclick="showPage('messages')">
-            <span class="sidebar-nav-icon">💬</span>
-            <span>پیام‌ها</span>
-          </a>
-          <a class="sidebar-nav-item" data-page="profile" onclick="showPage('profile')">
-            <span class="sidebar-nav-icon">👤</span>
-            <span>پروفایل</span>
-          </a>
-          <a class="sidebar-nav-item" data-page="settings" onclick="showPage('settings')">
-            <span class="sidebar-nav-icon">⚙️</span>
-            <span>تنظیمات</span>
-          </a>
-        </nav>
-      </div>
-      
-      <!-- Main Content -->
-      <div class="main-content" id="dashboard-content">
-        <!-- Content will be dynamically rendered -->
-      </div>
-      
-    </div>
-  </div>
 
-  <!-- Scripts -->
-  <script src="js/app.js"></script>
-  
-  <style>
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
-</body>
+      <!-- Journal / Archive / Achievements Drawer -->
+      <div id="journal-modal" class="hidden">
+        <div class="modal-backdrop"></div>
+        <div class="journal-panel">
+          <div class="journal-header">
+            <h3>پرونده‌ی شهر و اسناد کشف‌شده</h3>
+            <button id="journal-close" class="inspect-close-btn">بستن ✕</button>
+          </div>
+          <div class="journal-tabs">
+            <button class="jtab active" data-tab="clues">سرنخ‌ها و مدارک</button>
+            <button class="jtab" data-tab="chars">وضعیت شخصیت‌ها</button>
+            <button class="jtab" data-tab="achievements">دستاوردها</button>
+            <button class="jtab" data-tab="edge">آمار لبه آروان</button>
+          </div>
+          <div id="journal-content" class="journal-content"></div>
+        </div>
+      </div>
+
+      <!-- Main Menu / Title Screen -->
+      <section id="main-menu">
+        <div class="menu-bg-vignette"></div>
+        <div class="menu-content">
+          <div class="menu-eyebrow" dir="ltr">A PSYCHOLOGICAL HORROR & DARK COMEDY NARRATIVE // POWERED BY ARVANCLOUD EDGE</div>
+          <h1 class="game-logo" dir="ltr">BEAUTIFUL <span>ROT</span></h1>
+          <p class="menu-tagline">«برخی چیزها هیچ‌وقت بهتر نمی‌شوند — فقط به آن‌ها عادت می‌کنیم.»</p>
+
+          <div class="menu-actions">
+            <button id="btn-continue" class="menu-btn primary hidden">ادامه داستان</button>
+            <button id="btn-new-game" class="menu-btn primary">شروع داستان از فصل اول</button>
+            <button id="btn-chapters" class="menu-btn">انتخاب فصل (Chapters 01–07)</button>
+            <button id="btn-settings" class="menu-btn">تنظیمات گرافیک و صدا</button>
+          </div>
+
+          <div id="chapter-select-grid" class="submenu-box hidden"></div>
+
+          <div id="settings-box" class="submenu-box hidden">
+            <div class="setting-row">
+              <label>کیفیت گرافیک سه‌بعدی:</label>
+              <select id="opt-quality">
+                <option value="ultra" selected>Ultra (PBR + Bloom + Shadows + Full Rain)</option>
+                <option value="high">High (PBR + Bloom + Balanced)</option>
+                <option value="medium">Medium (High FPS / Mobile)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>حساسیت دوربین:</label>
+              <input id="opt-sens" type="range" min="0.3" max="2.5" step="0.1" value="1.0" />
+            </div>
+            <div class="setting-row">
+              <label>صدای بازی و موسیقی:</label>
+              <input id="opt-volume" type="range" min="0" max="1" step="0.05" value="0.85" />
+            </div>
+            <div class="setting-row">
+              <label>دسترسی آزاد به همه فصل‌ها (حالت داوری):</label>
+              <input id="opt-unlock-all" type="checkbox" checked />
+            </div>
+          </div>
+
+          <div class="controls-legend">
+            <span><kbd>WASD</kbd> حرکت</span>
+            <span><kbd>Shift</kbd> دویدن</span>
+            <span><kbd>Space</kbd> پرش / ادامه دیالوگ</span>
+            <span><kbd>C</kbd> مخفی‌کاری</span>
+            <span><kbd>E</kbd> تعامل / بررسی</span>
+            <span><kbd>F</kbd> چراغ‌قوه</span>
+            <span><kbd>Tab</kbd> پرونده</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-menu" class="hidden">
+        <div class="pause-card">
+          <h2 dir="ltr">PAUSED // BEAUTIFUL ROT</h2>
+          <p id="pause-chapter-info"></p>
+          <div class="pause-actions">
+            <button id="btn-resume" class="menu-btn primary">بازگشت به بازی</button>
+            <button id="btn-restart-scene" class="menu-btn">شروع مجدد این فصل</button>
+            <button id="btn-to-menu" class="menu-btn">بازگشت به منوی اصلی</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading Screen -->
+      <section id="loading-screen" class="hidden">
+        <div class="loading-box">
+          <div class="loading-title" dir="ltr">BEAUTIFUL ROT</div>
+          <div id="loading-chapter-label">در حال بارگذاری مدل‌های سه‌بعدی و بافت‌های PBR...</div>
+          <div class="loading-bar-track"><div id="loading-bar-fill"></div></div>
+          <div id="loading-detail" dir="ltr">INITIALIZING RENDER PIPELINE</div>
+        </div>
+      </section>
+
+      <!-- Touch Controls for Mobile -->
+      <div id="touch-controls" class="hidden">
+        <div id="touch-stick-zone">
+          <div id="touch-stick-base"><div id="touch-stick-knob"></div></div>
+        </div>
+        <div id="touch-look-zone"></div>
+        <div id="touch-buttons">
+          <button id="tbtn-interact" class="tbtn">تعامل</button>
+          <button id="tbtn-sprint" class="tbtn">دویدن</button>
+          <button id="tbtn-crouch" class="tbtn">مخفی</button>
+          <button id="tbtn-jump" class="tbtn">پرش</button>
+          <button id="tbtn-flash" class="tbtn">نور</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
 </html>
