@@ -9,18 +9,33 @@
     <title>BEAUTIFUL ROT — پوسیدگی زیبا</title>
     <meta
       name="description"
-      content="BEAUTIFUL ROT — بازی سه‌بعدی داستانی و ترس روان‌شناختی روی پردازش لبه آروان‌کلاد"
+      content="BEAUTIFUL ROT (پوسیدگی زیبا) — بازی سه‌بعدی ۷ فصلی در ژانر ماجرایی، ترس روان‌شناختی و کمدی سیاه روی پردازش لبه آروان‌کلاد"
     />
+    <meta name="theme-color" content="#dc2626" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beautiful-rot.rezamahdirs-hats3.arvanedge.ir/" />
+    <meta property="og:title" content="BEAUTIFUL ROT — پوسیدگی زیبا | بازی سه‌بعدی داستانی" />
+    <meta
+      property="og:description"
+      content="۷ فصل ماجراجویی، ترس روان‌شناختی و طنز تلخ با گرافیک سه‌بعدی و تصمیم‌های سرنوشت‌ساز — اجراشده روی پردازش لبه آروان‌کلاد"
+    />
+    <meta property="og:image" content="https://beautiful-rot.rezamahdirs-hats3.arvanedge.ir/cover.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BEAUTIFUL ROT — پوسیدگی زیبا" />
+    <meta name="twitter:description" content="بازی سه‌بعدی ۷ فصلی ماجرایی و ترس روان‌شناختی روی مرورگر و موبایل" />
+    <meta name="twitter:image" content="https://beautiful-rot.rezamahdirs-hats3.arvanedge.ir/cover.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DSIsl6lc.js"></script>
+    <script type="module" crossorigin src="./assets/index-B6Kz_QB1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-core-DKFX2ULt.js">
     <link rel="modulepreload" crossorigin href="./assets/postfx-HhOrj7BS.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DRnhMNW4.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BuJVjbVN.css">
   </head>
   <body>
     <div id="game-root">
@@ -53,6 +68,10 @@
         <div class="hud-objective-box">
           <div class="obj-label">هدف فعلی</div>
           <div id="hud-objective">بررسی اتاق و آماده شدن برای خروج</div>
+          <div id="hud-waypoint" class="hidden">
+            <span id="wp-arrow" dir="ltr">↑</span>
+            <span id="wp-text">در حال یافتن مسیر...</span>
+          </div>
         </div>
         <div class="hud-right-tools">
           <div id="edge-telemetry-pill" dir="ltr" title="ArvanCloud Edge Telemetry">
@@ -166,6 +185,12 @@
             <button id="btn-new-game" class="menu-btn primary">شروع داستان از فصل اول</button>
             <button id="btn-chapters" class="menu-btn">انتخاب فصل (Chapters 01–07)</button>
             <button id="btn-settings" class="menu-btn">تنظیمات گرافیک و صدا</button>
+            <button id="btn-share-menu" class="menu-btn">ارسال لینک به دوستان 🔗</button>
+          </div>
+          <div id="menu-stats-bar" class="menu-stats-bar">
+            <span>بازیکنان شبکه لبه: <strong id="stat-players">1,248+</strong></span>
+            <span>دستاوردها: <strong id="stat-ach">0 / 9</strong></span>
+            <span>سرنخ‌ها: <strong id="stat-clues">0</strong></span>
           </div>
 
           <div id="chapter-select-grid" class="submenu-box hidden"></div>
@@ -227,6 +252,23 @@
           </div>
         </div>
       </section>
+
+      <!-- Ending Summary & Share Modal -->
+      <div id="ending-modal" class="hidden">
+        <div class="modal-backdrop"></div>
+        <div class="journal-panel ending-panel">
+          <div class="inspect-header">
+            <span dir="ltr">CHAPTER 07 COMPLETED // ARVANCLOUD EDGE</span>
+            <h3 id="ending-title">پایان فصل هفتم — BEAUTIFUL ROT</h3>
+          </div>
+          <p id="ending-summary-text"></p>
+          <div id="ending-stats-grid" class="ending-stats-grid"></div>
+          <div class="ending-actions">
+            <button id="btn-share-ending" class="menu-btn primary">اشتراک‌گذاری نتیجه و لینک بازی 🔗</button>
+            <button id="btn-ending-menu" class="menu-btn">بازگشت به منوی اصلی</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Loading Screen -->
       <section id="loading-screen" class="hidden">
