@@ -17,10 +17,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-2qUYKfpR.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-CI6HSic1.js">
-    <link rel="modulepreload" crossorigin href="./assets/postfx-B7o7QOVd.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DCFTzfIE.css">
+    <script type="module" crossorigin src="./assets/index-DSIsl6lc.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-DKFX2ULt.js">
+    <link rel="modulepreload" crossorigin href="./assets/postfx-HhOrj7BS.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DRnhMNW4.css">
   </head>
   <body>
     <div id="game-root">
@@ -193,6 +193,8 @@
             </div>
           </div>
 
+          <div class="menu-lag-hint">💡 اگر هنگام اجرای سه‌بعدی احساس لگ یا افت فریم داشتید، از «تنظیمات گرافیک و صدا» یا منوی Esc کیفیت گرافیک را پایین‌تر (High یا Medium) بیاورید.</div>
+
           <div class="controls-legend">
             <span><kbd>WASD</kbd> حرکت</span>
             <span><kbd>Shift</kbd> دویدن</span>
@@ -210,6 +212,14 @@
         <div class="pause-card">
           <h2 dir="ltr">PAUSED // BEAUTIFUL ROT</h2>
           <p id="pause-chapter-info"></p>
+          <div class="setting-row pause-quality-row">
+            <label for="pause-quality">کیفیت گرافیک (کاهش لگ):</label>
+            <select id="pause-quality">
+              <option value="ultra">Ultra</option>
+              <option value="high">High</option>
+              <option value="medium">Medium (روان‌ترین)</option>
+            </select>
+          </div>
           <div class="pause-actions">
             <button id="btn-resume" class="menu-btn primary">بازگشت به بازی</button>
             <button id="btn-restart-scene" class="menu-btn">شروع مجدد این فصل</button>
@@ -225,6 +235,7 @@
           <div id="loading-chapter-label">در حال بارگذاری مدل‌های سه‌بعدی و بافت‌های PBR...</div>
           <div class="loading-bar-track"><div id="loading-bar-fill"></div></div>
           <div id="loading-detail" dir="ltr">INITIALIZING RENDER PIPELINE</div>
+          <div id="loading-lag-tip">💡 نکته: اگر بازی در سیستم شما لگ داشت، در منوی تنظیمات (یا دکمه Esc) کیفیت گرافیک را روی High یا Medium قرار دهید.</div>
         </div>
       </section>
 
