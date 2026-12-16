@@ -3,92 +3,121 @@
 <head>
 <meta charset="utf-8">
 <title>مشق‌هام</title>
-<meta name="claude:search" content="برنامه‌ریز مشق مدرسه به فارسی با ظاهر گرم و کاغذی. هر روز می‌پرسد معلم‌ها کدام درس‌ها تکلیف داده‌اند، بعد تکلیف‌ها را به «امشب باید» و «وقت دارم» تقسیم می‌کند. شبیه یک دفتر برنامه‌ریزی با انیمیشن‌های نرم.">
+<meta name="claude:search" content="برنامه‌ریز مشق مدرسه به فارسی با ظاهر گرم و کاغذی. چند صفحه دارد: خانه با پرسش روزانه تکلیف، امتحان و کوییز با شمارش معکوس، آمار، افزونه‌های اختیاری مثل تایمر تمرکز و زیرکار، و تنظیمات برنامه کلاسی.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf9f5;--sf:#fff;--soft:#f0eee6;--bd:#e8e6dc;--tx:#141413;--mut:#5e5d59;--clay:#d97757;--cd:#a94a2b;--red:#b53333;--grn:#2f7d4f;--e:cubic-bezier(0,0,.2,1);
+:root{--bg:#faf9f5;--sf:#fff;--soft:#f0eee6;--bd:#e8e6dc;--tx:#141413;--mut:#5e5d59;--clay:#d97757;--cd:#a94a2b;--red:#b53333;--grn:#2f7d4f;
+--e:cubic-bezier(0,0,.2,1);--rc:24px;--rm:14px;--sh:0 14px 34px -22px rgba(20,20,19,.35);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--sf:#2b2a28;--soft:#34322f;--bd:#45433e;--tx:#f5f4ee;--mut:#b0aea5;--cd:#ec9b7e;--red:#ff9b8f;--grn:#7fd1a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1f1e1d;--sf:#2b2a28;--soft:#34322f;--bd:#45433e;--tx:#f5f4ee;--mut:#b0aea5;--cd:#ec9b7e;--red:#ff9b8f;--grn:#7fd1a0;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(640px 320px at 90% -60px,color-mix(in srgb,var(--clay) 16%,transparent),transparent),var(--bg);color:var(--tx);font:400 16px/1.75 Vazirmatn,Tahoma,sans-serif}
+::selection{background:var(--clay);color:#141413}
 main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
-h1,h2,.serif{font-family:Amiri,"Noto Naskh Arabic",Georgia,serif;font-weight:700;margin:0}
+h1,h2,h3,.serif{font-family:Amiri,Georgia,serif;font-weight:700;margin:0}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cd);outline-offset:2px}
-header{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+header{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
 .logo{width:44px;height:44px;color:var(--clay);animation:spin 1.4s var(--e) both}
 h1{font-size:46px;line-height:1.25;font-weight:400;animation:reveal .9s var(--e) .2s both}
 #dt{margin:0;color:var(--mut);font-size:14px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 14px 34px -22px rgba(20,20,19,.35);transition:transform .3s var(--e)}.card:hover{transform:translateY(-2px)}.an .card{animation:up .6s var(--e) both;animation-delay:calc(var(--i,0)*80ms)}
+nav{position:relative;display:flex;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:20px}
+nav a{position:relative;z-index:1;flex:1;text-align:center;min-height:44px;line-height:36px;padding:0 2px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;transition:color .3s}
+nav a[aria-current]{color:var(--tx)}
+#nv{position:absolute;top:4px;bottom:4px;left:var(--x,4px);width:var(--w,60px);background:var(--sf);border-radius:99px;box-shadow:0 2px 8px -3px rgba(20,20,19,.4);transition:left .45s var(--e),width .45s var(--e)}
+.pg{animation:fade .5s var(--e) both}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rc);padding:20px;margin-bottom:16px;box-shadow:var(--sh);transition:transform .3s var(--e)}
+.card:hover{transform:translateY(-2px)}
+.an .card{animation:up .6s var(--e) both;animation-delay:calc(var(--i,0)*80ms)}
 .card h2{font-size:26px;line-height:1.5;margin-bottom:4px}
 .mut{color:var(--mut);font-size:14px;margin:0}
-.btn{min-height:44px;border:0;border-radius:99px;padding:8px 22px;background:var(--tx);color:var(--bg);font-weight:600;cursor:pointer;transition:transform .15s var(--e),opacity .15s}
+.btn{min-height:44px;border:0;border-radius:99px;padding:8px 22px;background:var(--tx);color:var(--bg);font-weight:600;cursor:pointer;transition:transform .15s var(--e),box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(20,20,19,.5)}.btn:active{transform:scale(.96)}
-.btn.g{background:none;color:var(--tx);border:1px solid var(--bd)}
-.btn.c{background:var(--clay);color:#141413}
+.btn.g{background:none;color:var(--tx);border:1px solid var(--bd)}.btn.c{background:var(--clay);color:#141413}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}
+input,select{min-height:44px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--rm);padding:6px 14px;min-width:0;width:100%;color:var(--tx)}
+form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:0 10px;font-size:12px;color:var(--tx);line-height:1.8}
 /* check-in */
-.ci{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sf),var(--soft))}.ci::before{content:"";position:absolute;inset-inline-end:-50px;top:-50px;width:190px;height:190px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5L5 19' stroke='%23d97757' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");animation:turn 50s linear infinite}.ci>*{position:relative}
+.ci{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sf),var(--soft))}
+.ci::before{content:"";position:absolute;inset-inline-end:-50px;top:-50px;width:190px;height:190px;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5L5 19' stroke='%23d97757' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");animation:turn 50s linear infinite}
+.ci>*{position:relative}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.dots{display:flex;gap:2px}
-.dot{width:24px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots{display:flex;gap:2px}.dot{width:24px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dot i{width:9px;height:9px;border-radius:9px;background:var(--bd);transition:all .35s var(--e)}
 .dot.dn i{background:var(--clay)}.dot.on i{width:24px;background:var(--tx)}
 .step{animation:slide .4s var(--e) both}.step.still{animation:none}
 .subj{font-size:60px;line-height:1.35;font-weight:400;margin:2px 0 6px;animation:reveal .7s var(--e) both}.still .subj{animation:none}
 .ask{color:var(--mut);margin:0 0 4px}
 .yes{display:flex;gap:8px;margin-top:14px;animation:up .3s var(--e) both}
-.yes input{flex:1}
-input,select{min-height:44px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:6px 14px;min-width:0;width:100%}
 /* week */
 .wk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
-.wd{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:10px 4px 8px;text-align:center;transition:transform .3s var(--e)}.wd:hover{transform:translateY(-3px)}.an .wd{animation:up .5s var(--e) both;animation-delay:calc(var(--i)*70ms + 250ms)}
+.wd{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:10px 4px 8px;text-align:center;transition:transform .3s var(--e)}
+.wd:hover{transform:translateY(-3px)}.an .wd{animation:up .5s var(--e) both;animation-delay:calc(var(--i)*70ms + 250ms)}
 .wd.tm{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay)}
-.wd small{display:block;font-size:12px;color:var(--mut)}
-.wd b{display:block;font:400 32px/1.3 Amiri,serif}
-.bar{height:5px;border-radius:5px;background:var(--soft);margin:2px 8px 0;overflow:hidden}
-.bar u{display:block;height:100%;background:var(--clay);width:var(--w);transform-origin:right}.an .bar u{animation:grow .9s var(--e) .5s both}
-/* form */
-.fw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e);margin-bottom:16px}
-.fw.open{grid-template-rows:1fr}.fw>div{overflow:hidden}
-form{display:grid;gap:10px;padding:16px 2px 2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-/* sections */
-.sec{border-inline-start:4px solid var(--c)}
-.sec h2{display:flex;align-items:center;gap:10px}
+.wd small{display:block;font-size:12px;color:var(--mut)}.wd b{display:block;font:400 32px/1.3 Amiri,serif}
+.bar,.pb{height:5px;border-radius:5px;background:var(--soft);overflow:hidden}.bar{margin:2px 8px 0}
+.bar u,.pb u{display:block;height:100%;background:var(--clay);width:var(--w,0);transform-origin:right;animation:grow .9s var(--e) both}
+.pb u{transition:width .5s var(--e)}
+.fw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e)}.fw.open{grid-template-rows:1fr;margin-bottom:16px}.fw>div{overflow:hidden}
+/* tasks */
+.sec{border-inline-start:4px solid var(--c)}.sec h2{display:flex;align-items:center;gap:10px}
 .late{--c:var(--red)}.urg{--c:var(--clay)}.free{--c:var(--grn)}
-.n{font:600 13px/1.7 Vazirmatn;background:var(--soft);border-radius:99px;padding:0 10px;color:var(--tx)}
-.ring{margin-inline-start:auto;width:52px;height:52px;position:relative;flex:none}
-.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5}
-.ring .a{stroke:var(--clay);stroke-linecap:round;stroke-dasharray:138.2;transition:stroke-dashoffset .9s var(--e)}
-.ring .b{stroke:var(--soft)}
+.n{font:600 13px/1.7 Vazirmatn;background:var(--soft);border-radius:99px;padding:0 10px}
+.ring{margin-inline-start:auto;width:52px;height:52px;position:relative;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}.ring .a{stroke:var(--clay);stroke-linecap:round;stroke-dasharray:138.2;transition:stroke-dashoffset .9s var(--e)}.ring .b{stroke:var(--soft)}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600}
-.t{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}.an .t,.t.new{animation:up .45s var(--e) both;animation-delay:calc(var(--i,0)*60ms)}
-.t.out{animation:out .25s var(--e) forwards}
+.ring.full .a{stroke:var(--grn)}.ring.full{animation:pulse .6s var(--e) .9s}
+.t{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
+.an .t,.t.new{animation:up .45s var(--e) both;animation-delay:calc(var(--i,0)*60ms)}.t.out{animation:out .25s var(--e) forwards}
 .ck{width:44px;height:44px;flex:none;margin:-6px -6px -6px 0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .ck span{width:26px;height:26px;border-radius:9px;border:2px solid var(--mut);display:grid;place-items:center;transition:all .25s var(--e)}
 .ck svg{width:18px;height:18px;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--e) .1s}
-.ck[aria-checked=true] span{background:var(--clay);border-color:var(--clay);transform:scale(1.08)}
-.ck[aria-checked=true] svg{stroke:#141413;stroke-dashoffset:0}
-.b1{flex:1;min-width:0}.t .nm{font-weight:600;transition:color .3s}
-.t.done .nm{color:var(--mut);text-decoration:line-through}
-.x{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}
-.x:hover{background:var(--soft);color:var(--red)}
+.ck[aria-checked=true] span{background:var(--clay);border-color:var(--clay);transform:scale(1.08)}.ck[aria-checked=true] svg{stroke:#141413;stroke-dashoffset:0}
+.b1{flex:1;min-width:0}.nm{font-weight:600}.t.done .nm{color:var(--mut);text-decoration:line-through}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sk{min-height:32px;border:1px solid var(--bd);background:none;border-radius:99px;padding:0 12px;font-size:13px;cursor:pointer;transition:all .25s var(--e)}
+.sk.on{background:var(--clay);border-color:var(--clay);color:#141413;text-decoration:line-through}
+.tb{margin-top:8px;min-height:36px;border:1px dashed var(--mut);background:none;border-radius:99px;padding:0 14px;font-size:13px;cursor:pointer}
+.tb:hover{border-color:var(--clay);color:var(--cd)}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}.x:hover{background:var(--soft);color:var(--red)}
 .empty{color:var(--mut);font-size:14px;padding:4px 0}
+.tmr{display:flex;align-items:center;gap:14px;border-color:var(--clay)}.tmr>div{flex:1}.big{font:400 44px/1 Amiri,serif}
+.ban{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 10%,var(--sf))}
+/* exams, stats, plugins, prefs */
+.ex{display:flex;align-items:center;gap:14px}.ex>div:first-child{flex:1;min-width:0}
+.cnt{text-align:center;min-width:64px}.cnt b{display:block;font:400 40px/1 Amiri,serif}.cnt small{font-size:12px;color:var(--mut)}
+.ex.r{border-inline-start:4px solid var(--red)}.ex.o{border-inline-start:4px solid var(--clay)}.ex.g{border-inline-start:4px solid var(--grn)}.ex.p{opacity:.55}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi .card{margin:0;text-align:center;padding:16px 8px}.kpi b{display:block;font:400 44px/1.2 Amiri,serif;color:var(--cd)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mut)}
+.col u{width:100%;border-radius:10px 10px 4px 4px;background:var(--clay);height:var(--h);min-height:4px;transform-origin:bottom;animation:growy .8s var(--e) both;animation-delay:calc(var(--i)*70ms)}
+.col.z u{background:var(--bd)}
+.hb{display:grid;grid-template-columns:96px 1fr 40px;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{text-align:end}
+.pl{display:flex;gap:14px;align-items:center}.pl>div{flex:1}.pl h3{font-size:22px}
+.sw{width:54px;height:32px;border-radius:99px;border:0;background:var(--bd);position:relative;cursor:pointer;flex:none;transition:background .3s}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
+.sw[aria-checked=true]{background:var(--clay)}.sw[aria-checked=true]::after{transform:translateX(-22px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips .chip{display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 10px;font-size:14px;animation:up .3s var(--e) both}
+.chips .chip button{width:28px;height:28px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:50%;font-size:16px}
+.chips .chip button:hover{color:var(--red)}
+.sws{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.sws div{text-align:center;font-size:11px;color:var(--mut)}
+.sws i{display:block;height:40px;border-radius:12px;border:1px solid var(--bd);margin-bottom:4px}
 #toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;pointer-events:none}
-#toast div{background:var(--tx);color:var(--bg);border-radius:99px;padding:6px 20px;font-size:14px;animation:up .3s var(--e) both,out 0.3s var(--e) 2s forwards}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#fx i{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:3px;animation:pop .95s var(--e) forwards}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-@keyframes out{to{opacity:0;transform:translateX(-24px)}}
-@keyframes slide{from{opacity:0;transform:translateX(30px)}}
-@keyframes spin{from{transform:rotate(-200deg) scale(.4);opacity:0}}
-@keyframes grow{from{transform:scaleX(0)}}@keyframes reveal{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.18)}}.ring.full .a{stroke:var(--grn)}.ring.full{animation:pulse .6s var(--e) .9s}::selection{background:var(--clay);color:#141413}
+#toast div{background:var(--tx);color:var(--bg);border-radius:99px;padding:6px 20px;font-size:14px;animation:up .3s var(--e) both,out .3s var(--e) 2s forwards}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}#fx i{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:3px;animation:pop .95s var(--e) forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes out{to{opacity:0;transform:translateX(-24px)}}@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+@keyframes spin{from{transform:rotate(-200deg) scale(.4);opacity:0}}@keyframes grow{from{transform:scaleX(0)}}@keyframes growy{from{transform:scaleY(0)}}
+@keyframes reveal{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.18)}}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body class="an">
@@ -97,116 +126,177 @@ form{display:grid;gap:10px;padding:16px 2px 2px}
  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
  <div><h1>مشق‌هام</h1><p id="dt"></p></div>
 </header>
-<section id="ci" aria-label="بررسی تکلیف امروز"></section>
-<section id="wk" aria-label="روزهای پیش‌رو"></section>
-<button class="btn g" id="tg" aria-expanded="false" aria-controls="fm">＋ تکلیف جدید</button>
-<div class="fw" id="fm" style="margin-top:12px"><div>
- <form id="f" class="card" style="margin:0 0 16px">
-  <div class="two">
-   <label>درس<select id="sub"></select></label>
-   <label>روزی که معلم داد<input type="date" id="d" required></label>
-  </div>
-  <label>تکلیف<input id="txt" placeholder="مثلاً صفحه ۴۲ تمرین ۱ تا ۵"></label>
-  <p class="mut" id="hint"></p>
-  <button class="btn" type="submit">اضافه کن</button>
- </form>
-</div></div>
-<div id="out"></div>
+<nav id="nv0" aria-label="صفحه‌ها"><i id="nv"></i>
+ <a href="#home">خانه</a><a href="#exams">امتحان</a><a href="#stats">آمار</a><a href="#plugins">افزونه‌ها</a><a href="#prefs">تنظیمات</a>
+</nav>
+
+<section class="pg" id="p-home">
+ <div id="tmw"></div><div id="ban"></div>
+ <section id="ci" aria-label="بررسی تکلیف امروز"></section>
+ <section id="wk" aria-label="روزهای پیش‌رو"></section>
+ <button class="btn g" id="tg" aria-expanded="false" aria-controls="fm">＋ تکلیف جدید</button>
+ <div class="fw" id="fm" style="margin-top:12px"><div>
+  <form id="f" class="card" style="margin:0 0 4px">
+   <div class="two"><label>درس<select id="sub"></select></label><label>روزی که معلم داد<input type="date" id="d" required></label></div>
+   <label>تکلیف<input id="txt" placeholder="مثلاً صفحه ۴۲ تمرین ۱ تا ۵"></label>
+   <div class="two"><label id="fdue" hidden>تحویل سفارشی (اختیاری)<input type="date" id="due"></label>
+   <label id="ftype" hidden>نوع تکلیف<select id="typ"><option>کتبی</option><option>املا و حفظ</option><option>پروژه</option><option>مطالعه</option></select></label></div>
+   <label id="fsub" hidden>زیرکارها (با ویرگول جدا کن)<input id="sbs" placeholder="تمرین ۱ تا ۵، تمرین ۶ تا ۱۰"></label>
+   <p class="mut" id="hint"></p><button class="btn" type="submit">اضافه کن</button>
+  </form>
+ </div></div>
+ <div id="out"></div>
+</section>
+
+<section class="pg" id="p-exams" hidden>
+ <div class="card"><h2>امتحان یا کوییز جدید</h2>
+  <form id="ef"><div class="two"><label>درس<select id="esub"></select></label><label>نوع<select id="ekind"><option>امتحان</option><option>کوییز</option></select></label></div>
+  <div class="two"><label>تاریخ<input type="date" id="edate" required></label><label>درس‌نامه یا فصل<input id="enote" placeholder="مثلاً فصل ۳ تا ۵"></label></div>
+  <button class="btn" type="submit">ثبت</button></form></div>
+ <div id="exl"></div>
+</section>
+
+<section class="pg" id="p-stats" hidden><div id="stl"></div></section>
+<section class="pg" id="p-plugins" hidden><p class="mut" style="margin:0 4px 14px">قابلیت‌های اضافه که به‌طور عادی خاموشن. هر کدوم رو روشن کنی، به صفحه‌ی خانه اضافه می‌شه.</p><div id="pll"></div></section>
+<section class="pg" id="p-prefs" hidden><div id="prl"></div></section>
 </main>
+<datalist id="dl"></datalist>
 <div id="toast" role="status" aria-live="polite"></div><div id="fx" aria-hidden="true"></div>
 <script>
-const S={6:['دینی','زبان','روانخوانی قران','بیایید فکر کنیم','هندسه','حساب'],0:['زیست','فارسی','فیزیک','تفکر','نگارش','مطالعات'],1:['زبان'],2:['هندسه','حساب','کامپیوتر','دینی'],3:['فیزیک','املا','مفاهیم قران','عربیک','همراه خوبان'],4:['هنر','زیست','الوان','حساب']};
-const DN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
-const subjects=[...new Set(Object.values(S).flat())];
+const DEF={6:['دینی','زبان','روانخوانی قران','بیایید فکر کنیم','هندسه','حساب'],0:['زیست','فارسی','فیزیک','تفکر','نگارش','مطالعات'],1:['زبان'],2:['هندسه','حساب','کامپیوتر','دینی'],3:['فیزیک','املا','مفاهیم قران','عربیک','همراه خوبان'],4:['هنر','زیست','الوان','حساب']};
+const DN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],AB=['ی','د','س','چ','پ','ج','ش'],D6=[6,0,1,2,3,4];
 const $=id=>document.getElementById(id),fa=n=>Number(n).toLocaleString('fa-IR');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const today=new Date();today.setHours(0,0,0,0);
-const TK=iso(today),L=S[today.getDay()]||[];
-const nextClass=(s,f)=>{for(let i=1;i<=14;i++){const x=add(f,i);if((S[x.getDay()]||[]).includes(s))return x}};
-const nextSchool=f=>{for(let i=1;i<=3;i++){const x=add(f,i);if(S[x.getDay()])return x}};
-const tm=nextSchool(today);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);const TK=iso(today);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let tasks=load('mashgh',[]),checks=load('mashgh_ck',{});
-const save=()=>{try{localStorage.setItem('mashgh',JSON.stringify(tasks));localStorage.setItem('mashgh_ck',JSON.stringify(checks))}catch(e){}};
-let idx=0,yes=false,fresh=0;
-const ck=()=>checks[TK]||(checks[TK]={});
-const firstOpen=()=>L.findIndex(s=>!ck()[s]);
-idx=firstOpen();
+let S=load('mashgh_sch',DEF),tasks=load('mashgh',[]),checks=load('mashgh_ck',{}),ex=load('mashgh_ex',[]),pl=load('mashgh_pl',{});
+const save=()=>{try{localStorage.setItem('mashgh_sch',JSON.stringify(S));localStorage.setItem('mashgh',JSON.stringify(tasks));localStorage.setItem('mashgh_ck',JSON.stringify(checks));localStorage.setItem('mashgh_ex',JSON.stringify(ex));localStorage.setItem('mashgh_pl',JSON.stringify(pl))}catch(e){}};
+const getL=()=>S[today.getDay()]||[],isSchool=d=>(S[d.getDay()]||[]).length>0;
+const allSubs=()=>[...new Set([...Object.values(S).flat(),...Object.values(DEF).flat()])];
+const nextClass=(s,f)=>{for(let i=1;i<=14;i++){const x=add(f,i);if((S[x.getDay()]||[]).includes(s))return x}};
+const nextSchool=f=>{for(let i=1;i<=7;i++){const x=add(f,i);if(isSchool(x))return x}return add(f,1)};
+const nxt=()=>nextSchool(today);
+let idx=0,yes=false,still=false,fresh=0,tmr=null,tki=null;
+const ck=()=>checks[TK]||(checks[TK]={}),firstOpen=()=>getL().findIndex(s=>!ck()[s]);idx=firstOpen();
 
-function info(t){const due=nextClass(t.sub,parse(t.as)),diff=Math.round((due-today)/864e5);
- return{due,diff,g:diff<=0?'late':iso(due)===iso(tm)?'urg':'free'}}
-
+function info(t){const due=t.due?parse(t.due):(nextClass(t.sub,parse(t.as))||add(parse(t.as),7)),diff=Math.round((due-today)/864e5);
+ return{due,diff,g:diff<=0?'late':iso(due)===iso(nxt())?'urg':'free'}}
 function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),2400)}
-function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const c=['#d97757','#141413','#2f7d4f','#e8e6dc'];
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#d97757','#141413','#2f7d4f','#e8e6dc'];
  for(let i=0;i<22;i++){const e=document.createElement('i'),a=Math.random()*6.28,r=90+Math.random()*130;
-  e.style.cssText='background:'+c[i%4]+';--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-40)+'px;--r:'+Math.random()*540+'deg';
-  $('fx').append(e);setTimeout(()=>e.remove(),1000)}}
+  e.style.cssText='background:'+c[i%4]+';--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-40)+'px;--r:'+Math.random()*540+'deg';$('fx').append(e);setTimeout(()=>e.remove(),1000)}}
 
-/* ---- daily check-in ---- */
-let still=false;
-function renderCI(){
- const el=$('ci');
+/* navigation */
+const V=['home','exams','stats','plugins','prefs'];
+function mv(){const a=document.querySelector('nav a[aria-current]');if(a){const n=$('nv');n.style.setProperty('--x',a.offsetLeft+'px');n.style.setProperty('--w',a.offsetWidth+'px')}}
+function go(){let v=location.hash.slice(1);if(!V.includes(v))v='home';V.forEach(x=>$('p-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));mv();render()}
+addEventListener('hashchange',go);addEventListener('resize',mv);
+
+/* check-in */
+function renderCI(){const L=getL(),el=$('ci'),c=ck();
  if(!L.length){el.innerHTML='<div class="card"><h2>امروز مدرسه نیست</h2><p class="mut">استراحت کن؛ تکلیف‌های هفته پایین مرتب شده.</p></div>';return}
  if(idx<0){const n=tasks.filter(t=>(t.ck||'').startsWith(TK+'|')).length;
-  el.innerHTML='<div class="card ci step"><h2>امروز تموم شد ✓</h2><p class="mut">از '+fa(L.length)+' درس، '+fa(n)+' تا تکلیف ثبت شد. فردا هم همین موقع بپرسم.</p><div class="row"><button class="btn g" onclick="jump(0)">ویرایش جواب‌ها</button></div></div>';return}
- const s=L[idx],dots=L.map((x,i)=>'<button class="dot'+(ck()[x]?' dn':'')+(i===idx?' on':'')+'" onclick="jump('+i+')" aria-label="'+x+(ck()[x]?'، جواب داده شد':'')+'"'+(i===idx?' aria-current="step"':'')+'><i></i></button>').join('');
- el.innerHTML='<div class="card ci"><div class="top"><span class="mut">درس '+fa(idx+1)+' از '+fa(L.length)+'</span><div class="dots">'+dots+'</div></div>'
- +'<div class="step'+(still?' still':'')+'"><p class="ask">امروز تکلیف دادن؟</p><h2 class="subj">'+s+'</h2>'
- +(yes?'<form class="yes" onsubmit="return sendYes(event)"><input id="yt" aria-label="تکلیف '+s+'" placeholder="چی دادن؟ (می‌تونی خالی بذاری)"><button class="btn c" type="submit">ثبت</button></form>'
- :'<div class="row"><button class="btn g" onclick="ans(0)">نه، نداد</button><button class="btn" onclick="askYes()">آره، داد</button></div>')+'</div></div>';
+  el.innerHTML=`<div class="card ci step"><h2>امروز تموم شد ✓</h2><p class="mut">از ${fa(L.length)} درس، ${fa(n)} تا تکلیف ثبت شد. فردا هم همین موقع بپرسم.</p><div class="row"><button class="btn g" onclick="jump(0)">ویرایش جواب‌ها</button></div></div>`;return}
+ const s=L[idx],dots=L.map((x,i)=>`<button class="dot${c[x]?' dn':''}${i===idx?' on':''}" onclick="jump(${i})" aria-label="${esc(x)}${c[x]?'، جواب داده شد':''}"${i===idx?' aria-current="step"':''}><i></i></button>`).join('');
+ el.innerHTML=`<div class="card ci"><div class="top"><span class="mut">درس ${fa(idx+1)} از ${fa(L.length)}</span><div class="dots">${dots}</div></div><div class="step${still?' still':''}"><p class="ask">امروز تکلیف دادن؟</p><h2 class="subj">${esc(s)}</h2>`
+ +(yes?`<form class="yes" onsubmit="return sendYes(event)" style="display:flex"><input id="yt" aria-label="تکلیف ${esc(s)}" placeholder="چی دادن؟ (می‌تونی خالی بذاری)"><button class="btn c" type="submit">ثبت</button></form>`
+ :`<div class="row"><button class="btn g" onclick="ans()">نه، نداد</button><button class="btn" onclick="askYes()">آره، داد</button></div>`)+'</div></div>';
  still=false;if(yes)setTimeout(()=>$('yt')&&$('yt').focus(),30)}
-function clearCk(s){tasks=tasks.filter(t=>t.ck!==TK+'|'+s)}
+const clearCk=s=>{tasks=tasks.filter(t=>t.ck!==TK+'|'+s)};
 function next(){idx=firstOpen();yes=false;if(idx<0)burst();save();render()}
-window.jump=i=>{idx=i;yes=false;renderCI()};
-window.askYes=()=>{yes=true;still=true;renderCI()};
-window.ans=()=>{const s=L[idx];clearCk(s);ck()[s]='n';next()};
-window.sendYes=e=>{e.preventDefault();const s=L[idx];clearCk(s);ck()[s]='y';
- tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
+window.jump=i=>{idx=i;yes=false;renderCI()};window.askYes=()=>{yes=true;still=true;renderCI()};
+window.ans=()=>{const s=getL()[idx];clearCk(s);ck()[s]='n';next()};
+window.sendYes=e=>{e.preventDefault();const s=getL()[idx];clearCk(s);ck()[s]='y';tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
 
-/* ---- week strip ---- */
-function renderWK(){
- const act=tasks.filter(t=>!t.done).map(info);let h='',c=0;
- for(let i=1;i<15&&c<6;i++){const x=add(today,i);if(!S[x.getDay()])continue;
-  const n=act.filter(a=>iso(a.due)===iso(x)).length;
-  h+='<div class="wd'+(c===0?' tm':'')+'" style="--i:'+c+'"><small>'+(c===0?'اولین روز':DN[x.getDay()])+'</small><b>'+fa(n)+'</b><div class="bar" title="'+fa(n)+' تکلیف"><u style="--w:'+Math.min(100,n*25)+'%"></u></div></div>';c++}
- $('wk').innerHTML='<p class="mut" style="margin:0 4px 8px">تکلیف‌هایی که هر روز تحویل می‌دی</p><div class="wk">'+h+'</div>'}
-
-/* ---- sections ---- */
-function row(t,i,k){const L2=i.diff<=0?'تحویلش '+(i.diff?'گذشته':'امروزه')+' ('+DN[i.due.getDay()]+')':'تحویل: '+DN[i.due.getDay()]+' · '+fa(i.diff)+' روز دیگه';
- return '<div class="t'+(t.done?' done':'')+(t.id===fresh?' new':'')+'" id="r'+t.id+'" style="--i:'+k+'"><button class="ck" role="checkbox" aria-checked="'+t.done+'" aria-label="انجام شد: '+t.sub+'" onclick="tog('+t.id+')"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>'
- +'<div class="b1"><div class="nm">'+t.sub+(t.txt?' — '+esc(t.txt):'')+'</div>'+(t.done?'':'<div class="mut">'+L2+'</div>')+'</div><button class="x" aria-label="حذف تکلیف '+t.sub+'" onclick="del('+t.id+')">×</button></div>'}
-window.tog=id=>{const t=tasks.find(x=>x.id===id);t.done=!t.done;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
- const was=tasks.filter(x=>!x.done&&info(x).g==='urg').length;save();
- if(t.done&&info(t).g==='urg'&&was===0)burst();setTimeout(render,650)};
+/* home */
+function renderWK(){const act=tasks.filter(t=>!t.done).map(info);let h='',c=0;
+ for(let i=1;i<15&&c<6;i++){const x=add(today,i);if(!isSchool(x))continue;const n=act.filter(a=>iso(a.due)===iso(x)).length;
+  h+=`<div class="wd${c===0?' tm':''}" style="--i:${c}"><small>${c===0?'اولین روز':DN[x.getDay()]}</small><b>${fa(n)}</b><div class="bar"><u style="--w:${Math.min(100,n*25)}%"></u></div></div>`;c++}
+ $('wk').innerHTML=`<p class="mut" style="margin:0 4px 8px">تکلیف‌هایی که هر روز تحویل می‌دی</p><div class="wk">${h}</div>`}
+function renderBan(){const s=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0&&x.d<=3).sort((a,b)=>a.d-b.d);
+ $('ban').innerHTML=s.length?`<div class="card ban"><h2>نزدیک‌ترین امتحان‌ها</h2>${s.map(x=>`<p class="mut" style="font-size:15px;color:var(--tx)">${x.e.kind} ${esc(x.e.sub)} · ${x.d?fa(x.d)+' روز دیگه':'امروز'}</p>`).join('')}</div>`:''}
+function row(t,i,k){const lb=i.diff<=0?`تحویلش ${i.diff?'گذشته':'امروزه'} (${DN[i.due.getDay()]})`:`تحویل: ${DN[i.due.getDay()]} · ${fa(i.diff)} روز دیگه`;
+ const sb=pl.sub&&t.subs&&t.subs.length,pv=sb?Math.round(t.subs.filter(s=>s.d).length/t.subs.length*100):0;
+ return `<div class="t${t.done?' done':''}${t.id===fresh?' new':''}" id="r${t.id}" style="--i:${k}"><button class="ck" role="checkbox" aria-checked="${t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
+ +`<div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="mut">${t.done?'':lb}${pl.type&&t.type?` <span class="chip">${esc(t.type)}</span>`:''}</div>`
+ +(sb?`<div class="pb" style="margin-top:8px"><u style="--w:${pv}%"></u></div><div class="subs">${t.subs.map((s,j)=>`<button class="sk${s.d?' on':''}" role="checkbox" aria-checked="${s.d}" onclick="tgs(${t.id},${j})">${esc(s.t)}</button>`).join('')}</div>`:'')
+ +(pl.timer&&!t.done?`<button class="tb" onclick="startT(${t.id})">۲۵ دقیقه تمرکز</button>`:'')
+ +`</div><button class="x" aria-label="حذف تکلیف ${esc(t.sub)}" onclick="del(${t.id})">×</button></div>`}
+window.tog=id=>{const t=tasks.find(x=>x.id===id);t.done=!t.done;t.dn=t.done?TK:undefined;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
+ const left=tasks.filter(x=>!x.done&&info(x).g==='urg').length;save();if(t.done&&info(t).g==='urg'&&left===0)burst();setTimeout(render,650)};
+window.tgs=(id,j)=>{const s=tasks.find(x=>x.id===id).subs[j];s.d=!s.d;save();render()};
 window.del=id=>{const e=$('r'+id);if(e)e.classList.add('out');setTimeout(()=>{tasks=tasks.filter(x=>x.id!==id);save();render()},230)};
 window.clr=()=>{tasks=tasks.filter(t=>!t.done);save();render()};
-function renderOut(){
- const act=tasks.filter(t=>!t.done).map(t=>({t,i:info(t)})).sort((a,b)=>a.i.due-b.i.due||a.t.id-b.t.id);
- const done=tasks.filter(t=>t.done);
- const tonight=tasks.filter(t=>iso(info(t).due)===iso(tm)),td=tonight.filter(t=>t.done).length;
- const secs=[['late','باید همین الان انجام بدم','دیر شده یا امروز تحویله'],['urg','باید امشب انجام بدم','فردا معلمش ازت می‌خواد'],['free','می‌تونم انجام بدم','وقت داری؛ هرچی زودتر بهتر']];
- let h='',c=1;
+function renderOut(){const act=tasks.filter(t=>!t.done).map(t=>({t,i:info(t)})).sort((a,b)=>a.i.due-b.i.due||a.t.id-b.t.id),done=tasks.filter(t=>t.done);
+ const tn=tasks.filter(t=>iso(info(t).due)===iso(nxt())),td=tn.filter(t=>t.done).length;
+ const secs=[['late','باید همین الان انجام بدم','دیر شده یا امروز تحویله'],['urg','باید امشب انجام بدم','فردا معلمش ازت می‌خواد'],['free','می‌تونم انجام بدم','وقت داری؛ هرچی زودتر بهتر']];let h='',c=1;
  for(const[g,ti,sb]of secs){const l=act.filter(x=>x.i.g===g);
-  const ring=g==='urg'&&tonight.length?'<div class="ring'+(td===tonight.length?' full':'')+'" role="img" aria-label="'+fa(td)+' از '+fa(tonight.length)+' انجام شده"><svg width="52" height="52" viewBox="0 0 52 52"><circle class="b" cx="26" cy="26" r="22"/><circle class="a" cx="26" cy="26" r="22" style="stroke-dashoffset:138.2" data-o="'+138.2*(1-td/tonight.length)+'"/></svg><span>'+fa(td)+'/'+fa(tonight.length)+'</span></div>':'';
-  h+='<div class="card sec '+g+'" style="--i:'+(c++)+'"><h2>'+ti+'<span class="n">'+fa(l.length)+'</span>'+ring+'</h2><p class="mut">'+sb+'</p>'
-  +(l.length?l.map((x,k)=>row(x.t,x.i,k)).join(''):'<div class="empty">چیزی نیست؛ خوبه</div>')+'</div>'}
- if(done.length)h+='<div class="card" style="--i:4"><h2>انجام شده <span class="n">'+fa(done.length)+'</span></h2>'+done.map(t=>row(t,info(t),0)).join('')+'<div class="row"><button class="btn g" onclick="clr()">پاک کردن انجام‌شده‌ها</button></div></div>';
+  const ring=g==='urg'&&tn.length?`<div class="ring${td===tn.length?' full':''}" role="img" aria-label="${fa(td)} از ${fa(tn.length)} انجام شده"><svg width="52" height="52" viewBox="0 0 52 52"><circle class="b" cx="26" cy="26" r="22"/><circle class="a" cx="26" cy="26" r="22" style="stroke-dashoffset:138.2" data-o="${138.2*(1-td/tn.length)}"/></svg><span>${fa(td)}/${fa(tn.length)}</span></div>`:'';
+  h+=`<div class="card sec ${g}" style="--i:${c++}"><h2>${ti}<span class="n">${fa(l.length)}</span>${ring}</h2><p class="mut">${sb}</p>${l.length?l.map((x,k)=>row(x.t,x.i,k)).join(''):'<div class="empty">چیزی نیست؛ خوبه</div>'}</div>`}
+ if(done.length)h+=`<div class="card" style="--i:4"><h2>انجام شده <span class="n">${fa(done.length)}</span></h2>${done.map(t=>row(t,info(t),0)).join('')}<div class="row"><button class="btn g" onclick="clr()">پاک کردن انجام‌شده‌ها</button></div></div>`;
  $('out').innerHTML=h;fresh=0;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .a').forEach(e=>e.style.strokeDashoffset=e.dataset.o)))}
-function render(){renderCI();renderWK();renderOut()}
 
-/* ---- manual form ---- */
-$('dt').textContent='امروز '+DN[today.getDay()]+(L.length?' · '+fa(L.length)+' درس با تکلیف':'');
-$('sub').innerHTML=subjects.map(s=>'<option>'+s+'</option>').join('');$('d').value=TK;
+/* timer plugin */
+const p2=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function tick(){if(!tmr)return;const r=Math.max(0,tmr.end-Date.now()),e=$('tmt');if(e)e.textContent=p2(Math.floor(r/6e4))+':'+p2(Math.floor(r%6e4/1e3));if(!r){stopT();burst();toast('تموم شد؛ ۵ دقیقه استراحت کن')}}
+window.startT=id=>{stopT(true);tmr={id,end:Date.now()+25*6e4};tki=setInterval(tick,500);renderTM();tick()};
+window.stopT=q=>{clearInterval(tki);tmr=null;if(q!==true)renderTM()};
+function renderTM(){const t=tmr&&tasks.find(x=>x.id===tmr.id);$('tmw').innerHTML=t?`<div class="card tmr"><div><p class="mut">در حال تمرکز</p><h2>${esc(t.sub)}</h2></div><b class="big" id="tmt">۲۵:۰۰</b><button class="btn g" onclick="stopT()">توقف</button></div>`:''}
+
+/* exams */
+function renderEx(){const m=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).sort((a,b)=>a.d-b.d);
+ const tip=d=>d>7?'وقت داری؛ از ۷ روز قبل شروع کن':d>1?'روزی یه بخش مرور کن':d===1?'امشب مرور نهایی':'امروزه؛ موفق باش';
+ $('exl').innerHTML=m.length?m.map((x,i)=>`<div class="card ex ${x.d<0?'p':x.d<=1?'r':x.d<=3?'o':'g'}" style="animation:up .5s var(--e) ${i*70}ms both"><div><h2>${esc(x.e.sub)} <span class="chip">${x.e.kind}</span></h2><p class="mut">${DN[parse(x.e.date).getDay()]} ${parse(x.e.date).toLocaleDateString('fa-IR',{month:'long',day:'numeric'})}${x.e.note?' · '+esc(x.e.note):''}</p>${x.d>=0?`<p class="mut" style="color:var(--cd)">${tip(x.d)}</p>`:''}</div>`
+  +`<div class="cnt">${x.d>=0?`<b>${fa(x.d)}</b><small>روز مونده</small>`:'<small>گذشته</small>'}</div><button class="x" aria-label="حذف" onclick="delEx(${x.e.id})">×</button></div>`).join(''):'<div class="card"><p class="mut">هنوز امتحانی ثبت نکردی.</p></div>'}
+window.delEx=id=>{ex=ex.filter(e=>e.id!==id);save();render()};
+
+/* stats */
+function renderSt(){const dn=tasks.filter(t=>t.done).length;let st=0;
+ for(let i=0;i<60;i++){const x=add(today,-i),l=S[x.getDay()]||[];if(!l.length)continue;const c=checks[iso(x)]||{};if(l.every(s=>c[s]))st++;else if(i>0)break}
+ const w=[6,5,4,3,2,1,0].map(i=>{const x=add(today,-i);return{l:AB[x.getDay()],n:tasks.filter(t=>t.dn===iso(x)).length}}),mx=Math.max(1,...w.map(a=>a.n));
+ const by={};tasks.forEach(t=>{(by[t.sub]=by[t.sub]||[0,0])[0]+=t.done?1:0;by[t.sub][1]++});const bs=Object.entries(by).sort((a,b)=>b[1][1]-a[1][1]).slice(0,6);
+ $('stl').innerHTML=`<div class="kpi"><div class="card"><b>${fa(dn)}</b><span class="mut">انجام‌شده</span></div><div class="card"><b>${fa(tasks.length-dn)}</b><span class="mut">باز</span></div><div class="card"><b>${fa(st)}</b><span class="mut">روز پشت‌سرهم</span></div></div>`
+ +`<div class="card"><h2>مشق‌های انجام‌شده، ۷ روز اخیر</h2><div class="cols">${w.map((a,i)=>`<div class="col${a.n?'':' z'}"><span>${fa(a.n)}</span><u style="--h:${a.n/mx*100}%;--i:${i}"></u><span>${a.l}</span></div>`).join('')}</div></div>`
+ +`<div class="card"><h2>کدوم درس بیشتر مشق داره؟</h2>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${v[1]/bs[0][1][1]*100}%"></u></div><b>${fa(v[0])}/${fa(v[1])}</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
+
+/* plugins */
+const PL=[['due','تحویل سفارشی','تاریخ تحویل رو خودت تعیین کن؛ مثلاً وقتی معلم گفته «تا آخر هفته».'],['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه؛ با برچسب کنار تکلیف.'],['sub','زیرکار','یه تکلیف رو به چند مرحله بشکن و پیشرفتش رو با نوار ببین.'],['timer','تایمر تمرکز','۲۵ دقیقه تمرکز کنار هر تکلیف، با پیام استراحت.']];
+function renderPl(){$('pll').innerHTML=PL.map(([k,n,d],i)=>`<div class="card pl" style="animation:up .5s var(--e) ${i*70}ms both"><div><h3>${n}</h3><p class="mut">${d}</p></div><button class="sw" role="switch" aria-checked="${!!pl[k]}" aria-label="${n}" onclick="tp('${k}')"></button></div>`).join('')+'<p class="mut" style="text-align:center">افزونه‌های بیشتر بعداً اضافه می‌شن.</p>';
+ $('fdue').hidden=!pl.due;$('ftype').hidden=!pl.type;$('fsub').hidden=!pl.sub}
+window.tp=k=>{pl[k]=!pl[k];if(k==='timer'&&!pl[k])stopT();save();render();toast(PL.find(p=>p[0]===k)[1]+(pl[k]?' روشن شد':' خاموش شد'))};
+
+/* prefs */
+function renderPr(){$('dl').innerHTML=allSubs().map(s=>`<option value="${esc(s)}">`).join('');
+ $('prl').innerHTML=`<div class="card"><h2>برنامه‌ی کلاسی</h2><p class="mut">فقط درس‌هایی که تکلیف می‌دن. روزی که خالیش کنی، تعطیل حساب می‌شه.</p></div>`
+ +D6.map((d,i)=>`<div class="card" style="animation:up .5s var(--e) ${i*60}ms both"><h3>${DN[d]}</h3><div class="chips">${(S[d]||[]).map((s,j)=>`<span class="chip">${esc(s)}<button aria-label="حذف ${esc(s)} از ${DN[d]}" onclick="rmS(${d},${j})">×</button></span>`).join('')||'<span class="mut">تعطیل</span>'}</div>`
+  +`<form style="grid-template-columns:1fr auto" onsubmit="return addS(${d},event)"><input list="dl" id="ns${d}" aria-label="درس جدید برای ${DN[d]}" placeholder="اسم درس"><button class="btn g" type="submit">افزودن</button></form></div>`).join('')
+ +`<div class="card"><h2>داده‌ها</h2><div class="row"><button class="btn g" onclick="rstS()">برنامه‌ی پیش‌فرض</button><button class="btn g" id="wipe" onclick="wipe()">پاک کردن همه‌چیز</button></div></div>`
+ +`<div class="card"><h2>سیستم طراحی</h2><p class="mut">رنگ‌ها و فونت‌ها از همین توکن‌ها ساخته می‌شن و خودکار با حالت تاریک عوض می‌شن.</p><div class="sws">${[['زمینه','--bg'],['کارت','--sf'],['ملایم','--soft'],['جوهر','--tx'],['خشتی','--clay'],['سبز','--grn']].map(a=>`<div><i style="background:var(${a[1]})"></i>${a[0]}</div>`).join('')}</div><p class="serif" style="font-size:28px;margin:12px 0 0">عنوان با Amiri</p><p class="mut">متن با Vazirmatn</p></div>`}
+window.addS=(d,e)=>{e.preventDefault();const v=$('ns'+d).value.trim();if(v&&!(S[d]=S[d]||[]).includes(v)){S[d].push(v);idx=firstOpen();save();render()}return false};
+window.rmS=(d,j)=>{S[d].splice(j,1);idx=firstOpen();save();render()};
+window.rstS=()=>{S=JSON.parse(JSON.stringify(DEF));idx=firstOpen();save();render();toast('برنامه‌ی پیش‌فرض برگشت')};
+let wp=0;window.wipe=()=>{if(!wp){wp=1;$('wipe').textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{wp=0;if($('wipe'))$('wipe').textContent='پاک کردن همه‌چیز'},3000);return}
+ try{['mashgh_sch','mashgh','mashgh_ck','mashgh_ex','mashgh_pl'].forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};wp=0;idx=firstOpen();render();toast('همه‌چیز پاک شد')};
+
+/* forms */
+function fill(id,keep){const e=$(id),v=e.value;e.innerHTML=allSubs().map(s=>`<option>${esc(s)}</option>`).join('');if(v)e.value=v}
 function hint(){const d=nextClass($('sub').value,parse($('d').value||TK));$('hint').textContent=d?'معلم '+DN[d.getDay()]+' ازت می‌خواد.':''}
-$('sub').onchange=$('d').onchange=hint;hint();
+$('sub').onchange=$('d').onchange=hint;
 $('tg').onclick=()=>{const o=$('fm').classList.toggle('open');$('tg').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('txt').focus(),300)};
-$('f').onsubmit=e=>{e.preventDefault();tasks.push({id:fresh=Date.now(),sub:$('sub').value,txt:$('txt').value.trim(),as:$('d').value,done:false});
- $('txt').value='';save();render();toast('اضافه شد')};
-render();setTimeout(()=>document.body.classList.remove('an'),1800);
+$('f').onsubmit=e=>{e.preventDefault();const o={id:fresh=Date.now(),sub:$('sub').value,txt:$('txt').value.trim(),as:$('d').value,done:false};
+ if(pl.due&&$('due').value)o.due=$('due').value;if(pl.type)o.type=$('typ').value;
+ if(pl.sub){const a=$('sbs').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);if(a.length)o.subs=a.map(x=>({t:x,d:false}))}
+ tasks.push(o);$('txt').value=$('sbs').value=$('due').value='';save();render();toast('اضافه شد')};
+$('ef').onsubmit=e=>{e.preventDefault();ex.push({id:Date.now(),sub:$('esub').value,kind:$('ekind').value,date:$('edate').value,note:$('enote').value.trim()});$('enote').value='';save();render();toast('ثبت شد')};
+
+function render(){fill('sub');fill('esub');hint();renderPl();renderTM();renderBan();renderCI();renderWK();renderOut();renderEx();renderSt();renderPr();
+ $('dt').textContent='امروز '+DN[today.getDay()]+(getL().length?' · '+fa(getL().length)+' درس با تکلیف':'')}
+$('d').value=TK;$('edate').value=TK;
+go();if(document.fonts)document.fonts.ready.then(mv);setTimeout(()=>document.body.classList.remove('an'),1800);
 </script>
 </body>
 </html>
