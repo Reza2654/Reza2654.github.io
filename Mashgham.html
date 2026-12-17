@@ -80,7 +80,7 @@ form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sk{min-height:32px;border:1px solid var(--bd);background:none;border-radius:99px;padding:0 12px;font-size:13px;cursor:pointer;transition:all .25s var(--e)}.sk.on{background:var(--clay);border-color:var(--clay);color:#141413;text-decoration:line-through}
 .tb{margin-top:8px;min-height:36px;border:1px dashed var(--mut);background:none;border-radius:99px;padding:0 14px;font-size:13px;cursor:pointer}.tb:hover{border-color:var(--clay);color:var(--cd)}
-.x{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}.x:hover{background:var(--soft);color:var(--red)}
+.x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}.x:hover{background:var(--soft);color:var(--red)}
 .empty{color:var(--mut);font-size:14px;padding:4px 0}
 .tmr{display:flex;align-items:center;gap:14px;border-color:var(--clay)}.tmr>div{flex:1}.big{font:400 44px/1 Amiri,serif}
 .ban{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 10%,var(--sf))}
@@ -90,7 +90,7 @@ form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.kpi .card{margin:0;text-align:center;padding:16px 8px}.kpi b{display:block;font:400 44px/1.2 Amiri,serif;color:var(--cd)}
 .cols{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mut)}
-.col u{width:100%;border-radius:10px 10px 4px 4px;background:var(--clay);height:var(--h);min-height:4px;transform-origin:bottom;animation:growy .8s var(--e) both;animation-delay:calc(var(--i)*70ms)}.col.z u{background:var(--bd)}
+.col u{width:100%;border-radius:10px 10px 4px 4px;background:var(--clay);height:var(--h);min-height:4px;transform-origin:bottom;animation:growy .8s var(--e) both;animation-delay:calc(var(--i)*70ms)}.col.z u{background:var(--bd)}.col.f{opacity:.4}.col.tn span:last-child{color:var(--cd);font-weight:700}
 .hb{display:grid;grid-template-columns:96px 1fr 56px;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{text-align:end;font-weight:600}
 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.heat i{aspect-ratio:1;border-radius:8px;background:var(--soft);animation:up .4s var(--e) both;animation-delay:calc(var(--i)*14ms)}
 .pl{display:flex;gap:14px;align-items:flex-start}.pl>div{flex:1}.pl h3{font-size:22px}.pv{margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -132,14 +132,14 @@ form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
  <section id="wk" aria-label="روزهای پیش‌رو"></section>
  <button class="btn g" id="tg" aria-expanded="false" aria-controls="fm">＋ تکلیف جدید</button>
  <div class="fw" id="fm" style="margin-top:12px"><div>
-  <form id="f" class="card" style="margin:0 0 4px">
+  <form id="f" class="card" style="margin:0 0 4px"><h3 id="fh" style="font-size:22px">تکلیف جدید</h3>
    <div class="two"><label>درس<select id="sub"></select></label><label>روزی که معلم داد<input type="date" id="d" required></label></div>
    <label>تکلیف<input id="txt" placeholder="مثلاً صفحه ۴۲ تمرین ۱ تا ۵"></label>
-   <div class="two"><label>زمان تخمینی<select id="est"></select></label>
+   <div class="two"><label id="fest" hidden>زمان تخمینی<select id="est"></select></label>
    <label id="ftype" hidden>نوع تکلیف<select id="typ"><option>کتبی</option><option>املا و حفظ</option><option>پروژه</option><option>مطالعه</option></select></label></div>
    <label id="fdue" hidden>تحویل سفارشی (اختیاری)<input type="date" id="due"></label>
    <label id="fsub" hidden>زیرکارها (با ویرگول جدا کن)<input id="sbs" placeholder="تمرین ۱ تا ۵، تمرین ۶ تا ۱۰"></label>
-   <p class="mut" id="hint"></p><button class="btn" type="submit">اضافه کن</button>
+   <p class="mut" id="hint"></p><div class="row" style="margin:0"><button class="btn" id="sb" type="submit">اضافه کن</button><button class="btn g" id="cx" type="button" hidden>انصراف</button></div>
   </form>
  </div></div>
  <div id="out"></div>
@@ -178,7 +178,7 @@ let idx=0,yes=false,still=false,fresh=0,tmr=null,tki=null,P=null;
 const ck=()=>checks[TK]||(checks[TK]={}),firstOpen=()=>getL().findIndex(s=>!ck()[s]);idx=firstOpen();
 
 function info(t){const due=t.due?parse(t.due):(nextClass(t.sub,parse(t.as))||add(parse(t.as),7)),diff=Math.round((due-today)/864e5);return{due,diff,g:diff<=0?'late':diff===1?'urg':'free'}}
-const est=t=>t.est||20;
+const est=t=>(pl.est&&t.est)||20;
 function rem(t){if(t.done)return 0;let m=est(t);if(pl.sub&&t.subs&&t.subs.length)m*=1-t.subs.filter(s=>s.d).length/t.subs.length;if(pl.timer)m-=t.spent||0;return Math.max(5,Math.round(m))}
 function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),2400)}
 function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#d97757','#141413','#2f7d4f','#e8e6dc'];
@@ -199,12 +199,12 @@ function plan(){
 function renderPlan(){const T=P.days[0];
  if(!T.it.length&&!tasks.some(t=>!t.done)){$('plan').innerHTML='';return}
  const r=T.m/T.cap,cl=r>1?'r':r>.8?'o':'',fo=P.forced>T.cap;
- const msg=fo?`هشدار سنگینی: امشب ${fa(P.forced)} دقیقه کار اجباری داری، ولی ظرفیتت ${fa(T.cap)} دقیقه‌ست. زودتر شروع کن، سبک‌ها رو اول بزن یا از معلم مهلت بگیر.`:r>1?`امشب سنگینه: ${fa(T.m)} دقیقه از ${fa(T.cap)}.`:T.m?(r>.8?'امشب تقریباً پره؛ بی‌وقفه پیش برو.':'امشب راحته؛ بیشتر از ظرفیتت نیست.'):'امشب کاری نداری.';
+ const msg=fo?`هشدار سنگینی: امشب حدود ${fa(P.forced)} دقیقه کار اجباری داری، ولی ظرفیتت ${fa(T.cap)} دقیقه‌ست. زودتر شروع کن، سبک‌ها رو اول بزن یا از معلم مهلت بگیر.`:r>1?`امشب سنگینه: حدود ${fa(T.m)} دقیقه از ${fa(T.cap)}.`:T.m?(r>.8?'امشب تقریباً پره؛ بی‌وقفه پیش برو.':'امشب راحته؛ بیشتر از ظرفیتت نیست.'):'امشب کاری نداری.';
  const nights=P.days.slice(1,5).map(d=>`<div class="hb"><span>${DN[d.d.getDay()]}</span><div class="load ${d.m>d.cap?'r':d.m>d.cap*.8?'o':''}" style="margin:0"><u style="--w:${Math.min(100,d.m/d.cap*100)}%"></u></div><b>${fa(d.m)}′</b></div>`).join('');
  $('plan').innerHTML=`<div class="card${fo?' warn':''}"><h2>برنامه‌ی امشب</h2><p class="mut msg">${msg}</p><div class="load ${cl}" role="img" aria-label="${fa(T.m)} دقیقه از ${fa(T.cap)}"><u style="--w:${Math.min(100,r*100)}%"></u></div>`
  +`<div class="top" style="margin:0"><span class="mut">${fa(T.m)} دقیقه</span><span class="mut">ظرفیت: ${fa(T.cap)}</span></div>`
- +T.it.map((x,i)=>`<div class="pi"><span class="no">${fa(i+1)}</span><div class="nm">${x.k==='s'?esc(x.n)+' <span class="chip">امتحان</span>':esc(x.t.sub)+(x.t.txt?' — '+esc(x.t.txt):'')+(pl.type&&x.t.type?` <span class="chip">${esc(x.t.type)}</span>`:'')}</div><small>${fa(x.m)} دقیقه</small>${pl.timer&&x.k==='t'?`<button class="chip" onclick="startT(${x.t.id})">شروع</button>`:''}</div>`).join('')
- +(T.it.length>1?'<p class="mut" style="margin-top:8px">ترتیب پیشنهادی: اول سنگین‌ترها، حفظ و مرور آخر شب.</p>':'')
+ +T.it.map((x,i)=>`<div class="pi"><span class="no">${fa(i+1)}</span><div class="nm">${x.k==='s'?esc(x.n)+' <span class="chip">امتحان</span>':esc(x.t.sub)+(x.t.txt?' — '+esc(x.t.txt):'')+(pl.type&&x.t.type?` <span class="chip">${esc(x.t.type)}</span>`:'')}</div>${pl.est?`<small>${fa(x.m)} دقیقه</small>`:''}${pl.timer&&x.k==='t'?`<button class="chip" onclick="startT(${x.t.id})">شروع</button>`:''}</div>`).join('')
+ +(T.it.length>1?'<p class="mut" style="margin-top:8px">ترتیب پیشنهادی: اول سنگین‌ترها، حفظ و مرور آخر شب.</p>':'')+(!pl.est&&T.it.length?'<p class="mut" style="margin-top:6px">بدون افزونه‌ی «زمان تخمینی»، هر مشق ۲۰ دقیقه حساب می‌شه. برای حساب دقیق‌تر از صفحه‌ی افزونه‌ها روشنش کن.</p>':'')
  +`<h3 style="margin:16px 0 0;font-size:20px">شب‌های بعد</h3><p class="mut">تکلیف‌های وقت‌دار روی شب‌هایی که کمتر شلوغن پخش شدن.</p>${nights}</div>`}
 
 /* ---- navigation ---- */
@@ -223,14 +223,14 @@ function renderCI(){const L=getL(),el=$('ci'),c=ck();
   el.innerHTML=`<div class="card ci step"><h2>امروز تموم شد ✓</h2><p class="mut">از ${fa(L.length)} درس، ${fa(n)} تا تکلیف ثبت شد. فردا هم همین موقع بپرسم.</p><div class="row"><button class="btn g" onclick="jump(0)">ویرایش جواب‌ها</button></div></div>`;return}
  const s=L[idx],dots=L.map((x,i)=>`<button class="dot${c[x]?' dn':''}${i===idx?' on':''}" onclick="jump(${i})" aria-label="${esc(x)}${c[x]?'، جواب داده شد':''}"${i===idx?' aria-current="step"':''}><i></i></button>`).join('');
  el.innerHTML=`<div class="card ci"><div class="top"><span class="mut">درس ${fa(idx+1)} از ${fa(L.length)}</span><div class="dots">${dots}</div></div><div class="step${still?' still':''}"><p class="ask">امروز تکلیف دادن؟</p><h2 class="subj">${esc(s)}</h2>`
- +(yes?`<form class="yes" onsubmit="return sendYes(event)" style="display:flex"><input id="yt" aria-label="تکلیف ${esc(s)}" placeholder="چی دادن؟ (اختیاری)"><select id="ye" aria-label="زمان تخمینی">${EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'زمان؟'}</option>`).join('')}</select><button class="btn c" type="submit">ثبت</button></form>`
+ +(yes?`<form class="yes" onsubmit="return sendYes(event)" style="display:flex"><input id="yt" aria-label="تکلیف ${esc(s)}" placeholder="چی دادن؟ (اختیاری)">${pl.est?`<select id="ye" aria-label="زمان تخمینی">${EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'زمان؟'}</option>`).join('')}</select>`:''}<button class="btn c" type="submit">ثبت</button></form>`
  :`<div class="row"><button class="btn g" onclick="ans()">نه، نداد</button><button class="btn" onclick="askYes()">آره، داد</button></div>`)+'</div></div>';
  still=false;if(yes)setTimeout(()=>$('yt')&&$('yt').focus(),30)}
 const clearCk=s=>{tasks=tasks.filter(t=>t.ck!==TK+'|'+s)};
 function next(){idx=firstOpen();yes=false;if(idx<0)burst();save();render()}
 window.jump=i=>{idx=i;yes=false;renderCI()};window.askYes=()=>{yes=true;still=true;renderCI()};
 window.ans=()=>{const s=getL()[idx];clearCk(s);ck()[s]='n';next()};
-window.sendYes=e=>{e.preventDefault();const s=getL()[idx];clearCk(s);ck()[s]='y';tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,est:+$('ye').value||undefined,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
+window.sendYes=e=>{e.preventDefault();const s=getL()[idx];clearCk(s);ck()[s]='y';tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,est:(pl.est&&$('ye')&&+$('ye').value)||undefined,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
 
 /* ---- home ---- */
 function renderWK(){const act=tasks.filter(t=>!t.done).map(info);let h='',c=0;
@@ -243,10 +243,10 @@ function row(t,i,k){const lb=i.diff<=0?`تحویلش ${i.diff?'گذشته':'ام
  const sb=pl.sub&&t.subs&&t.subs.length,pv=sb?Math.round(t.subs.filter(s=>s.d).length/t.subs.length*100):0,pdn=P.pd[t.id];
  return `<div class="t${t.done?' done':''}${t.id===fresh?' new':''}" id="r${t.id}" style="--i:${k}"><button class="ck" role="checkbox" aria-checked="${t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
  +`<div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
- +(t.done?'':`<div class="mut">${lb}</div><div class="meta"><button class="chip" onclick="cyc(${t.id})" aria-label="تغییر زمان تخمینی">${t.est?fa(t.est)+' دقیقه':'زمان؟'}</button>${pdn!==undefined?`<span class="chip pn">${pdn===0?'پیشنهاد: امشب':'پیشنهاد: '+DN[P.days[pdn].d.getDay()]}</span>`:''}${pl.type&&t.type?`<span class="chip">${esc(t.type)}</span>`:''}${pl.timer&&t.spent?`<span class="chip">تمرکز: ${fa(t.spent)} دقیقه</span>`:''}</div>`)
+ +(t.done?'':`<div class="mut">${lb}</div><div class="meta">${pl.est?`<button class="chip" onclick="cyc(${t.id})" aria-label="تغییر زمان تخمینی">${t.est?fa(t.est)+' دقیقه':'زمان؟'}</button>`:''}${pdn!==undefined?`<span class="chip pn">${pdn===0?'پیشنهاد: امشب':'پیشنهاد: '+DN[P.days[pdn].d.getDay()]}</span>`:''}${pl.type&&t.type?`<span class="chip">${esc(t.type)}</span>`:''}${pl.timer&&t.spent?`<span class="chip">تمرکز: ${fa(t.spent)} دقیقه</span>`:''}</div>`)
  +(sb?`<div class="pb" style="margin-top:8px"><u style="--w:${pv}%"></u></div><div class="subs">${t.subs.map((s,j)=>`<button class="sk${s.d?' on':''}" role="checkbox" aria-checked="${s.d}" onclick="tgs(${t.id},${j})">${esc(s.t)}</button>`).join('')}</div>`:'')
  +(pl.timer&&!t.done?`<button class="tb" onclick="startT(${t.id})">۲۵ دقیقه تمرکز</button>`:'')
- +`</div><button class="x" aria-label="حذف تکلیف ${esc(t.sub)}" onclick="del(${t.id})">×</button></div>`}
+ +`</div><button class="x" aria-label="ویرایش تکلیف ${esc(t.sub)}" onclick="edit(${t.id})"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="x" aria-label="حذف تکلیف ${esc(t.sub)}" onclick="del(${t.id})">×</button></div>`}
 window.cyc=id=>{const t=tasks.find(x=>x.id===id);t.est=EST[(EST.indexOf(t.est||0)+1)%EST.length]||undefined;save();render()};
 window.tog=id=>{const t=tasks.find(x=>x.id===id);t.done=!t.done;t.dn=t.done?TK:undefined;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
  const left=tasks.filter(x=>!x.done&&info(x).diff<=1).length;save();if(t.done&&info(t).diff<=1&&left===0)burst();setTimeout(render,650)};
@@ -278,26 +278,27 @@ window.delEx=id=>{ex=ex.filter(e=>e.id!==id);save();render()};
 /* ---- stats ---- */
 function renderSt(){const dn=tasks.filter(t=>t.done),mins=dn.reduce((a,t)=>a+est(t),0);let st=0;
  for(let i=0;i<60;i++){const x=add(today,-i),l=S[x.getDay()]||[];if(!l.length)continue;const c=checks[iso(x)]||{};if(l.every(s=>c[s]))st++;else if(i>0)break}
- const w=[6,5,4,3,2,1,0].map(i=>{const x=add(today,-i);return{l:AB[x.getDay()],n:tasks.filter(t=>t.dn===iso(x)).length}}),mx=Math.max(1,...w.map(a=>a.n));
+ const ws=add(today,-((today.getDay()+1)%7)),w=[...Array(7)].map((_,i)=>{const x=add(ws,i);return{l:AB[x.getDay()],n:tasks.filter(t=>t.dn===iso(x)).length,f:x>today,t:+x===+today}}),mx=Math.max(1,...w.map(a=>a.n));
  const by={};tasks.forEach(t=>{(by[t.sub]=by[t.sub]||[0,0,0])[0]+=t.done?1:0;by[t.sub][1]++;by[t.sub][2]+=est(t)});const bs=Object.entries(by).sort((a,b)=>b[1][2]-a[1][2]).slice(0,6);
- const heat=[...Array(35)].map((_,i)=>{const x=add(today,i-34),n=tasks.filter(t=>t.dn===iso(x)).length;return`<i style="--i:${i};${n?`background:color-mix(in srgb,var(--clay) ${Math.min(100,n*35+25)}%,var(--soft))`:''}" title="${fa(n)} مشق"></i>`}).join('');
+ const heat=[AB[6],...AB.slice(0,6)].map(l=>`<span class="mut" style="text-align:center;font-size:12px">${l}</span>`).join('')+[...Array(35)].map((_,i)=>{const x=add(ws,i-28),n=tasks.filter(t=>t.dn===iso(x)).length;return`<i style="--i:${i};${x>today?'opacity:.35;':''}${n?`background:color-mix(in srgb,var(--clay) ${Math.min(100,n*35+25)}%,var(--soft))`:''}" title="${fa(n)} مشق"></i>`}).join('');
  $('stl').innerHTML=`<div class="kpi"><div class="card"><b>${fa(dn.length)}</b><span class="mut">انجام‌شده</span></div><div class="card"><b>${fa(tasks.length-dn.length)}</b><span class="mut">باز</span></div><div class="card"><b>${fa(st)}</b><span class="mut">روز پشت‌سرهم</span></div></div>`
- +`<div class="card"><h2>مشق‌های ۷ روز اخیر</h2><p class="mut">جمع زمان تخمینی کارهای انجام‌شده: ${fa(Math.round(mins/6)/10)} ساعت</p><div class="cols">${w.map((a,i)=>`<div class="col${a.n?'':' z'}"><span>${fa(a.n)}</span><u style="--h:${a.n/mx*100}%;--i:${i}"></u><span>${a.l}</span></div>`).join('')}</div></div>`
- +`<div class="card"><h2>۵ هفته‌ی اخیر</h2><p class="mut">هر خونه یه روز؛ پررنگ‌تر یعنی مشق بیشتری زدی.</p><div class="heat" role="img" aria-label="نقشه‌ی فعالیت ۵ هفته‌ی اخیر">${heat}</div></div>`
- +`<div class="card"><h2>کدوم درس بیشتر وقتت رو می‌گیره؟</h2>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${v[2]/bs[0][1][2]*100}%"></u></div><b>${fa(v[2])}′</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
+ +`<div class="card"><h2>مشق‌های این هفته</h2>${pl.est?`<p class="mut">جمع زمان تخمینی کارهای انجام‌شده: ${fa(Math.round(mins/6)/10)} ساعت</p>`:''}<div class="cols">${w.map((a,i)=>`<div class="col${a.n?'':' z'}${a.f?' f':''}${a.t?' tn':''}"><span>${fa(a.n)}</span><u style="--h:${a.n/mx*100}%;--i:${i}"></u><span>${a.l}</span></div>`).join('')}</div></div>`
+ +`<div class="card"><h2>۵ هفته‌ی اخیر</h2><p class="mut">هر ردیف یه هفته‌ست و از شنبه شروع می‌شه؛ پررنگ‌تر یعنی مشق بیشتری زدی.</p><div class="heat" role="img" aria-label="نقشه‌ی فعالیت ۵ هفته‌ی اخیر">${heat}</div></div>`
+ +`<div class="card"><h2>${pl.est?'کدوم درس بیشتر وقتت رو می‌گیره؟':'کدوم درس بیشتر مشق داره؟'}</h2>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${v[2]/bs[0][1][2]*100}%"></u></div><b>${pl.est?fa(v[2])+'′':fa(v[1])}</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
 
 /* ---- plugins ---- */
-const PL=[['due','تحویل سفارشی','وقتی معلم گفته «تا آخر هفته»، تاریخ دقیق رو خودت بذار. برنامه‌ی شب‌ها بر اساس همین تاریخ چیده می‌شه.','<span class="chip">تحویل: چهارشنبه</span>'],
+const PL=[['est','زمان تخمینی','برای هر مشق بنویس چقدر طول می‌کشه تا برنامه‌ی شب‌ها دقیق‌تر بچینه. بدون این افزونه، هر مشق ۲۰ دقیقه حساب می‌شه و هشدار سنگینی باز هم کار می‌کنه.','<span class="chip">۳۰ دقیقه</span><span class="chip">۴۵ دقیقه</span>'],
+['due','تحویل سفارشی','وقتی معلم گفته «تا آخر هفته»، تاریخ دقیق رو خودت بذار. برنامه‌ی شب‌ها بر اساس همین تاریخ چیده می‌شه.','<span class="chip">تحویل: چهارشنبه</span>'],
 ['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه. حفظ و املا همیشه آخر شب می‌افتن.','<span class="chip">کتبی</span><span class="chip">املا و حفظ</span><span class="chip">پروژه</span>'],
 ['sub','زیرکار','یه تکلیف رو به چند مرحله بشکن. تکلیف نیمه‌کاره تو برنامه سبک‌تر حساب می‌شه.','<div class="pb" style="flex:1;min-width:120px"><u style="--w:60%"></u></div><span class="chip">۲ از ۳</span>'],
 ['timer','تایمر تمرکز','۲۵ دقیقه تمرکز کنار هر تکلیف. دقیقه‌هایی که کار کردی از زمان باقی‌مونده‌ی امشب کم می‌شه.','<b class="big" style="font-size:30px">۲۵:۰۰</b>']];
 function renderPl(){$('pll').innerHTML=PL.map(([k,n,d,pv],i)=>`<div class="card pl" style="animation:up .5s var(--e) ${i*70}ms both"><div><h3>${n}</h3><p class="mut">${d}</p><div class="pv" aria-hidden="true">${pv}</div></div><button class="sw" role="switch" aria-checked="${!!pl[k]}" aria-label="${n}" onclick="tp('${k}')"></button></div>`).join('')+'<p class="mut" style="text-align:center">افزونه‌های بیشتر بعداً اضافه می‌شن.</p>';
- $('fdue').hidden=!pl.due;$('ftype').hidden=!pl.type;$('fsub').hidden=!pl.sub}
+ $('fest').hidden=!pl.est;$('fdue').hidden=!pl.due;$('ftype').hidden=!pl.type;$('fsub').hidden=!pl.sub}
 window.tp=k=>{pl[k]=!pl[k];if(k==='timer'&&!pl[k])stopT(true);save();render();toast(PL.find(p=>p[0]===k)[1]+(pl[k]?' روشن شد':' خاموش شد'))};
 
 /* ---- prefs ---- */
 function renderPr(){$('dl').innerHTML=allSubs().map(s=>`<option value="${esc(s)}">`).join('');
- $('prl').innerHTML=`<div class="card"><h2>ظرفیت هر شب</h2><p class="mut">چند دقیقه برای مشق وقت داری؟ شب‌های بدون مدرسه دو برابر حساب می‌شن. هشدار سنگینی بر اساس همین عدده.</p><div class="seg">${CAPS.map(m=>`<button aria-pressed="${cfg.cap===m}" onclick="setCap(${m})">${fa(m)}′</button>`).join('')}</div></div>`
+ $('prl').innerHTML=`<div class="card"><h2>ظرفیت هر شب</h2><p class="mut">چند دقیقه برای مشق وقت داری؟ شب‌های بدون مدرسه دو برابر حساب می‌شن. هشدار سنگینی بر اساس همین عدده؛ بدون افزونه‌ی زمان تخمینی، هر مشق ۲۰ دقیقه حساب می‌شه.</p><div class="seg">${CAPS.map(m=>`<button aria-pressed="${cfg.cap===m}" onclick="setCap(${m})">${fa(m)}′</button>`).join('')}</div></div>`
  +`<div class="card"><h2>برنامه‌ی کلاسی</h2><p class="mut">فقط درس‌هایی که تکلیف می‌دن. روزی که خالیش کنی، تعطیل حساب می‌شه.</p></div>`
  +D6.map((d,i)=>`<div class="card" style="animation:up .5s var(--e) ${i*60}ms both"><h3>${DN[d]}</h3><div class="chips">${(S[d]||[]).map((s,j)=>`<span class="chip">${esc(s)}<button aria-label="حذف ${esc(s)} از ${DN[d]}" onclick="rmS(${d},${j})">×</button></span>`).join('')||'<span class="mut">تعطیل</span>'}</div><form style="grid-template-columns:1fr auto" onsubmit="return addS(${d},event)"><input list="dl" id="ns${d}" aria-label="درس جدید برای ${DN[d]}" placeholder="اسم درس"><button class="btn g" type="submit">افزودن</button></form></div>`).join('')
  +`<div class="card"><h2>داده‌ها</h2><div class="row"><button class="btn g" onclick="rstS()">برنامه‌ی پیش‌فرض</button><button class="btn g" id="wipe" onclick="wipe()">پاک کردن همه‌چیز</button></div></div>`
@@ -315,10 +316,14 @@ function hint(){const d=nextClass($('sub').value,parse($('d').value||TK));$('hin
 $('est').innerHTML=EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'نامشخص'}</option>`).join('');
 $('sub').onchange=$('d').onchange=hint;
 $('tg').onclick=()=>{const o=$('fm').classList.toggle('open');$('tg').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('txt').focus(),300)};
-$('f').onsubmit=e=>{e.preventDefault();const o={id:fresh=Date.now(),sub:$('sub').value,txt:$('txt').value.trim(),as:$('d').value,done:false};
- if(+$('est').value)o.est=+$('est').value;if(pl.due&&$('due').value)o.due=$('due').value;if(pl.type)o.type=$('typ').value;
- if(pl.sub){const a=$('sbs').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);if(a.length)o.subs=a.map(x=>({t:x,d:false}))}
- tasks.push(o);$('txt').value=$('sbs').value=$('due').value='';save();render();toast('اضافه شد')};
+let editId=0;
+function resetF(){editId=0;$('txt').value=$('sbs').value=$('due').value='';$('est').value='0';$('d').value=TK;hint();$('fh').textContent='تکلیف جدید';$('sb').textContent='اضافه کن';$('cx').hidden=true}
+window.edit=id=>{const t=tasks.find(x=>x.id===id);editId=id;$('sub').value=t.sub;$('txt').value=t.txt||'';$('d').value=t.as;$('est').value=t.est||0;$('typ').value=t.type||'کتبی';$('due').value=t.due||'';$('sbs').value=(t.subs||[]).map(s=>s.t).join('، ');hint();$('fh').textContent='ویرایش تکلیف';$('sb').textContent='ذخیره‌ی تغییرات';$('cx').hidden=false;if(!$('fm').classList.contains('open'))$('tg').click();$('fm').scrollIntoView({behavior:'smooth',block:'center'})};
+$('cx').onclick=resetF;
+$('f').onsubmit=e=>{e.preventDefault();const ed=editId&&tasks.find(x=>x.id===editId),o=ed||{id:fresh=Date.now(),done:false};o.sub=$('sub').value;o.txt=$('txt').value.trim();o.as=$('d').value;
+ if(pl.est)o.est=+$('est').value||undefined;if(pl.due)o.due=$('due').value||undefined;if(pl.type)o.type=$('typ').value;
+ if(pl.sub){const a=$('sbs').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean),old=o.subs||[];o.subs=a.length?a.map(x=>({t:x,d:(old.find(q=>q.t===x)||{}).d||false})):undefined}
+ if(!ed)tasks.push(o);resetF();save();render();toast(ed?'ذخیره شد':'اضافه شد')};
 $('ef').onsubmit=e=>{e.preventDefault();ex.push({id:Date.now(),sub:$('esub').value,kind:$('ekind').value,date:$('edate').value,note:$('enote').value.trim()});$('enote').value='';save();render();toast('ثبت شد')};
 
 function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl();renderTM();renderBan();renderCI();renderPlan();renderWK();renderOut();renderEx();renderSt();renderPr();
