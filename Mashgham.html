@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مشقام</title>
+<title>مشق‌هام</title>
 <meta name="claude:search" content="برنامه‌ریز مشق مدرسه به فارسی با ظاهر گرم و کاغذی. هر روز می‌پرسد چه تکلیفی داده‌اند، زمان تخمینی هر مشق را ثبت می‌کند، برای هر شب برنامه می‌چیند و اگر امشب سنگین باشد هشدار می‌دهد. امتحان و کوییز، آمار، افزونه‌های اختیاری و تنظیمات برنامه کلاسی هم دارد.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -331,7 +331,7 @@ function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl(
  $('dt').textContent='امروز '+DN[today.getDay()]+(getL().length?' · '+fa(getL().length)+' درس با تکلیف':'')}
 $('d').value=TK;$('edate').value=TK;
 /* ---- Supabase sync ---- */
-const SB_URL='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aWhrYmZ2eGRheGpncWV4Z25tIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NzU3ODgyNywiZXhwIjoyMTEzMTU0ODI3fQ.xuP-1gfWnoYxOK0gEg8hturrY8qCf13ajmshWkzEcDQ',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aWhrYmZ2eGRheGpncWV4Z25tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzg4MjcsImV4cCI6MjExMzE1NDgyN30.JPeG2cZ_14CjqIM0I6eRLolqD934M3dLTOd4-UpVERg';
+const SB_URL='YOUR-PROJECT-URL',SB_KEY='YOUR-ANON-KEY';
 let sb=null,sbUser=null,pushT=0,adopting=false,lastT=0;
 try{lastT=+localStorage.getItem('mashgh_t')||0}catch(e){}
 const snap=()=>({S,tasks,checks,ex,pl,cfg});
@@ -352,19 +352,21 @@ async function pull(){if(!sb||!sbUser)return;
  if((r._t||0)>lastT){adopting=true;adopt(r);adopting=false;lastT=r._t||0;try{localStorage.setItem('mashgh_t',lastT);localStorage.removeItem('mashgh_dirty')}catch(e){}}
  cloudUI('همگام شد ✓')}
 function cloudUI(msg){const el=$('cloud');if(!el)return;const m=esc(msg||'');
- el.innerHTML=!sb?'<div class="card"><h2>همگام‌سازی</h2><p class="mut">هنوز تنظیم نشده؛ آدرس و کلید Supabase تو فایل پر نشده.</p></div>'
+ el.innerHTML=!sb?`<div class="card"><h2>همگام‌سازی</h2><p class="mut">فعال نیست.</p><p class="mut">${m}</p></div>`
  :sbUser?`<div class="card"><h2>همگام‌سازی</h2><p class="mut">وارد شدی: ${esc(sbUser.email)}</p><p class="mut">${m}</p><div class="row"><button class="btn g" onclick="pull()">همین الان همگام کن</button><button class="btn g" onclick="sbOut()">خروج</button></div></div>`
  :`<div class="card"><h2>همگام‌سازی</h2><p class="mut">با ورود، داده‌هات بین دستگاه‌ها و چت Claude مشترک می‌شه.</p><form onsubmit="return sbIn(event)"><label>ایمیل<input id="ce" type="email" required autocomplete="email"></label><label>رمز عبور (حداقل ۶ حرف)<input id="cp" type="password" required minlength="6" autocomplete="current-password"></label><div class="row" style="margin:0"><button class="btn" type="submit">ورود</button><button class="btn g" type="button" onclick="sbUp()">ساخت حساب</button></div></form><p class="mut">${m}</p></div>`}
 window.sbIn=e=>{e.preventDefault();sb.auth.signInWithPassword({email:$('ce').value,password:$('cp').value}).then(r=>{if(r.error)cloudUI(r.error.message)});return false};
 window.sbUp=()=>{const ce=$('ce'),cp=$('cp');if(!ce.value||cp.value.length<6){cloudUI('ایمیل و رمز (حداقل ۶ حرف) رو پر کن');return}
  sb.auth.signUp({email:ce.value,password:cp.value}).then(r=>{if(r.error)cloudUI(r.error.message);else if(!r.data.session)cloudUI('حساب ساخته شد؛ ایمیلت رو برای تأیید چک کن')})};
 window.sbOut=()=>{sb.auth.signOut()};
-function initSB(){if(!window.supabase||SB_URL.startsWith('YOUR'))return cloudUI();
- sb=supabase.createClient(SB_URL,SB_KEY);
- sb.auth.onAuthStateChange((_e,sess)=>{sbUser=sess?sess.user:null;cloudUI();if(sbUser)setTimeout(pull,0)});cloudUI()}
+function initSB(){try{
+ if(!window.supabase)return cloudUI('کتابخونه‌ی Supabase لود نشد (شبکه یا فیلتر؟)');
+ if(SB_URL.startsWith('YOUR')||SB_KEY.startsWith('YOUR'))return cloudUI('آدرس یا کلید Supabase هنوز تو فایل پر نشده');
+ sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim());
+ sb.auth.onAuthStateChange((_e,sess)=>{sbUser=sess?sess.user:null;cloudUI();if(sbUser)setTimeout(pull,0)});cloudUI()
+}catch(e){sb=null;cloudUI('خطا در راه‌اندازی: '+e.message)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-initSB();
-go();if(document.fonts)document.fonts.ready.then(mv);setTimeout(()=>document.body.classList.remove('an'),1800);
+go();if(document.fonts)document.fonts.ready.then(mv);setTimeout(()=>document.body.classList.remove('an'),1800);initSB();
 </script>
 </body>
 </html>
