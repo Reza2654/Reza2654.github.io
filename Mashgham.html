@@ -331,7 +331,7 @@ function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl(
  $('dt').textContent='امروز '+DN[today.getDay()]+(getL().length?' · '+fa(getL().length)+' درس با تکلیف':'')}
 $('d').value=TK;$('edate').value=TK;
 /* ---- Supabase sync ---- */
-const SB_URL='YOUR-PROJECT-URL',SB_KEY='YOUR-ANON-KEY';
+const SB_URL='https://ttihkbfvxdaxjgqexgnm.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aWhrYmZ2eGRheGpncWV4Z25tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzg4MjcsImV4cCI6MjExMzE1NDgyN30.JPeG2cZ_14CjqIM0I6eRLolqD934M3dLTOd4-UpVERg';
 let sb=null,sbUser=null,pushT=0,adopting=false,lastT=0;
 try{lastT=+localStorage.getItem('mashgh_t')||0}catch(e){}
 const snap=()=>({S,tasks,checks,ex,pl,cfg});
