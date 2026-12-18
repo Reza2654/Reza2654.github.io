@@ -154,10 +154,11 @@ form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 </section>
 <section class="pg" id="p-stats" hidden><div id="stl"></div></section>
 <section class="pg" id="p-plugins" hidden><p class="mut" style="margin:0 4px 14px">قابلیت‌های اضافه که به‌طور عادی خاموشن. روشن‌شون کنی، تو فرم، کارت تکلیف‌ها و برنامه‌ی شب‌ها اثر می‌ذارن.</p><div id="pll"></div></section>
-<section class="pg" id="p-prefs" hidden><div id="prl"></div></section>
+<section class="pg" id="p-prefs" hidden><div id="cloud"></div><div id="prl"></div></section>
 </main>
 <datalist id="dl"></datalist>
 <div id="toast" role="status" aria-live="polite"></div><div id="fx" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const DEF={6:['دینی','زبان','روانخوانی قران','بیایید فکر کنیم','هندسه','حساب'],0:['زیست','فارسی','فیزیک','تفکر','نگارش','مطالعات'],1:['زبان'],2:['هندسه','حساب','کامپیوتر','دینی'],3:['فیزیک','املا','مفاهیم قران','عربیک','همراه خوبان'],4:['هنر','زیست','الوان','حساب']};
 const DN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],AB=['ی','د','س','چ','پ','ج','ش'],D6=[6,0,1,2,3,4],EST=[0,10,20,30,45,60,90],CAPS=[60,90,120,150,180];
@@ -170,7 +171,7 @@ const today=new Date();today.setHours(0,0,0,0);const TK=iso(today);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const K={S:'mashgh_sch',T:'mashgh',C:'mashgh_ck',E:'mashgh_ex',P:'mashgh_pl',G:'mashgh_cfg'};
 let S=load(K.S,DEF),tasks=load(K.T,[]),checks=load(K.C,{}),ex=load(K.E,[]),pl=load(K.P,{}),cfg=load(K.G,{cap:120});
-const save=()=>{try{localStorage.setItem(K.S,JSON.stringify(S));localStorage.setItem(K.T,JSON.stringify(tasks));localStorage.setItem(K.C,JSON.stringify(checks));localStorage.setItem(K.E,JSON.stringify(ex));localStorage.setItem(K.P,JSON.stringify(pl));localStorage.setItem(K.G,JSON.stringify(cfg))}catch(e){}};
+const save=()=>{cloudDirty();try{localStorage.setItem(K.S,JSON.stringify(S));localStorage.setItem(K.T,JSON.stringify(tasks));localStorage.setItem(K.C,JSON.stringify(checks));localStorage.setItem(K.E,JSON.stringify(ex));localStorage.setItem(K.P,JSON.stringify(pl));localStorage.setItem(K.G,JSON.stringify(cfg))}catch(e){}};
 const getL=()=>S[today.getDay()]||[],isSchool=d=>(S[d.getDay()]||[]).length>0;
 const allSubs=()=>[...new Set([...Object.values(S).flat(),...Object.values(DEF).flat()])];
 const nextClass=(s,f)=>{for(let i=1;i<=14;i++){const x=add(f,i);if((S[x.getDay()]||[]).includes(s))return x}};
@@ -178,7 +179,7 @@ let idx=0,yes=false,still=false,fresh=0,tmr=null,tki=null,P=null;
 const ck=()=>checks[TK]||(checks[TK]={}),firstOpen=()=>getL().findIndex(s=>!ck()[s]);idx=firstOpen();
 
 function info(t){const due=t.due?parse(t.due):(nextClass(t.sub,parse(t.as))||add(parse(t.as),7)),diff=Math.round((due-today)/864e5);return{due,diff,g:diff<=0?'late':diff===1?'urg':'free'}}
-const est=t=>(pl.est&&t.est)||20;
+const est=t=>(pl.est&&t.est)||20,CAP=()=>pl.est?cfg.cap:Math.round(cfg.cap/20);
 function rem(t){if(t.done)return 0;let m=est(t);if(pl.sub&&t.subs&&t.subs.length)m*=1-t.subs.filter(s=>s.d).length/t.subs.length;if(pl.timer)m-=t.spent||0;return Math.max(5,Math.round(m))}
 function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),2400)}
 function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#d97757','#141413','#2f7d4f','#e8e6dc'];
@@ -186,10 +187,10 @@ function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
 
 /* ---- planner: decides which homework goes on which night ---- */
 function plan(){
- const days=[...Array(8)].map((_,i)=>{const d=add(today,i);return{d,it:[],m:0,cap:isSchool(d)?cfg.cap:cfg.cap*2}});
- ex.forEach(e=>{const dd=Math.round((parse(e.date)-today)/864e5);for(let k=Math.max(0,dd-3);k<dd&&k<8;k++){days[k].it.push({k:'s',n:'مرور '+e.sub,m:25});days[k].m+=25}});
+ const days=[...Array(8)].map((_,i)=>{const d=add(today,i);return{d,it:[],m:0,cap:isSchool(d)?CAP():CAP()*2}});
+ ex.forEach(e=>{const dd=Math.round((parse(e.date)-today)/864e5);for(let k=Math.max(0,dd-3);k<dd&&k<8;k++){days[k].it.push({k:'s',n:'مرور '+e.sub,m:pl.est?25:1});days[k].m+=pl.est?25:1}});
  let forced=days[0].m;const pd={};
- tasks.filter(t=>!t.done).map(t=>({t,m:rem(t),dl:Math.min(7,Math.max(0,info(t).diff-1))})).sort((a,b)=>a.dl-b.dl||b.m-a.m).forEach(x=>{
+ tasks.filter(t=>!t.done).map(t=>({t,m:pl.est?rem(t):1,dl:Math.min(7,Math.max(0,info(t).diff-1))})).sort((a,b)=>a.dl-b.dl||b.m-a.m).forEach(x=>{
   if(x.dl===0)forced+=x.m;let b=0,br=9;
   for(let i=0;i<=x.dl;i++){const r=days[i].m/days[i].cap;if(r<br-1e-9){br=r;b=i}}
   days[b].it.push({k:'t',t:x.t,m:x.m});days[b].m+=x.m;pd[x.t.id]=b});
@@ -198,13 +199,13 @@ function plan(){
  return{days,pd,forced}}
 function renderPlan(){const T=P.days[0];
  if(!T.it.length&&!tasks.some(t=>!t.done)){$('plan').innerHTML='';return}
- const r=T.m/T.cap,cl=r>1?'r':r>.8?'o':'',fo=P.forced>T.cap;
- const msg=fo?`هشدار سنگینی: امشب حدود ${fa(P.forced)} دقیقه کار اجباری داری، ولی ظرفیتت ${fa(T.cap)} دقیقه‌ست. زودتر شروع کن، سبک‌ها رو اول بزن یا از معلم مهلت بگیر.`:r>1?`امشب سنگینه: حدود ${fa(T.m)} دقیقه از ${fa(T.cap)}.`:T.m?(r>.8?'امشب تقریباً پره؛ بی‌وقفه پیش برو.':'امشب راحته؛ بیشتر از ظرفیتت نیست.'):'امشب کاری نداری.';
- const nights=P.days.slice(1,5).map(d=>`<div class="hb"><span>${DN[d.d.getDay()]}</span><div class="load ${d.m>d.cap?'r':d.m>d.cap*.8?'o':''}" style="margin:0"><u style="--w:${Math.min(100,d.m/d.cap*100)}%"></u></div><b>${fa(d.m)}′</b></div>`).join('');
- $('plan').innerHTML=`<div class="card${fo?' warn':''}"><h2>برنامه‌ی امشب</h2><p class="mut msg">${msg}</p><div class="load ${cl}" role="img" aria-label="${fa(T.m)} دقیقه از ${fa(T.cap)}"><u style="--w:${Math.min(100,r*100)}%"></u></div>`
- +`<div class="top" style="margin:0"><span class="mut">${fa(T.m)} دقیقه</span><span class="mut">ظرفیت: ${fa(T.cap)}</span></div>`
+ const r=T.m/T.cap,cl=r>1?'r':r>.8?'o':'',fo=P.forced>T.cap,un=pl.est?'دقیقه':'تکلیف';
+ const msg=fo?`هشدار سنگینی: امشب ${pl.est?'حدود ':''}${fa(P.forced)} ${un} ${pl.est?'کار ':''}اجباری داری، ولی ظرفیتت ${fa(T.cap)} ${un}‌ست. زودتر شروع کن، سبک‌ها رو اول بزن یا از معلم مهلت بگیر.`:r>1?`امشب سنگینه: ${pl.est?'حدود ':''}${fa(T.m)} ${un} از ${fa(T.cap)}.`:T.m?(r>.8?'امشب تقریباً پره؛ بی‌وقفه پیش برو.':'امشب راحته؛ بیشتر از ظرفیتت نیست.'):'امشب کاری نداری.';
+ const nights=P.days.slice(1,5).map(d=>`<div class="hb"><span>${DN[d.d.getDay()]}</span><div class="load ${d.m>d.cap?'r':d.m>d.cap*.8?'o':''}" style="margin:0"><u style="--w:${Math.min(100,d.m/d.cap*100)}%"></u></div><b>${fa(d.m)}${pl.est?'′':' تا'}</b></div>`).join('');
+ $('plan').innerHTML=`<div class="card${fo?' warn':''}"><h2>برنامه‌ی امشب</h2><p class="mut msg">${msg}</p><div class="load ${cl}" role="img" aria-label="${fa(T.m)} ${un} از ${fa(T.cap)}"><u style="--w:${Math.min(100,r*100)}%"></u></div>`
+ +`<div class="top" style="margin:0"><span class="mut">${fa(T.m)} ${un}</span><span class="mut">ظرفیت: ${fa(T.cap)} ${un}</span></div>`
  +T.it.map((x,i)=>`<div class="pi"><span class="no">${fa(i+1)}</span><div class="nm">${x.k==='s'?esc(x.n)+' <span class="chip">امتحان</span>':esc(x.t.sub)+(x.t.txt?' — '+esc(x.t.txt):'')+(pl.type&&x.t.type?` <span class="chip">${esc(x.t.type)}</span>`:'')}</div>${pl.est?`<small>${fa(x.m)} دقیقه</small>`:''}${pl.timer&&x.k==='t'?`<button class="chip" onclick="startT(${x.t.id})">شروع</button>`:''}</div>`).join('')
- +(T.it.length>1?'<p class="mut" style="margin-top:8px">ترتیب پیشنهادی: اول سنگین‌ترها، حفظ و مرور آخر شب.</p>':'')+(!pl.est&&T.it.length?'<p class="mut" style="margin-top:6px">بدون افزونه‌ی «زمان تخمینی»، هر مشق ۲۰ دقیقه حساب می‌شه. برای حساب دقیق‌تر از صفحه‌ی افزونه‌ها روشنش کن.</p>':'')
+ +(T.it.length>1?'<p class="mut" style="margin-top:8px">ترتیب پیشنهادی: اول سنگین‌ترها، حفظ و مرور آخر شب.</p>':'')+(!pl.est&&T.it.length?'<p class="mut" style="margin-top:6px">بدون افزونه‌ی «زمان تخمینی»، هشدار و پیش‌بینی شب‌ها بر اساس تعداد تکلیف‌هاست. برای حساب بر اساس دقیقه، از صفحه‌ی افزونه‌ها روشنش کن.</p>':'')
  +`<h3 style="margin:16px 0 0;font-size:20px">شب‌های بعد</h3><p class="mut">تکلیف‌های وقت‌دار روی شب‌هایی که کمتر شلوغن پخش شدن.</p>${nights}</div>`}
 
 /* ---- navigation ---- */
@@ -287,7 +288,7 @@ function renderSt(){const dn=tasks.filter(t=>t.done),mins=dn.reduce((a,t)=>a+est
  +`<div class="card"><h2>${pl.est?'کدوم درس بیشتر وقتت رو می‌گیره؟':'کدوم درس بیشتر مشق داره؟'}</h2>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${v[2]/bs[0][1][2]*100}%"></u></div><b>${pl.est?fa(v[2])+'′':fa(v[1])}</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
 
 /* ---- plugins ---- */
-const PL=[['est','زمان تخمینی','برای هر مشق بنویس چقدر طول می‌کشه تا برنامه‌ی شب‌ها دقیق‌تر بچینه. بدون این افزونه، هر مشق ۲۰ دقیقه حساب می‌شه و هشدار سنگینی باز هم کار می‌کنه.','<span class="chip">۳۰ دقیقه</span><span class="chip">۴۵ دقیقه</span>'],
+const PL=[['est','زمان تخمینی','برای هر مشق بنویس چقدر طول می‌کشه تا برنامه‌ی شب‌ها دقیق‌تر بچینه. بدون این افزونه، هشدار سنگینی و پیش‌بینی شب‌ها باز هم کار می‌کنه، ولی بر اساس تعداد تکلیف‌ها.','<span class="chip">۳۰ دقیقه</span><span class="chip">۴۵ دقیقه</span>'],
 ['due','تحویل سفارشی','وقتی معلم گفته «تا آخر هفته»، تاریخ دقیق رو خودت بذار. برنامه‌ی شب‌ها بر اساس همین تاریخ چیده می‌شه.','<span class="chip">تحویل: چهارشنبه</span>'],
 ['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه. حفظ و املا همیشه آخر شب می‌افتن.','<span class="chip">کتبی</span><span class="chip">املا و حفظ</span><span class="chip">پروژه</span>'],
 ['sub','زیرکار','یه تکلیف رو به چند مرحله بشکن. تکلیف نیمه‌کاره تو برنامه سبک‌تر حساب می‌شه.','<div class="pb" style="flex:1;min-width:120px"><u style="--w:60%"></u></div><span class="chip">۲ از ۳</span>'],
@@ -298,7 +299,7 @@ window.tp=k=>{pl[k]=!pl[k];if(k==='timer'&&!pl[k])stopT(true);save();render();to
 
 /* ---- prefs ---- */
 function renderPr(){$('dl').innerHTML=allSubs().map(s=>`<option value="${esc(s)}">`).join('');
- $('prl').innerHTML=`<div class="card"><h2>ظرفیت هر شب</h2><p class="mut">چند دقیقه برای مشق وقت داری؟ شب‌های بدون مدرسه دو برابر حساب می‌شن. هشدار سنگینی بر اساس همین عدده؛ بدون افزونه‌ی زمان تخمینی، هر مشق ۲۰ دقیقه حساب می‌شه.</p><div class="seg">${CAPS.map(m=>`<button aria-pressed="${cfg.cap===m}" onclick="setCap(${m})">${fa(m)}′</button>`).join('')}</div></div>`
+ $('prl').innerHTML=`<div class="card"><h2>ظرفیت هر شب</h2><p class="mut">${pl.est?'چند دقیقه برای مشق وقت داری؟':'شبی چند تا مشق می‌تونی بزنی؟'} شب‌های بدون مدرسه دو برابر حساب می‌شن. هشدار سنگینی بر اساس همین عدده‌ست.</p><div class="seg">${CAPS.map(m=>`<button aria-pressed="${cfg.cap===m}" onclick="setCap(${m})">${pl.est?fa(m)+'′':fa(Math.round(m/20))+' تکلیف'}</button>`).join('')}</div></div>`
  +`<div class="card"><h2>برنامه‌ی کلاسی</h2><p class="mut">فقط درس‌هایی که تکلیف می‌دن. روزی که خالیش کنی، تعطیل حساب می‌شه.</p></div>`
  +D6.map((d,i)=>`<div class="card" style="animation:up .5s var(--e) ${i*60}ms both"><h3>${DN[d]}</h3><div class="chips">${(S[d]||[]).map((s,j)=>`<span class="chip">${esc(s)}<button aria-label="حذف ${esc(s)} از ${DN[d]}" onclick="rmS(${d},${j})">×</button></span>`).join('')||'<span class="mut">تعطیل</span>'}</div><form style="grid-template-columns:1fr auto" onsubmit="return addS(${d},event)"><input list="dl" id="ns${d}" aria-label="درس جدید برای ${DN[d]}" placeholder="اسم درس"><button class="btn g" type="submit">افزودن</button></form></div>`).join('')
  +`<div class="card"><h2>داده‌ها</h2><div class="row"><button class="btn g" onclick="rstS()">برنامه‌ی پیش‌فرض</button><button class="btn g" id="wipe" onclick="wipe()">پاک کردن همه‌چیز</button></div></div>`
@@ -329,6 +330,40 @@ $('ef').onsubmit=e=>{e.preventDefault();ex.push({id:Date.now(),sub:$('esub').val
 function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl();renderTM();renderBan();renderCI();renderPlan();renderWK();renderOut();renderEx();renderSt();renderPr();
  $('dt').textContent='امروز '+DN[today.getDay()]+(getL().length?' · '+fa(getL().length)+' درس با تکلیف':'')}
 $('d').value=TK;$('edate').value=TK;
+/* ---- Supabase sync ---- */
+const SB_URL='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aWhrYmZ2eGRheGpncWV4Z25tIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NzU3ODgyNywiZXhwIjoyMTEzMTU0ODI3fQ.xuP-1gfWnoYxOK0gEg8hturrY8qCf13ajmshWkzEcDQ',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0aWhrYmZ2eGRheGpncWV4Z25tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzg4MjcsImV4cCI6MjExMzE1NDgyN30.JPeG2cZ_14CjqIM0I6eRLolqD934M3dLTOd4-UpVERg';
+let sb=null,sbUser=null,pushT=0,adopting=false,lastT=0;
+try{lastT=+localStorage.getItem('mashgh_t')||0}catch(e){}
+const snap=()=>({S,tasks,checks,ex,pl,cfg});
+function cloudDirty(){if(adopting)return;try{localStorage.setItem('mashgh_dirty','1')}catch(e){}
+ if(!sb||!sbUser)return;clearTimeout(pushT);pushT=setTimeout(push,800)}
+async function push(){const d=snap();d._t=Date.now();
+ const{error}=await sb.from('app_state').upsert({user_id:sbUser.id,data:d,updated_at:new Date().toISOString()});
+ if(!error){lastT=d._t;try{localStorage.setItem('mashgh_t',lastT);localStorage.removeItem('mashgh_dirty')}catch(e){}}
+ cloudUI(error?'خطا در ذخیره: '+error.message:'همگام شد ✓')}
+function adopt(d){S=d.S&&Object.keys(d.S).length?d.S:S;tasks=d.tasks||[];checks=d.checks||{};ex=d.ex||[];pl=d.pl||{};cfg=d.cfg||{cap:120};idx=firstOpen();save();render()}
+async function pull(){if(!sb||!sbUser)return;
+ const{data,error}=await sb.from('app_state').select('data').eq('user_id',sbUser.id).maybeSingle();
+ if(error){cloudUI('خطا: '+error.message);return}
+ if(!data){await push();return}
+ let dirty=false;try{dirty=!!localStorage.getItem('mashgh_dirty')}catch(e){}
+ if(dirty&&lastT){await push();return}
+ const r=data.data||{};
+ if((r._t||0)>lastT){adopting=true;adopt(r);adopting=false;lastT=r._t||0;try{localStorage.setItem('mashgh_t',lastT);localStorage.removeItem('mashgh_dirty')}catch(e){}}
+ cloudUI('همگام شد ✓')}
+function cloudUI(msg){const el=$('cloud');if(!el)return;const m=esc(msg||'');
+ el.innerHTML=!sb?'<div class="card"><h2>همگام‌سازی</h2><p class="mut">هنوز تنظیم نشده؛ آدرس و کلید Supabase تو فایل پر نشده.</p></div>'
+ :sbUser?`<div class="card"><h2>همگام‌سازی</h2><p class="mut">وارد شدی: ${esc(sbUser.email)}</p><p class="mut">${m}</p><div class="row"><button class="btn g" onclick="pull()">همین الان همگام کن</button><button class="btn g" onclick="sbOut()">خروج</button></div></div>`
+ :`<div class="card"><h2>همگام‌سازی</h2><p class="mut">با ورود، داده‌هات بین دستگاه‌ها و چت Claude مشترک می‌شه.</p><form onsubmit="return sbIn(event)"><label>ایمیل<input id="ce" type="email" required autocomplete="email"></label><label>رمز عبور (حداقل ۶ حرف)<input id="cp" type="password" required minlength="6" autocomplete="current-password"></label><div class="row" style="margin:0"><button class="btn" type="submit">ورود</button><button class="btn g" type="button" onclick="sbUp()">ساخت حساب</button></div></form><p class="mut">${m}</p></div>`}
+window.sbIn=e=>{e.preventDefault();sb.auth.signInWithPassword({email:$('ce').value,password:$('cp').value}).then(r=>{if(r.error)cloudUI(r.error.message)});return false};
+window.sbUp=()=>{const ce=$('ce'),cp=$('cp');if(!ce.value||cp.value.length<6){cloudUI('ایمیل و رمز (حداقل ۶ حرف) رو پر کن');return}
+ sb.auth.signUp({email:ce.value,password:cp.value}).then(r=>{if(r.error)cloudUI(r.error.message);else if(!r.data.session)cloudUI('حساب ساخته شد؛ ایمیلت رو برای تأیید چک کن')})};
+window.sbOut=()=>{sb.auth.signOut()};
+function initSB(){if(!window.supabase||SB_URL.startsWith('YOUR'))return cloudUI();
+ sb=supabase.createClient(SB_URL,SB_KEY);
+ sb.auth.onAuthStateChange((_e,sess)=>{sbUser=sess?sess.user:null;cloudUI();if(sbUser)setTimeout(pull,0)});cloudUI()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+initSB();
 go();if(document.fonts)document.fonts.ready.then(mv);setTimeout(()=>document.body.classList.remove('an'),1800);
 </script>
 </body>
