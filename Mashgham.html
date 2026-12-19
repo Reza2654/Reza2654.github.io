@@ -154,7 +154,7 @@ form{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:1
 </section>
 <section class="pg" id="p-stats" hidden><div id="stl"></div></section>
 <section class="pg" id="p-plugins" hidden><p class="mut" style="margin:0 4px 14px">قابلیت‌های اضافه که به‌طور عادی خاموشن. روشن‌شون کنی، تو فرم، کارت تکلیف‌ها و برنامه‌ی شب‌ها اثر می‌ذارن.</p><div id="pll"></div></section>
-<section class="pg" id="p-prefs" hidden><div id="cloud"></div><div id="prl"></div></section>
+<section class="pg" id="p-prefs" hidden><div id="prl"></div><div id="cloud"></div><div id="mcp"></div><div id="dataio"></div></section>
 </main>
 <datalist id="dl"></datalist>
 <div id="toast" role="status" aria-live="polite"></div><div id="fx" aria-hidden="true"></div>
@@ -363,9 +363,61 @@ function initSB(){try{
  if(!window.supabase)return cloudUI('کتابخونه‌ی Supabase لود نشد (شبکه یا فیلتر؟)');
  if(SB_URL.startsWith('YOUR')||SB_KEY.startsWith('YOUR'))return cloudUI('آدرس یا کلید Supabase هنوز تو فایل پر نشده');
  sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim());
- sb.auth.onAuthStateChange((_e,sess)=>{sbUser=sess?sess.user:null;cloudUI();if(sbUser)setTimeout(pull,0)});cloudUI()
+ sb.auth.onAuthStateChange((_e,sess)=>{sbUser=sess?sess.user:null;if(!sbUser)newTok='';cloudUI();setTimeout(mcpUI,0);if(sbUser)setTimeout(pull,0)});cloudUI()
 }catch(e){sb=null;cloudUI('خطا در راه‌اندازی: '+e.message)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+/* ---- MCP tokens: each person makes their own ---- */
+let newTok='';
+async function sha(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function mcpUI(){const el=$('mcp');if(!el)return;
+ if(!sb||!sbUser){el.innerHTML='';return}
+ const{data,error}=await sb.from('mcp_tokens').select('token_hash,label,created_at').order('created_at',{ascending:false});
+ const url=SB_URL.trim().replace(/\/$/,'')+'/functions/v1/mcp';
+ const list=(data||[]).map(t=>`<div class="pi"><div class="nm">${esc(t.label||'توکن')} <span class="mut">· ${new Date(t.created_at).toLocaleDateString('fa-IR')}</span></div><button class="chip" onclick="tokDel('${t.token_hash}')">ابطال</button></div>`).join('');
+ el.innerHTML=`<div class="card"><h2>اتصال به Claude (MCP)</h2><p class="mut">با این اتصال از چت Claude می‌تونی مشق‌هات رو ببینی و ثبت کنی. هر نفر توکن مخصوص خودش رو می‌سازه و فقط به داده‌های خودش دسترسی داره.</p>`
+ +(error?`<p class="mut">${esc(error.message)}</p>`:'')
+ +`<label style="margin-top:10px">آدرس سرور<input readonly value="${esc(url)}" onclick="this.select()"></label>`
+ +(newTok?`<label style="margin-top:10px">مقدار هدر Authorization (بعد از بستن صفحه دیگه دیده نمی‌شه)<input readonly value="Bearer ${newTok}" onclick="this.select()"></label>`:'')
+ +`<div class="row"><button class="btn" onclick="tokNew()">ساخت توکن جدید</button></div>${list}`
+ +`<p class="mut" style="margin-top:12px">تو Claude: Customize › Connectors › Add custom connector. آدرس بالا رو بده و تو Request headers یه هدر با اسم Authorization و مقدار بالا اضافه کن. توکن مثل رمزه؛ به کسی نده و اگه لو رفت ابطالش کن.</p></div>`}
+window.tokNew=async()=>{const b=crypto.getRandomValues(new Uint8Array(32)),t='msh_'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const{error}=await sb.from('mcp_tokens').insert({token_hash:await sha(t),user_id:sbUser.id,label:'توکن '+new Date().toLocaleDateString('fa-IR')});
+ if(error){toast(error.message);return}newTok=t;mcpUI()};
+window.tokDel=async h=>{const{error}=await sb.from('mcp_tokens').delete().eq('token_hash',h);if(error)toast(error.message);mcpUI()};
+/* ---- export / import ---- */
+let pend=null;
+const isD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+function clean(r){const d=r&&r.data?r.data:r;if(!d||typeof d!=='object'||!Array.isArray(d.tasks))throw 0;
+ let n=0;const id=x=>Number.isFinite(+x)&&+x>0?+x:Date.now()+(n++);
+ const tasks=d.tasks.filter(t=>t&&typeof t.sub==='string'&&isD(t.as)).map(t=>{
+  const o={id:id(t.id),sub:t.sub.slice(0,60),txt:String(t.txt||'').slice(0,300),as:t.as,done:!!t.done};
+  if(+t.est>0)o.est=+t.est;if(isD(t.due))o.due=t.due;if(isD(t.dn))o.dn=t.dn;if(+t.spent>0)o.spent=+t.spent;
+  if(typeof t.type==='string')o.type=t.type.slice(0,30);if(typeof t.ck==='string')o.ck=t.ck.slice(0,100);
+  if(Array.isArray(t.subs))o.subs=t.subs.filter(s=>s&&typeof s.t==='string').map(s=>({t:s.t.slice(0,60),d:!!s.d}));
+  return o});
+ const ex=(Array.isArray(d.ex)?d.ex:[]).filter(e=>e&&typeof e.sub==='string'&&isD(e.date)).map(e=>({id:id(e.id),sub:e.sub.slice(0,60),kind:e.kind==='کوییز'?'کوییز':'امتحان',date:e.date,note:String(e.note||'').slice(0,100)}));
+ const S2={};if(d.S&&typeof d.S==='object')for(const k of Object.keys(d.S))if(/^[0-6]$/.test(k)&&Array.isArray(d.S[k]))S2[k]=d.S[k].filter(x=>typeof x==='string').map(x=>x.slice(0,40));
+ const checks={};if(d.checks&&typeof d.checks==='object')for(const k of Object.keys(d.checks))if(isD(k)&&d.checks[k]&&typeof d.checks[k]==='object'){checks[k]={};for(const s of Object.keys(d.checks[k]))checks[k][s]=d.checks[k][s]==='y'?'y':'n'}
+ const pl2={};['est','due','type','sub','timer'].forEach(k=>{if(d.pl&&d.pl[k])pl2[k]=true});
+ return{tasks,ex,S:S2,checks,pl:pl2,cap:d.cfg&&CAPS.includes(+d.cfg.cap)?+d.cfg.cap:0}}
+function dataUI(){const el=$('dataio');if(!el)return;
+ el.innerHTML=`<div class="card"><h2>پشتیبان‌گیری</h2><p class="mut">تکلیف‌ها، امتحان‌ها، برنامه‌ی کلاسی و تنظیمات رو تو یه فایل ذخیره کن یا از فایل برگردون.</p>`
+ +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
+ :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
+ +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
+window.expData=()=>{const o={app:'mashgham',v:1,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg}};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
+window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
+ f.text().then(t=>{try{pend=clean(JSON.parse(t))}catch(e){pend=null;toast('فایل معتبر نیست')}dataUI()})};
+window.impGo=m=>{if(!pend)return;const p=pend;
+ if(m==='replace'){tasks=p.tasks;ex=p.ex;checks=p.checks;pl=p.pl;if(Object.keys(p.S).length)S=p.S;if(p.cap)cfg.cap=p.cap}
+ else{const ti=new Set(tasks.map(t=>t.id)),ei=new Set(ex.map(e=>e.id));
+  p.tasks.forEach(t=>{if(!ti.has(t.id))tasks.push(t)});p.ex.forEach(e=>{if(!ei.has(e.id))ex.push(e)});
+  for(const k of Object.keys(p.checks))checks[k]=Object.assign({},p.checks[k],checks[k]||{})}
+ pend=null;idx=firstOpen();save();render();dataUI();toast(m==='replace'?'داده‌ها جایگزین شد':'ادغام شد')};
+window.impCancel=()=>{pend=null;dataUI()};
+dataUI();
 go();if(document.fonts)document.fonts.ready.then(mv);setTimeout(()=>document.body.classList.remove('an'),1800);initSB();
 </script>
 </body>
