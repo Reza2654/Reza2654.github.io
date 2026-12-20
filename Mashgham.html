@@ -197,7 +197,7 @@ details.ex-hist[open] summary .chev{transform:rotate(180deg)}
 .cols{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mut)}
 .col u{width:100%;border-radius:10px 10px 4px 4px;background:var(--clay);height:var(--h);min-height:4px;transform-origin:bottom}.col.z u{background:var(--bd)}.col.f{opacity:.4}.col.tn span:last-child{color:var(--cd);font-weight:700}
-.hb{display:grid;grid-template-columns:96px 1fr 56px;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{text-align:end;font-weight:600}
+.hb{display:grid;grid-template-columns:92px 1fr minmax(56px,auto);gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{white-space:nowrap}.hb b{text-align:end;font-weight:600}
 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.heat i{aspect-ratio:1;border-radius:8px;background:var(--soft)}
 .sw{width:54px;height:32px;border-radius:99px;border:0;background:var(--ctl);position:relative;cursor:pointer;flex:none;transition:background .3s}
 .sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
@@ -706,7 +706,8 @@ function buildSmartQueue(){
   const diffScore=lv===3?40:lv===2?20:0;
   const timeBonus=pl.est?Math.min(12,Math.round(r/10)):0;
   const score=spStrat==='urgent'?(urgScore*2+diffScore*0.6+timeBonus):(urgScore+diffScore+timeBonus);
-  const reason=`${dueShort(i.diff)} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+  const isStTask=t.type==='مطالعه';
+  const reason=`${isStTask?'تکلیف مطالعه · ':''}${dueShort(i.diff)} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
   const stage=lv===3&&i.diff<=2?'heavy':lv===1&&i.diff>=2?'light':'mid';
   items.push({kind:'task',id:t.id,title:`${t.sub}${t.txt?' — '+t.txt:''}`,lv,diff:i.diff,reason,score,stage,fo:'t:'+t.id,canCheck:true});
  });
@@ -793,7 +794,12 @@ function renderStudy(){
  }).join('');
  const moreExBtn=hiddenExCnt>0?`<button type="button" class="ex-more" onclick="stShowAll=!stShowAll;renderStudy()">${stShowAll?'بستن':`نمایش ${fa(hiddenExCnt)} امتحان دیگه`}</button>`:'';
 
- const customCards=study.items.slice().sort((a,b)=>(a.done-b.done)||(a.date||'9999').localeCompare(b.date||'9999')).map(it=>{
+ const studyTasks=tasks.filter(t=>!t.done&&!t.hidden&&t.type==='مطالعه').sort((a,b)=>info(a).diff-info(b).diff);
+ const studyTaskCards=studyTasks.map(t=>{
+  const i=info(t);
+  return `<div class="study-item"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="meta"><span class="chip">از تکالیف</span><span class="chip${i.diff<=1?' pn':''}">${dueShort(i.diff)}</span>${pl.diff?`<span class="chip d${taskDiff(t)}">${DIFF_LB[taskDiff(t)]}</span>`:''}</div></div><button type="button" class="chip st" onclick="quickFocus('t:${t.id}')">تمرکز</button></div></div>`;
+ }).join('');
+  const customCards=study.items.slice().sort((a,b)=>(a.done-b.done)||(a.date||'9999').localeCompare(b.date||'9999')).map(it=>{
   const d=it.date?Math.round((parse(it.date)-today)/864e5):null;
   const mode=it.intensity||'light';
   return `<div class="study-item${it.done?' done':''}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="${!!it.done}" aria-label="تکمیل ${esc(it.sub)}" onclick="togStItem(${it.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</div><div class="meta">${d!==null?`<span class="chip${d<=1&&!it.done?' pn':''}">${d<0?'گذشته':d===0?'امروز':fa(d)+' روز'}</span>`:''}<span class="chip">${mode==='heavy'?'سنگین · ۴۵′':'سبک · ۲۰′'}</span></div></div>${it.done?'':`<button type="button" class="chip st" onclick="quickFocus('st:${it.id}')">تمرکز</button>`}<button type="button" class="x sm" aria-label="حذف مبحث" onclick="delStItem(${it.id})">×</button></div>`
@@ -830,6 +836,7 @@ function renderStudy(){
   +(showExSec?(exCards?`<div class="study-sec-h"><span>امتحان‌های پیش‌رو</span><span class="n">${fa(upEx.length)}</span></div>${exCards}${moreExBtn}`:'<p class="mut" style="margin:8px 0">تو این بازه امتحان پیش‌رویی نیست.</p>'):'')
   +(showCustomSec?`<div class="study-sec-h" style="margin-top:16px"><span>مباحث مطالعه‌ی من</span><span class="n">${fa(totalTopics)}</span></div>`
    +(customCards||'<p class="mut" style="margin-bottom:8px">هنوز مبحثی اضافه نکردی.</p>')
+   +(studyTasks.length?`<div class="study-sec-h" style="margin-top:14px"><span>تکلیف‌های مطالعه</span><span class="n">${fa(studyTasks.length)}</span></div>${studyTaskCards}`:'')
    +`<form class="study-add" onsubmit="return addStItem(event)">`
    +`<div class="two"><label>درس<select id="st-sub">${subOpts}</select></label><label>تاریخ هدف<input type="date" id="st-date" value="${TK}"></label></div>`
    +`<div class="two"><label>مبحث یا فصل<input id="st-topic" placeholder="مثلاً فصل ۲: حرکت" required></label><label>شدت مرور<select id="st-int"><option value="light">مرور سبک (۲۰′)</option><option value="heavy">مرور سنگین (۴۵′)</option></select></label></div>`
@@ -932,17 +939,17 @@ window.exitFocus=()=>{clearInterval(foI);if(fo&&fo.phase==='focus'){const mins=M
 function renderSt(){const dn=tasks.filter(t=>t.done),openCnt=tasks.filter(t=>!t.done&&!t.hidden).length,mins=dn.reduce((a,t)=>a+est(t),0);let st=0;
  for(let i=0;i<60;i++){const x=add(today,-i),l=S[x.getDay()]||[];if(!l.length)continue;const c=checks[iso(x)]||{};if(l.every(s=>c[s]))st++;else if(i>0)break}
  const ws=add(today,-((today.getDay()+1)%7)),w=[...Array(7)].map((_,i)=>{const x=add(ws,i);return{l:AB[x.getDay()],n:tasks.filter(t=>t.dn===iso(x)).length,f:x>today,t:+x===+today}}),mx=Math.max(1,...w.map(a=>a.n));
- const by={};tasks.forEach(t=>{(by[t.sub]=by[t.sub]||[0,0,0])[0]+=t.done?1:0;by[t.sub][1]++;by[t.sub][2]+=est(t)});const bs=Object.entries(by).sort((a,b)=>b[1][2]-a[1][2]).slice(0,6);
+ const by={};tasks.forEach(t=>{const a=by[t.sub]=by[t.sub]||[0,0,0,0];a[0]+=t.done?1:0;a[1]++;a[2]+=est(t);a[3]+=pl.diff?taskDiff(t):1});const bs=Object.entries(by).sort((a,b)=>b[1][3]-a[1][3]||b[1][1]-a[1][1]||b[1][2]-a[1][2]).slice(0,6);
  const heat=[AB[6],...AB.slice(0,6)].map(l=>`<span class="mut" style="text-align:center;font-size:12px">${l}</span>`).join('')+[...Array(35)].map((_,i)=>{const x=add(ws,i-28),n=tasks.filter(t=>t.dn===iso(x)).length;return`<i style="--i:${i};${x>today?'opacity:.35;':''}${n?`background:color-mix(in srgb,var(--clay) ${Math.min(100,n*35+25)}%,var(--soft))`:''}" title="${fa(n)} مشق"></i>`}).join('');
  $('stl').innerHTML=`<div class="kpi"><div class="card"><b data-n="${dn.length}">${fa(dn.length)}</b><span class="mut">انجام‌شده</span></div><div class="card"><b data-n="${openCnt}">${fa(openCnt)}</b><span class="mut">باز</span></div><div class="card"><b data-n="${st}">${fa(st)}</b><span class="mut">روز پشت‌سرهم</span></div></div>`
  +`<div class="card"><h2>مشق‌های این هفته</h2>${pl.est?`<p class="mut">جمع زمان تخمینی کارهای انجام‌شده: ${fa(Math.round(mins/6)/10)} ساعت</p>`:''}<div class="cols">${w.map((a,i)=>`<div class="col${a.n?'':' z'}${a.f?' f':''}${a.t?' tn':''}"><span>${fa(a.n)}</span><u style="--h:${a.n/mx*100}%;--i:${i}"></u><span>${a.l}</span></div>`).join('')}</div></div>`
  +`<div class="card"><h2>۵ هفته‌ی اخیر</h2><p class="mut">هر ردیف یه هفته‌ست و از شنبه شروع می‌شه؛ پررنگ‌تر یعنی مشق بیشتری زدی.</p><div class="heat" role="img" aria-label="نقشه‌ی فعالیت ۵ هفته‌ی اخیر">${heat}</div></div>`
- +`<div class="card"><h2>${pl.est?'کدوم درس بیشتر وقتت رو می‌گیره؟':'کدوم درس بیشتر مشق داره؟'}</h2>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${v[2]/bs[0][1][2]*100}%"></u></div><b>${pl.est?fa(v[2])+'′':fa(v[1])}</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
+ +`<div class="card"><h2>کدوم درس سنگین‌تره؟</h2><p class="mut" style="margin-bottom:4px">${pl.diff?'بر اساس تعداد و درجه‌ی سختی تکلیف‌ها (سبک=۱، متوسط=۲، سنگین=۳)':pl.est?'بر اساس تعداد و زمان تخمینی تکلیف‌ها':'بر اساس تعداد تکلیف‌ها'}</p>${bs.length?bs.map(([s,v])=>`<div class="hb"><span>${esc(s)}</span><div class="pb"><u style="--w:${bs[0][1][3]?v[3]/bs[0][1][3]*100:0}%"></u></div><b>${pl.diff?fa(v[1])+' تا · وزن '+fa(v[3]):(pl.est?fa(v[2])+'′':fa(v[1])+' تا')}</b></div>`).join(''):'<p class="mut">بعد از ثبت چند تکلیف، اینجا پر می‌شه.</p>'}</div>`}
 
 /* ---- plugins ---- */
 const PL=[['est','زمان تخمینی','برای هر مشق بنویس چقدر طول می‌کشه تا برنامه‌ی شب‌ها دقیق‌تر بچینه. بدون این افزونه، هشدار سنگینی و پیش‌بینی شب‌ها باز هم کار می‌کنه، ولی بر اساس تعداد تکلیف‌ها.','<span class="chip">۳۰ دقیقه</span><span class="chip">۴۵ دقیقه</span>'],
 ['due','تحویل سفارشی','وقتی معلم گفته «تا آخر هفته»، تاریخ دقیق رو خودت بذار. برنامه‌ی شب‌ها بر اساس همین تاریخ چیده می‌شه.','<span class="chip">تحویل: چهارشنبه</span>'],
-['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه. حفظ و املا همیشه آخر شب می‌افتن.','<span class="chip">کتبی</span><span class="chip">املا و حفظ</span><span class="chip">پروژه</span>'],
+['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه. حفظ و املا آخر شب می‌افتن و گزینه‌ی مطالعه خودکار با «حالت خوندن» هماهنگ می‌شه.','<span class="chip">کتبی</span><span class="chip">املا و حفظ</span><span class="chip">پروژه</span>'],
 ['sub','زیرکار','یه تکلیف رو به چند مرحله بشکن. تکلیف نیمه‌کاره تو برنامه سبک‌تر حساب می‌شه.','<div class="pb" style="flex:1;min-width:120px"><u style="--w:60%"></u></div><span class="chip">۲ از ۳</span>'],
 ['timer','تایمر تمرکز','۲۵ دقیقه تمرکز کنار هر تکلیف. دقیقه‌هایی که کار کردی از زمان باقی‌مونده‌ی امشب کم می‌شه.','<b class="big" style="font-size:30px">۲۵:۰۰</b>'],
 ['study','حالت خوندن','برنامه مرور هوشمند امتحانات و Focus Mode. انتخاب کن کجا نمایش داده بشه.','<span class="chip st">مطالعه</span><span class="chip">Focus Mode</span>'],
@@ -1019,7 +1026,7 @@ let wp=0;window.wipe=()=>{if(!wp){wp=1;$('wipe').textContent='مطمئنی؟ د�
  try{Object.values(K).forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};cfg={cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true};study=defStudy();selDay='';searchQ='';homeMode='hw';stFilter='all';stShowAll=false;openExId=0;foCat='exam';foCustom='';spStrat='balanced';if($('q'))$('q').value='';wp=0;idx=firstOpen();go();toast('همه‌چیز پاک شد')};
 
 /* ---- forms ---- */
-window.setHomeMode=m=>{
+window.setHomeMode=(m,fromTyp)=>{
  homeMode=m==='study'?'study':'hw';
  $('fm-hw').setAttribute('aria-pressed',homeMode==='hw');
  $('fm-st').setAttribute('aria-pressed',homeMode==='study');
@@ -1027,15 +1034,20 @@ window.setHomeMode=m=>{
  $('txt').placeholder=homeMode==='study'?'مثلاً فصل ۳ تا صفحه ۴۸':'مثلاً صفحه ۴۲ تمرین ۱ تا ۵';
  if(!editId)$('fh').textContent=homeMode==='study'?'مطالعه‌ی جدید':'تکلیف جدید';
  $('sb').textContent=editId?'ذخیره‌ی تغییرات':(homeMode==='study'?'ثبت مطالعه':'اضافه کن');
+ if(!fromTyp&&$('typ')){
+  if(homeMode==='study')$('typ').value='مطالعه';
+  else if($('typ').value==='مطالعه')$('typ').value='کتبی';
+ }
 };
 function fill(id){const e=$(id),v=e.value;e.innerHTML=allSubs().map(s=>`<option>${esc(s)}</option>`).join('');if(v)e.value=v}
 function hint(){const d=nextClass($('sub').value,parse($('d').value||TK));$('hint').textContent=d?'معلم '+DN[d.getDay()]+' ازت می‌خواد.':''}
 $('est').innerHTML=EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'نامشخص'}</option>`).join('');
 $('sub').onchange=$('d').onchange=hint;
+$('typ').onchange=()=>{if(studyHomeOn())setHomeMode($('typ').value==='مطالعه'?'study':'hw',true)};
 $('tg').onclick=()=>{const o=$('fm').classList.toggle('open');$('tg').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('txt').focus(),300)};
 let editId=0;
-function resetF(){editId=0;$('txt').value=$('sbs').value=$('due').value='';$('est').value='0';if($('diff'))$('diff').value='2';$('d').value=TK;hint();$('fh').textContent=homeMode==='study'&&studyHomeOn()?'مطالعه‌ی جدید':'تکلیف جدید';$('sb').textContent=homeMode==='study'&&studyHomeOn()?'ثبت مطالعه':'اضافه کن';$('cx').hidden=true}
-window.edit=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;$('sub').value=t.sub;$('txt').value=t.txt||'';$('d').value=t.as;$('est').value=t.est||0;if($('diff'))$('diff').value=String(taskDiff(t));$('typ').value=t.type||'کتبی';$('due').value=t.due||'';$('sbs').value=(t.subs||[]).map(s=>s.t).join('، ');if(studyHomeOn())setHomeMode(t.type==='مطالعه'?'study':'hw');hint();$('fh').textContent='ویرایش تکلیف';$('sb').textContent='ذخیره‌ی تغییرات';$('cx').hidden=false;if(!$('fm').classList.contains('open'))$('tg').click();$('fm').scrollIntoView({behavior:'smooth',block:'center'})};
+function resetF(){editId=0;$('txt').value=$('sbs').value=$('due').value='';$('est').value='0';if($('diff'))$('diff').value='2';if($('typ'))$('typ').value=(studyHomeOn()&&homeMode==='study')?'مطالعه':'کتبی';$('d').value=TK;hint();$('fh').textContent=homeMode==='study'&&studyHomeOn()?'مطالعه‌ی جدید':'تکلیف جدید';$('sb').textContent=homeMode==='study'&&studyHomeOn()?'ثبت مطالعه':'اضافه کن';$('cx').hidden=true}
+window.edit=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;$('sub').value=t.sub;$('txt').value=t.txt||'';$('d').value=t.as;$('est').value=t.est||0;if($('diff'))$('diff').value=String(taskDiff(t));$('typ').value=t.type||'کتبی';$('due').value=t.due||'';$('sbs').value=(t.subs||[]).map(s=>s.t).join('، ');if(studyHomeOn())setHomeMode(t.type==='مطالعه'?'study':'hw',true);hint();$('fh').textContent='ویرایش تکلیف';$('sb').textContent='ذخیره‌ی تغییرات';$('cx').hidden=false;if(!$('fm').classList.contains('open'))$('tg').click();$('fm').scrollIntoView({behavior:'smooth',block:'center'})};
 $('cx').onclick=resetF;
 $('f').onsubmit=e=>{e.preventDefault();const ed=editId&&tasks.find(x=>x.id===editId),o=ed||{id:fresh=Date.now(),done:false};o.sub=$('sub').value;o.txt=$('txt').value.trim();o.as=$('d').value;
  if(pl.est)o.est=+$('est').value||undefined;if(pl.due)o.due=$('due').value||undefined;if(pl.diff&&$('diff'))o.diff=+$('diff').value||2;
@@ -1148,7 +1160,7 @@ function dataUI(){const el=$('dataio');if(!el)return;
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:6,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:8,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
