@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--glow:#ff8a6b;--glow2:#ff6f9c;--gm:20%;--spring:cubic-bezier(.3,1.45,.5,1);--ctl:#8c897f;--bg:#f6f3ea;--sf:#fff;--soft:#ece8db;--bd:#ddd8c7;--tx:#141413;--mut:#5e5d59;--clay:#d97757;--cd:#a94a2b;--red:#b53333;--grn:#2f7d4f;
 --e:cubic-bezier(0,0,.2,1);--rc:24px;--rm:14px;--sh:0 1px 2px rgba(70,50,20,.06),0 16px 34px -22px rgba(70,50,20,.34);--hi:rgba(255,255,255,.9);--wash:22%;--ci-bg:linear-gradient(180deg,#fff,#fcf2e8);--on-clay:#141413;
@@ -112,7 +112,7 @@ button.chip{cursor:pointer;font:inherit;font-size:12px}button.chip:hover{outline
 .x{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}.x:hover{background:var(--soft);color:var(--red)}
 .x.sm{width:36px;height:36px;font-size:18px}
 .empty{color:var(--mut);font-size:14px;padding:4px 0}
-.tmr{display:flex;align-items:center;gap:14px;border-color:var(--clay)}.tmr>div{flex:1}.big{font:400 44px/1 Amiri,serif}
+.tmr{display:flex;align-items:center;gap:14px;border-color:var(--clay)}.tmr>div{flex:1}.big{font:700 38px/1.1 Vazirmatn,Tahoma,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
 .ban{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 10%,var(--sf))}
 .ex{display:flex;align-items:center;gap:14px}.ex>div:first-child{flex:1;min-width:0}
 .cnt{text-align:center;min-width:64px}.cnt b{display:block;font:400 40px/1 Amiri,serif}.cnt small{font-size:12px;color:var(--mut)}
@@ -170,34 +170,50 @@ details.ex-hist[open] summary .chev{transform:rotate(180deg)}
 .study-add{margin-top:14px;padding-top:14px;border-top:1px dashed var(--bd)}
 .focus-card{background:linear-gradient(180deg,var(--sf),color-mix(in srgb,var(--clay) 9%,var(--sf)));border-color:color-mix(in srgb,var(--clay) 38%,var(--bd))}
 /* full-screen Focus Mode overlay */
-#focus-ov{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--clay) 18%,transparent),transparent 62%),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;animation:foin .45s var(--e) both;transition:background .6s var(--e)}
-#focus-ov.brk-bg{background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--grn) 18%,transparent),transparent 62%),var(--bg)}
-.fo-phase{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--clay) 18%,var(--sf));color:var(--cd);border:1px solid color-mix(in srgb,var(--clay) 28%,transparent);border-radius:99px;padding:4px 18px;font-size:14px;font-weight:600;margin-bottom:10px;transition:all .4s var(--e)}
-.fo-phase::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.85}
-.fo-phase.brk{background:color-mix(in srgb,var(--grn) 18%,var(--sf));border-color:color-mix(in srgb,var(--grn) 28%,transparent);color:var(--grn)}
-.fo-label{font-family:Amiri,Georgia,serif;font-size:27px;line-height:1.45;margin:0 0 24px;max-width:440px;color:var(--tx)}
-.fo-ring-wrap{position:relative;width:256px;height:256px;margin:0 auto 28px;border-radius:50%;filter:drop-shadow(0 12px 28px color-mix(in srgb,var(--clay) 18%,transparent));transition:filter .5s var(--e)}
-.fo-ring-wrap.run:not(.brk){animation:foBreath 4.2s ease-in-out infinite}
-.fo-ring-wrap.brk{filter:drop-shadow(0 12px 28px color-mix(in srgb,var(--grn) 18%,transparent))}
-.fo-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
-.fo-ring-wrap circle{fill:none;stroke-width:9}
-.fo-ring-wrap .b{stroke:color-mix(in srgb,var(--soft) 85%,var(--bd))}
-.fo-ring-wrap .a{stroke:var(--clay);stroke-linecap:round;transition:stroke-dashoffset .45s linear,stroke .45s var(--e)}
-.fo-ring-wrap.brk .a{stroke:var(--grn)}
-.fo-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.fo-time b{font-family:Amiri,Georgia,serif;font-size:66px;font-weight:400;line-height:1;letter-spacing:1.5px;font-variant-numeric:tabular-nums}
-.fo-time small{color:var(--mut);font-size:13px;margin-top:8px}
-.fo-hint{color:var(--mut);font-size:12px;margin-top:20px;opacity:.8}
-.fo-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:420px}
-.fo-btns .btn{min-width:112px}
-.fo-exit{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px}
-@keyframes foin{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:scale(1)}}
-@keyframes foBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+#focus-ov{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--clay) 16%,transparent),transparent 62%),var(--bg);display:flex;flex-direction:column;align-items:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px));overflow-y:auto;text-align:center;animation:foin .38s var(--e) both;transition:background .6s var(--e)}
+#focus-ov.brk-bg{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--grn) 18%,transparent),transparent 62%),var(--bg)}
+#focus-ov.closing{animation:foout .26s var(--e) forwards;pointer-events:none}
+.fo-top{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;margin-bottom:12px}
+.fo-exit{min-height:40px;padding:6px 18px;font-size:14px}
+.fo-preset-pill{font-size:12.5px;color:var(--mut);background:color-mix(in srgb,var(--soft) 80%,transparent);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.fo-stage{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:8px 0 12px}
+.fo-phase{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--clay) 16%,var(--sf));color:var(--cd);border:1px solid color-mix(in srgb,var(--clay) 30%,transparent);border-radius:99px;padding:5px 18px;font-size:14px;font-weight:600;margin-bottom:12px;transition:all .4s var(--e)}
+.fo-phase::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;transition:transform .3s}
+.fo-phase.run::before{animation:dotPulse 1.8s ease-in-out infinite}
+.fo-phase.brk{background:color-mix(in srgb,var(--grn) 16%,var(--sf));border-color:color-mix(in srgb,var(--grn) 30%,transparent);color:var(--grn)}
+.fo-swap{animation:foSwap .42s var(--spring) both}
+.fo-label{font-family:Amiri,Georgia,serif;font-size:28px;line-height:1.45;margin:0 0 26px;max-width:440px;color:var(--tx);overflow-wrap:anywhere}
+.fo-ring-wrap{position:relative;width:272px;height:272px;margin:0 auto 28px;display:grid;place-items:center;flex:none}
+.fo-halo{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--clay) 24%,transparent) 0%,transparent 70%);opacity:.35;transform:scale(.95);transition:opacity .5s var(--e),transform .5s var(--e),background .6s var(--e);pointer-events:none}
+.fo-ring-wrap.brk .fo-halo{background:radial-gradient(circle,color-mix(in srgb,var(--grn) 24%,transparent) 0%,transparent 70%)}
+.fo-ring-wrap.run .fo-halo{opacity:.9;animation:foBreath 4s ease-in-out infinite}
+.fo-ring-wrap.paused .fo-halo{opacity:.25;transform:scale(.94)}
+.fo-ring-wrap svg{position:relative;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.fo-ring-wrap .b{fill:none;stroke:color-mix(in srgb,var(--soft) 80%,var(--bd));stroke-width:9}
+.fo-ring-wrap .a{fill:none;stroke:var(--clay);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--clay) 45%,transparent));transition:stroke-dashoffset .35s linear,stroke .45s var(--e),filter .45s var(--e)}
+.fo-ring-wrap.brk .a{stroke:var(--grn);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--grn) 45%,transparent))}
+.fo-orb{fill:#fff;stroke:var(--clay);stroke-width:3;filter:drop-shadow(0 0 7px var(--clay));transition:stroke .45s var(--e),filter .45s var(--e),opacity .3s}
+.fo-ring-wrap.brk .fo-orb{stroke:var(--grn);filter:drop-shadow(0 0 7px var(--grn))}
+.fo-ring-wrap.paused .fo-orb{opacity:.55}
+.fo-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.fo-time b{font-family:Vazirmatn,Tahoma,sans-serif;font-size:58px;font-weight:700;line-height:1.05;letter-spacing:.03em;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:var(--tx);transition:opacity .3s}
+.fo-ring-wrap.paused .fo-time b{opacity:.78}
+.fo-time small{color:var(--mut);font-size:13px;margin-top:8px;font-weight:400}
+.fo-hint{color:var(--mut);font-size:12px;margin:20px 0 0;opacity:.82}
+.fo-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:440px}
+.fo-btns .btn{min-width:116px;transition:transform .16s var(--spring),box-shadow .2s,background .25s}
+.fo-btns .btn.fo-pop{animation:foPop .32s var(--spring)}
+@keyframes foin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes foout{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.975)}}
+@keyframes foBreath{0%,100%{transform:scale(.96);opacity:.62}50%{transform:scale(1.06);opacity:.95}}
+@keyframes foSwap{0%{opacity:0;transform:translateY(-6px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes foPop{0%{transform:scale(.92)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.3);opacity:1}}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.kpi .card{margin:0;text-align:center;padding:16px 8px}.kpi b{display:block;font:400 44px/1.2 Amiri,serif;color:var(--cd)}
 .cols{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:10px}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mut)}
 .col u{width:100%;border-radius:10px 10px 4px 4px;background:var(--clay);height:var(--h);min-height:4px;transform-origin:bottom}.col.z u{background:var(--bd)}.col.f{opacity:.4}.col.tn span:last-child{color:var(--cd);font-weight:700}
-.hb{display:grid;grid-template-columns:92px 1fr minmax(56px,auto);gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{white-space:nowrap}.hb b{text-align:end;font-weight:600}
+.hb{display:grid;grid-template-columns:minmax(72px,92px) minmax(56px,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb b{white-space:nowrap;font-size:13px}.hb b{text-align:end;font-weight:600}
 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.heat i{aspect-ratio:1;border-radius:8px;background:var(--soft)}
 .sw{width:54px;height:32px;border-radius:99px;border:0;background:var(--ctl);position:relative;cursor:pointer;flex:none;transition:background .3s}
 .sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
@@ -219,17 +235,23 @@ details.ex-hist[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:420px){
  main{padding:16px 12px 56px}
  .card{padding:16px;border-radius:20px}
- .wk{gap:6px}
- .wd{padding:8px 3px 7px;border-radius:15px}
- .wd small{font-size:11px}
- .wd b{font-size:28px}
+ .wk{gap:5px}
+ .wd{padding:8px 2px 7px;border-radius:15px;min-width:0}
+ .wd small{font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .wd b{font-size:26px}
+ .t{gap:8px}
+ .t .x{width:36px;height:36px;font-size:19px}
+ .hb{grid-template-columns:minmax(64px,78px) minmax(44px,1fr) auto;gap:8px;font-size:13px}
+ .hb b{font-size:12px}
  .study-ctl{gap:8px}
  .int-toggle button{padding:3px 9px;font-size:11.5px}
- .seg button{font-size:13.5px;padding:6px 10px}
- .fo-label{font-size:23px}
- .fo-btns .btn{min-width:98px;padding:8px 16px;font-size:14px}
+ .seg button{font-size:13px;padding:6px 10px}
+ .fo-label{font-size:23px;margin-bottom:20px}
+ .fo-ring-wrap{width:244px;height:244px}
+ .fo-time b{font-size:50px}
+ .fo-btns .btn{min-width:100px;padding:8px 16px;font-size:14px}
 }
-@media (max-width:380px){.two{grid-template-columns:1fr}.fo-ring-wrap{width:224px;height:224px}.fo-time b{font-size:56px}}
+@media (max-width:380px){.two{grid-template-columns:1fr}.fo-ring-wrap{width:226px;height:226px}.fo-time b{font-size:46px}}
 /* ===== subtle states ===== */
 input:focus,select:focus{border-color:var(--clay);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 18%,transparent)}
 input,select{transition:border-color .2s,box-shadow .25s}
@@ -530,7 +552,7 @@ function go(){
  V.forEach(x=>$('p-'+x).hidden=x!==v);
  renderNav();
  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- mv();render();enter(v);
+ render();mv();requestAnimationFrame(mv);enter(v);
 }
 function enter(v){const pg=$('p-'+v);if(!pg)return;pg.classList.remove('enter');pg.querySelectorAll('.card').forEach((c,i)=>c.style.setProperty('--si',Math.min(i,10)));void pg.offsetWidth;pg.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>pg.classList.remove('enter'),1500);countUp(pg)}
 function countUp(root){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;root.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,t0=performance.now();if(!to)return;const f=t=>{const k=Math.min(1,(t-t0)/800);el.textContent=fa(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};el.textContent=fa(0);requestAnimationFrame(f)})}
@@ -656,7 +678,7 @@ const p2=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]
 function tick(){if(!tmr)return;const r=Math.max(0,tmr.end-Date.now()),e=$('tmt');if(e)e.textContent=p2(Math.floor(r/6e4))+':'+p2(Math.floor(r%6e4/1e3));if(!r){stopT();burst();toast('تموم شد؛ ۵ دقیقه استراحت کن')}}
 window.startT=id=>{if(fo)exitFocus();stopT(true);const t=tasks.find(x=>x.id===id&&!x.hidden);if(!t)return;tmr={id,start:Date.now(),end:Date.now()+25*6e4};tki=setInterval(tick,500);renderTM();tick()};
 window.stopT=q=>{clearInterval(tki);if(tmr){const t=tasks.find(x=>x.id===tmr.id),m=Math.round((Math.min(Date.now(),tmr.end)-tmr.start)/6e4);if(m>0){if(t&&!t.hidden)t.spent=(+(t.spent)||0)+m;study.focusLog[TK]=(+(study.focusLog[TK])||0)+m;save()}}tmr=null;if(q!==true)render()};
-function renderTM(){const t=tmr&&tasks.find(x=>x.id===tmr.id);$('tmw').innerHTML=t?`<div class="card tmr"><div><p class="mut">در حال تمرکز</p><h2>${esc(t.sub)}</h2></div><b class="big" id="tmt">۲۵:۰۰</b><button class="btn g" onclick="stopT()">توقف</button></div>`:''}
+function renderTM(){const t=tmr&&tasks.find(x=>x.id===tmr.id);$('tmw').innerHTML=t?`<div class="card tmr"><div><p class="mut">در حال تمرکز</p><h2>${esc(t.sub)}</h2></div><b class="big" id="tmt" dir="ltr">۲۵:۰۰</b><button class="btn g" onclick="stopT()">توقف</button></div>`:''}
 
 /* ---- exams (upcoming only + collapsible history) ---- */
 function renderEx(){
@@ -907,33 +929,49 @@ function foTick(){
  }
  updateFocusDOM();
 }
+function foPopBtn(id){const b=$(id);if(!b)return;b.classList.remove('fo-pop');void b.offsetWidth;b.classList.add('fo-pop')}
 function updateFocusDOM(){
  if(!fo)return;
  const sec=Math.ceil(fo.rem),m=Math.floor(sec/60),s=sec%60;
  const tEl=$('fo-t');if(tEl)tEl.textContent=p2(m)+':'+p2(s);
- const rEl=$('fo-arc');if(rEl){const c=691.15;rEl.style.strokeDashoffset=c*(1-fo.rem/fo.total)}
- const ph=$('fo-ph'),rw=$('fo-rw'),ov=$('focus-ov');
+ const r=110,c=2*Math.PI*r,frac=fo.total>0?Math.max(0,Math.min(1,fo.rem/fo.total)):0;
+ const rEl=$('fo-arc');if(rEl)rEl.style.strokeDashoffset=c*(1-frac);
+ const orb=$('fo-orb');if(orb){const ang=frac*2*Math.PI;orb.setAttribute('cx',(120+r*Math.cos(ang)).toFixed(2));orb.setAttribute('cy',(120+r*Math.sin(ang)).toFixed(2))}
+ const ph=$('fo-ph'),rw=$('fo-rw'),ov=$('focus-ov'),st=$('fo-st');
  if(ov)ov.classList.toggle('brk-bg',fo.phase==='break');
- if(ph){ph.textContent=fo.phase==='focus'?'تمرکز':'استراحت';ph.classList.toggle('brk',fo.phase==='break')}
- if(rw){rw.classList.toggle('brk',fo.phase==='break');rw.classList.toggle('run',!fo.paused)}
+ if(ph){
+  const want=fo.phase==='focus'?'تمرکز':'استراحت';
+  if(ph.textContent!==want){ph.textContent=want;ph.classList.remove('fo-swap');void ph.offsetWidth;ph.classList.add('fo-swap')}
+  ph.classList.toggle('brk',fo.phase==='break');
+  ph.classList.toggle('run',!fo.paused);
+ }
+ if(rw){rw.classList.toggle('brk',fo.phase==='break');rw.classList.toggle('run',!fo.paused);rw.classList.toggle('paused',fo.paused)}
+ if(st)st.textContent=fo.paused?'متوقف شده':(fo.phase==='focus'?'نفس عمیق و ادامه بده':'چند دقیقه استراحت کن');
  const pb=$('fo-pb');if(pb)pb.textContent=fo.paused?'ادامه':'توقف موقت';
 }
 function renderFocus(){
  if(!fo)return;
- const c=691.15;
+ const c=691.15,prTxt=fo.preset==='45/10'?'بازه ۴۵/۱۰':'بازه ۲۵/۵';
+ $('focus-ov').classList.remove('closing');
  $('focus-ov').innerHTML=
-  `<button type="button" class="btn g sm fo-exit" onclick="exitFocus()">خروج</button>`
-  +`<div class="fo-phase${fo.phase==='break'?' brk':''}" id="fo-ph">${fo.phase==='focus'?'تمرکز':'استراحت'}</div>`
+  `<div class="fo-top"><button type="button" class="btn g fo-exit" onclick="exitFocus()">خروج</button><span class="fo-preset-pill">${prTxt}</span></div>`
+  +`<div class="fo-stage">`
+  +`<div class="fo-phase${fo.phase==='break'?' brk':''}${fo.paused?'':' run'}" id="fo-ph">${fo.phase==='focus'?'تمرکز':'استراحت'}</div>`
   +`<h2 class="fo-label">${esc(fo.label)}</h2>`
-  +`<div class="fo-ring-wrap${fo.phase==='break'?' brk':''}" id="fo-rw"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="b" cx="120" cy="120" r="110"/><circle class="a" id="fo-arc" cx="120" cy="120" r="110" stroke-dasharray="${c}" stroke-dashoffset="0"/></svg><div class="fo-time"><b id="fo-t">۲۵:۰۰</b><small>بازه ${fo.preset==='45/10'?'۴۵/۱۰':'۲۵/۵'}</small></div></div>`
-  +`<div class="fo-btns"><button type="button" class="btn c" id="fo-pb" onclick="toggleFocus()">${fo.paused?'ادامه':'توقف موقت'}</button><button type="button" class="btn g" onclick="resetFocus()">شروع دوباره</button><button type="button" class="btn g" onclick="skipFocus()">مرحله بعدی</button></div>`
-  +`<p class="fo-hint">برای خروج سریع کلید Esc رو بزن</p>`;
+  +`<div class="fo-ring-wrap${fo.phase==='break'?' brk':''}${fo.paused?' paused':' run'}" id="fo-rw">`
+  +`<div class="fo-halo" aria-hidden="true"></div>`
+  +`<svg viewBox="-14 -14 268 268" aria-hidden="true"><circle class="b" cx="120" cy="120" r="110"/><circle class="a" id="fo-arc" cx="120" cy="120" r="110" stroke-dasharray="${c}" stroke-dashoffset="0"/><circle class="fo-orb" id="fo-orb" cx="230" cy="120" r="6.5"/></svg>`
+  +`<div class="fo-time"><b id="fo-t" dir="ltr">۲۵:۰۰</b><small id="fo-st">نفس عمیق و ادامه بده</small></div>`
+  +`</div>`
+  +`<div class="fo-btns"><button type="button" class="btn c" id="fo-pb" onclick="toggleFocus()">${fo.paused?'ادامه':'توقف موقت'}</button><button type="button" class="btn g" id="fo-rs" onclick="resetFocus()">شروع دوباره</button><button type="button" class="btn g" id="fo-sk" onclick="skipFocus()">مرحله بعدی</button></div>`
+  +`<p class="fo-hint">برای خروج سریع کلید Esc رو بزن</p>`
+  +`</div>`;
  updateFocusDOM();
 }
-window.toggleFocus=()=>{if(!fo)return;fo.paused=!fo.paused;fo.last=Date.now();updateFocusDOM()};
-window.resetFocus=()=>{if(!fo)return;const d=presetDur();fo.rem=(fo.phase==='focus'?d.f:d.b)*60;fo.total=fo.rem;fo.elapsed=0;fo.last=Date.now();updateFocusDOM()};
-window.skipFocus=()=>{if(!fo)return;const d=presetDur();if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1)foCredit(mins);fo.phase='break';fo.total=d.b*60;fo.rem=d.b*60;fo.elapsed=0}else{fo.phase='focus';fo.total=d.f*60;fo.rem=d.f*60;fo.elapsed=0}fo.last=Date.now();renderFocus()};
-window.exitFocus=()=>{clearInterval(foI);if(fo&&fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1){foCredit(mins);toast(`${fa(mins)} دقیقه تمرکز ذخیره شد`)}}fo=null;document.body.classList.remove('focusing');$('focus-ov').hidden=true;$('focus-ov').classList.remove('brk-bg');render()};
+window.toggleFocus=()=>{if(!fo)return;fo.paused=!fo.paused;fo.last=Date.now();foPopBtn('fo-pb');updateFocusDOM()};
+window.resetFocus=()=>{if(!fo)return;const d=presetDur();fo.rem=(fo.phase==='focus'?d.f:d.b)*60;fo.total=fo.rem;fo.elapsed=0;fo.last=Date.now();foPopBtn('fo-rs');updateFocusDOM()};
+window.skipFocus=()=>{if(!fo)return;const d=presetDur();if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1)foCredit(mins);fo.phase='break';fo.total=d.b*60;fo.rem=d.b*60;fo.elapsed=0}else{fo.phase='focus';fo.total=d.f*60;fo.rem=d.f*60;fo.elapsed=0}fo.last=Date.now();foPopBtn('fo-sk');renderFocus()};
+window.exitFocus=()=>{clearInterval(foI);if(!fo)return;if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1){foCredit(mins);toast(`${fa(mins)} دقیقه تمرکز ذخیره شد`)}}const ov=$('focus-ov');fo=null;ov.classList.add('closing');setTimeout(()=>{document.body.classList.remove('focusing');ov.hidden=true;ov.classList.remove('brk-bg','closing');render()},240)};
 
 /* ---- stats ---- */
 function renderSt(){const dn=tasks.filter(t=>t.done),openCnt=tasks.filter(t=>!t.done&&!t.hidden).length,mins=dn.reduce((a,t)=>a+est(t),0);let st=0;
@@ -1119,8 +1157,8 @@ async function mcpUI(){const el=$('mcp');if(!el)return;
  const list=(data||[]).map(t=>`<div class="pi"><div class="nm">${esc(t.label||'توکن')} <span class="mut">· ${new Date(t.created_at).toLocaleDateString('fa-IR')}</span></div><button class="chip" onclick="tokDel('${t.token_hash}')">ابطال</button></div>`).join('');
  el.innerHTML=`<div class="card"><h2>اتصال به Claude (MCP)</h2><p class="mut">با این اتصال از چت Claude می‌تونی مشق‌هات رو ببینی و ثبت کنی. هر نفر توکن مخصوص خودش رو می‌سازه و فقط به داده‌های خودش دسترسی داره.</p>`
  +(error?`<p class="mut">${esc(error.message)}</p>`:'')
- +`<label style="margin-top:10px">آدرس سرور<input readonly value="${esc(url)}" onclick="this.select()"></label>`
- +(newTok?`<label style="margin-top:10px">مقدار هدر Authorization (بعد از بستن صفحه دیگه دیده نمی‌شه)<input readonly value="Bearer ${newTok}" onclick="this.select()"></label>`:'')
+ +`<label style="margin-top:10px">آدرس سرور<input readonly dir="ltr" style="text-align:left;font-size:13px" value="${esc(url)}" onclick="this.select()"></label>`
+ +(newTok?`<label style="margin-top:10px">مقدار هدر Authorization (بعد از بستن صفحه دیگه دیده نمی‌شه)<input readonly dir="ltr" style="text-align:left;font-size:13px" value="Bearer ${newTok}" onclick="this.select()"></label>`:'')
  +`<div class="row"><button class="btn" onclick="tokNew()">ساخت توکن جدید</button></div>${list}`
  +`<p class="mut" style="margin-top:12px">تو Claude: Customize › Connectors › Add custom connector. آدرس بالا رو بده و تو Request headers یه هدر با اسم Authorization و مقدار بالا اضافه کن. توکن مثل رمزه؛ به کسی نده و اگه لو رفت ابطالش کن.</p></div>`}
 window.tokNew=async()=>{const b=crypto.getRandomValues(new Uint8Array(32)),t='msh_'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -1160,7 +1198,7 @@ function dataUI(){const el=$('dataio');if(!el)return;
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:8,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:9,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
