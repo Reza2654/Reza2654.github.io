@@ -10,10 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--glow:#ff8a6b;--glow2:#ff6f9c;--gm:20%;--spring:cubic-bezier(.3,1.45,.5,1);--ctl:#8c897f;--bg:#f6f3ea;--sf:#fff;--soft:#ece8db;--bd:#ddd8c7;--tx:#141413;--mut:#5e5d59;--clay:#d97757;--cd:#a94a2b;--red:#b53333;--grn:#2f7d4f;
---e:cubic-bezier(0,0,.2,1);--rc:24px;--rm:14px;--sh:0 1px 2px rgba(70,50,20,.06),0 16px 34px -22px rgba(70,50,20,.34);--hi:rgba(255,255,255,.9);--wash:22%;--ci-bg:linear-gradient(180deg,#fff,#fcf2e8);
+--e:cubic-bezier(0,0,.2,1);--rc:24px;--rm:14px;--sh:0 1px 2px rgba(70,50,20,.06),0 16px 34px -22px rgba(70,50,20,.34);--hi:rgba(255,255,255,.9);--wash:22%;--ci-bg:linear-gradient(180deg,#fff,#fcf2e8);--on-clay:#141413;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--sf:#2b2a28;--soft:#34322f;--bd:#45433e;--tx:#f5f4ee;--ctl:#7a776f;--gm:28%;--hi:transparent;--wash:16%;--sh:0 14px 34px -22px rgba(20,20,19,.35);--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--mut:#b0aea5;--cd:#ec9b7e;--red:#ff9b8f;--grn:#7fd1a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1f1e1d;--sf:#2b2a28;--soft:#34322f;--bd:#45433e;--tx:#f5f4ee;--ctl:#7a776f;--gm:28%;--hi:transparent;--wash:16%;--sh:0 14px 34px -22px rgba(20,20,19,.35);--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--mut:#b0aea5;--cd:#ec9b7e;--red:#ff9b8f;--grn:#7fd1a0;color-scheme:dark}
+/* Light palettes (default warm paper remains untouched) */
+:root:not([data-theme="dark"])[data-pl="sage"]{--bg:#f2f5f1;--sf:#ffffff;--soft:#e3ebe2;--bd:#ccd8ca;--tx:#16201a;--mut:#4e5e53;--clay:#3e7a5a;--cd:#2b5c42;--glow:#5fa57f;--wash:18%;--ci-bg:linear-gradient(180deg,#ffffff,#eff5ef);--sh:0 1px 2px rgba(20,45,30,.06),0 16px 34px -22px rgba(20,45,30,.28);--on-clay:#ffffff}
+:root:not([data-theme="dark"])[data-pl="slate"]{--bg:#f1f4f8;--sf:#ffffff;--soft:#e2e8f0;--bd:#cbd5e1;--tx:#151c28;--mut:#4b586e;--clay:#4a6fa5;--cd:#32507c;--glow:#6e94cc;--wash:16%;--ci-bg:linear-gradient(180deg,#ffffff,#eef3f9);--sh:0 1px 2px rgba(20,35,60,.06),0 16px 34px -22px rgba(20,35,60,.28);--on-clay:#ffffff}
+/* Dark palettes (default charcoal remains untouched) */
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"])[data-pd="forest"]{--bg:#171d1a;--sf:#202824;--soft:#29332e;--bd:#38453e;--tx:#eef3ef;--mut:#a2b3a8;--clay:#6aa888;--cd:#8fd0ac;--glow:#7fc49f;--wash:16%;--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--on-clay:#101b15}
+ :root:not([data-theme="light"])[data-pd="midnight"]{--bg:#151a24;--sf:#1e2533;--soft:#273042;--bd:#374259;--tx:#edf1f7;--mut:#9daac2;--clay:#6f96d1;--cd:#9bc0f7;--glow:#89b0eb;--wash:16%;--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--on-clay:#0e1522}
+}
+:root[data-theme="dark"][data-pd="forest"]{--bg:#171d1a;--sf:#202824;--soft:#29332e;--bd:#38453e;--tx:#eef3ef;--mut:#a2b3a8;--clay:#6aa888;--cd:#8fd0ac;--glow:#7fc49f;--wash:16%;--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--on-clay:#101b15}
+:root[data-theme="dark"][data-pd="midnight"]{--bg:#151a24;--sf:#1e2533;--soft:#273042;--bd:#374259;--tx:#edf1f7;--mut:#9daac2;--clay:#6f96d1;--cd:#9bc0f7;--glow:#89b0eb;--wash:16%;--ci-bg:linear-gradient(180deg,var(--sf),var(--soft));--on-clay:#0e1522}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(640px 320px at 90% -60px,color-mix(in srgb,var(--clay) var(--wash),transparent),transparent),var(--bg);color:var(--tx);font:400 16px/1.75 Vazirmatn,Tahoma,sans-serif}
 ::selection{background:var(--clay);color:#141413}
@@ -31,7 +41,7 @@ nav{position:relative;display:flex;gap:2px;background:var(--soft);border:1px sol
 nav a{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:4px 2px;border-radius:20px;color:color-mix(in srgb,var(--tx) 68%,transparent);text-decoration:none;font-size:12px;font-weight:600;line-height:1.5;transition:color .3s,transform .15s var(--e)}
 nav a:active{transform:scale(.94)}
 nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.bd{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--clay);color:#141413;font-size:11px;line-height:18px;text-align:center;animation:pulse .5s var(--e)}
+.bd{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--clay);color:var(--on-clay);font-size:11px;line-height:18px;text-align:center;animation:pulse .5s var(--e)}
 nav a[aria-current]{color:var(--tx)}nav a[aria-current] svg{color:var(--cd);transform:translateY(-1px) scale(1.12)}
 #nv{position:absolute;top:5px;bottom:5px;left:var(--x,5px);width:var(--w,60px);background:var(--sf);border-radius:20px;box-shadow:0 2px 10px -4px rgba(20,20,19,.5),inset 0 0 0 1px color-mix(in srgb,var(--clay) 35%,transparent);transition:left .5s cubic-bezier(.3,1.25,.5,1),width .5s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 #nv.hide{opacity:0}
@@ -41,7 +51,7 @@ nav a[aria-current]{color:var(--tx)}nav a[aria-current] svg{color:var(--cd);tran
 .card h2{font-size:24px;line-height:1.5;margin-bottom:4px}.mut{color:var(--mut);font-size:14px;margin:0}
 .btn{min-height:44px;border:0;border-radius:99px;padding:8px 22px;background:var(--tx);color:var(--bg);font-weight:600;cursor:pointer;transition:transform .15s var(--e),box-shadow .2s}
 @media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(20,20,19,.5)}}.btn:active{transform:scale(.96)}
-.btn.g{background:none;color:var(--tx);border:1px solid var(--ctl)}.btn.c{background:var(--clay);color:#141413}
+.btn.g{background:none;color:var(--tx);border:1px solid var(--ctl)}.btn.c{background:var(--clay);color:var(--on-clay)}
 .btn.sm{min-height:36px;padding:4px 14px;font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1}
 input,select{min-height:44px;background:var(--bg);border:1px solid var(--ctl);border-radius:var(--rm);padding:6px 14px;min-width:0;width:100%;color:var(--tx)}
@@ -94,10 +104,10 @@ button.chip{cursor:pointer;font:inherit;font-size:12px}button.chip:hover{outline
 .ck{width:44px;height:44px;flex:none;margin:-6px -6px -6px 0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .ck span{width:26px;height:26px;border-radius:9px;border:2px solid var(--mut);display:grid;place-items:center;transition:all .25s var(--e)}
 .ck svg{width:18px;height:18px;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--e) .1s}
-.ck[aria-checked=true] span{background:var(--clay);border-color:var(--clay);transform:scale(1.08)}.ck[aria-checked=true] svg{stroke:#141413;stroke-dashoffset:0}
+.ck[aria-checked=true] span{background:var(--clay);border-color:var(--clay);transform:scale(1.08)}.ck[aria-checked=true] svg{stroke:var(--on-clay);stroke-dashoffset:0}
 .b1{flex:1;min-width:0}.nm{font-weight:600}.t.done .nm{color:var(--mut);text-decoration:line-through}.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
 .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sk{min-height:36px;border:1px solid var(--ctl);background:none;border-radius:99px;padding:0 12px;font-size:13px;cursor:pointer;transition:all .25s var(--e)}.sk.on{background:var(--clay);border-color:var(--clay);color:#141413;text-decoration:line-through}
+.sk{min-height:36px;border:1px solid var(--ctl);background:none;border-radius:99px;padding:0 12px;font-size:13px;cursor:pointer;transition:all .25s var(--e)}.sk.on{background:var(--clay);border-color:var(--clay);color:var(--on-clay);text-decoration:line-through}
 .tb{margin-top:8px;min-height:36px;border:1px dashed var(--mut);background:none;border-radius:99px;padding:0 14px;font-size:13px;cursor:pointer}.tb:hover{border-color:var(--clay);color:var(--cd)}
 .x{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;border-radius:50%;transition:background .2s,color .2s}.x:hover{background:var(--soft);color:var(--red)}
 .x.sm{width:36px;height:36px;font-size:18px}
@@ -153,7 +163,7 @@ details.ex-hist[open] summary .chev{transform:rotate(180deg)}
 .int-toggle{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px;gap:2px}
 .int-toggle button{border:0;background:none;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--mut);transition:all .2s var(--e);min-height:28px}
 .int-toggle button[aria-pressed=true]{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:0 1px 4px rgba(20,20,19,.16)}
-.int-toggle button.hv[aria-pressed=true]{background:var(--clay);color:#141413}
+.int-toggle button.hv[aria-pressed=true]{background:var(--clay);color:var(--on-clay)}
 /* refined study planner header & list */
 .study-sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px;margin:14px 0 6px;color:var(--tx)}
 .study-sec-h .n{font-size:12px;padding:0 8px}
@@ -271,6 +281,60 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
 @keyframes reveal{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.18)}}
 @keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* v14 additions */
+.ex-row-btn{width:100%;background:none;border:0;padding:0;text-align:right;cursor:pointer;display:flex;align-items:center;gap:8px;color:inherit}
+.ex-row-btn:focus-visible{outline:2px solid var(--cd);outline-offset:4px;border-radius:10px}
+.ex-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s var(--e)}
+.ex-detail.open{grid-template-rows:1fr}
+.ex-detail>div{overflow:hidden}
+.ex-detail-in{padding-top:10px}
+.ex-more{width:100%;margin-top:8px;min-height:38px;border:1px dashed var(--ctl);background:none;border-radius:14px;font-size:13px;color:var(--mut);cursor:pointer;transition:border-color .2s,color .2s}
+.ex-more:hover{border-color:var(--clay);color:var(--cd)}
+.diff-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
+.diff-row:first-of-type{border-top:0}
+.diff-seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:2px;gap:2px;flex:none}
+.diff-seg button{border:0;background:none;border-radius:99px;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--mut);min-height:28px;transition:all .18s var(--e)}
+.diff-seg button[aria-pressed=true]{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:0 1px 3px rgba(20,20,19,.16)}
+.diff-seg button.d3[aria-pressed=true]{background:color-mix(in srgb,var(--red) 20%,var(--sf));color:var(--red)}
+.en-card{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--sf));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:14px}
+.en-card.on{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,var(--sf))}
+.en-card h3{font-size:19px;margin:0}
+.hol-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:18px;border:1px dashed var(--ctl);background:transparent;margin:14px 0 4px;transition:border-color .2s,background .2s}
+.hol-bar.on{border-style:solid;border-color:var(--grn);background:color-mix(in srgb,var(--grn) 10%,var(--sf))}
+.hol-bar span{font-size:14px;color:var(--mut)}
+.hol-bar.on span{color:var(--grn);font-weight:600}
+.fo-cat{display:flex;gap:6px;margin-bottom:10px}
+.fo-cat button{flex:1;min-height:38px;border:1px solid var(--ctl);background:none;border-radius:99px;font-size:13px;cursor:pointer;transition:all .2s var(--e)}
+.fo-cat button[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pal-card{border:1px solid var(--bd);background:var(--bg);border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .2s var(--e),border-color .2s,box-shadow .2s;display:grid;gap:6px;justify-items:center}
+.pal-card:hover{transform:translateY(-2px)}
+.pal-card[aria-pressed=true]{border-color:var(--cd);box-shadow:0 0 0 2px color-mix(in srgb,var(--clay) 38%,transparent)}
+.pal-dots{display:flex;gap:4px}
+.pal-dots i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.28);display:block}
+.pal-card small{font-size:12px;font-weight:600;color:var(--tx)}
+.wd.hol small{color:var(--grn);font-weight:700}
+.wd.hol{border-style:dashed;border-color:var(--grn)}
+.chip.d3{background:color-mix(in srgb,var(--red) 16%,var(--sf));color:var(--red)}
+.chip.d1{background:color-mix(in srgb,var(--grn) 16%,var(--sf));color:var(--grn)}
+
+/* v15 additions */
+.pl-sec-h{display:flex;align-items:center;gap:8px;margin:20px 4px 10px;font-family:Amiri,Georgia,serif;font-size:21px;font-weight:700}
+.pl-sec-h:first-of-type{margin-top:4px}
+.chip.exp{background:color-mix(in srgb,var(--clay) 14%,var(--sf));color:var(--cd);border:1px dashed var(--clay);font-weight:600}
+.chip.d2{background:var(--soft);color:var(--mut)}
+.sp-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
+.sp-item:first-of-type{border-top:0}
+.sp-num{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--tx);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.sp-num.p3{background:color-mix(in srgb,var(--red) 18%,var(--sf));color:var(--red)}
+.sp-num.p2{background:color-mix(in srgb,var(--clay) 20%,var(--sf));color:var(--cd)}
+.sp-num.p1{background:color-mix(in srgb,var(--grn) 18%,var(--sf));color:var(--grn)}
+.sp-item .b1{flex:1;min-width:0}
+.sp-reason{display:inline-block;font-size:11.5px;color:var(--mut);background:var(--soft);border-radius:99px;padding:0 9px;line-height:1.75}
+.sp-sub-sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sp-empty{text-align:center;padding:16px 8px;color:var(--grn);font-weight:600;font-size:15px}
+.sp-stage{font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 2px;display:flex;align-items:center;gap:6px}
 </style>
 </head>
 <body class="an">
@@ -303,6 +367,7 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
    <label id="ftxt-lbl">تکلیف<input id="txt" placeholder="مثلاً صفحه ۴۲ تمرین ۱ تا ۵"></label>
    <div class="two"><label id="fest" hidden>زمان تخمینی<select id="est"></select></label>
    <label id="ftype" hidden>نوع تکلیف<select id="typ"><option>کتبی</option><option>املا و حفظ</option><option>پروژه</option><option>مطالعه</option></select></label></div>
+   <label id="fdiff" hidden>درجه سختی<select id="diff"><option value="1">سبک</option><option value="2" selected>متوسط</option><option value="3">سنگین</option></select></label>
    <label id="fdue" hidden>تحویل سفارشی (اختیاری)<input type="date" id="due"></label>
    <label id="fsub" hidden>زیرکارها (با ویرگول جدا کن)<input id="sbs" placeholder="تمرین ۱ تا ۵، تمرین ۶ تا ۱۰"></label>
    <p class="mut" id="hint"></p><div class="row" style="margin:0"><button class="btn" id="sb" type="submit">اضافه کن</button><button class="btn g" id="cx" type="button" hidden>انصراف</button></div>
@@ -319,6 +384,7 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
   </div>
   <div id="srch-res" style="margin-top:8px"></div>
  </section>
+ <div id="hol-home"></div>
 </section>
 
 <section class="pg" id="p-study" hidden><div id="stl-study"></div></section>
@@ -340,7 +406,14 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const curTheme=()=>{try{return localStorage.getItem('mashgh_theme')||''}catch(e){return ''}};
-const applyTheme=()=>{const v=curTheme();if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme};applyTheme();
+const curPL=()=>{try{return localStorage.getItem('mashgh_pl_theme')||''}catch(e){return ''}};
+const curPD=()=>{try{return localStorage.getItem('mashgh_pd_theme')||''}catch(e){return ''}};
+const applyTheme=()=>{
+ const v=curTheme(),plv=curPL(),pdv=curPD(),r=document.documentElement.dataset;
+ if(v)r.theme=v;else delete r.theme;
+ if(plv)r.pl=plv;else delete r.pl;
+ if(pdv)r.pd=pdv;else delete r.pd;
+};applyTheme();
 const DEF={6:['دینی','زبان','روانخوانی قران','بیایید فکر کنیم','هندسه','حساب'],0:['زیست','فارسی','فیزیک','تفکر','نگارش','مطالعات'],1:['زبان'],2:['هندسه','حساب','کامپیوتر','دینی'],3:['فیزیک','املا','مفاهیم قران','عربیک','همراه خوبان'],4:['هنر','زیست','الوان','حساب']};
 const DN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],AB=['ی','د','س','چ','پ','ج','ش'],D6=[6,0,1,2,3,4],EST=[0,10,20,30,45,60,90],CAPS=[60,90,120,150,180];
 const QUOTES=[
@@ -359,16 +432,26 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const today=new Date();today.setHours(0,0,0,0);const TK=iso(today);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const K={S:'mashgh_sch',T:'mashgh',C:'mashgh_ck',E:'mashgh_ex',P:'mashgh_pl',G:'mashgh_cfg',ST:'mashgh_study'};
-const defStudy=()=>({items:[],questions:[],focusLog:{},examModes:{}});
-let S=load(K.S,DEF),tasks=load(K.T,[]),checks=load(K.C,{}),ex=load(K.E,[]),pl=load(K.P,{}),cfg=load(K.G,{cap:120,studyMode:'tab'}),study=load(K.ST,defStudy());
+const defStudy=()=>({items:[],questions:[],focusLog:{},examModes:{},plan:[]});
+let S=load(K.S,DEF),tasks=load(K.T,[]),checks=load(K.C,{}),ex=load(K.E,[]),pl=load(K.P,{}),cfg=load(K.G,{cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true}),study=load(K.ST,defStudy());
 if(!cfg.studyMode)cfg.studyMode='tab';
+if(!Array.isArray(cfg.holidays))cfg.holidays=[];
+if(!cfg.diff||typeof cfg.diff!=='object')cfg.diff={};
+if(typeof cfg.smartPlan!=='boolean')cfg.smartPlan=true;
 if(!study||typeof study!=='object')study=defStudy();
 if(!Array.isArray(study.items))study.items=[];
 if(!Array.isArray(study.questions))study.questions=[];
 if(!study.focusLog||typeof study.focusLog!=='object')study.focusLog={};
 if(!study.examModes||typeof study.examModes!=='object')study.examModes={};
+if(!Array.isArray(study.plan))study.plan=[];
 const save=()=>{cloudDirty();try{localStorage.setItem(K.S,JSON.stringify(S));localStorage.setItem(K.T,JSON.stringify(tasks));localStorage.setItem(K.C,JSON.stringify(checks));localStorage.setItem(K.E,JSON.stringify(ex));localStorage.setItem(K.P,JSON.stringify(pl));localStorage.setItem(K.G,JSON.stringify(cfg));localStorage.setItem(K.ST,JSON.stringify(study))}catch(e){}};
-const getL=()=>S[today.getDay()]||[],isSchool=d=>(S[d.getDay()]||[]).length>0;
+const isHoliday=d=>cfg.holidays.includes(iso(d));
+const getL=()=>S[today.getDay()]||[],isSchool=d=>!isHoliday(d)&&(S[d.getDay()]||[]).length>0;
+const DIFF_LB={1:'سبک',2:'متوسط',3:'سنگین'};
+const taskDiff=t=>{const v=+(t&&t.diff);return v===1||v===3?v:2};
+const hasTomorrowExam=()=>ex.some(e=>Math.round((parse(e.date)-today)/864e5)===1);
+const tmISO=()=>iso(add(today,1));
+const tmIsHol=()=>cfg.holidays.includes(tmISO());
 const allSubs=()=>[...new Set([...Object.values(S).flat(),...Object.values(DEF).flat()])];
 const nextClass=(s,f)=>{for(let i=1;i<=14;i++){const x=add(f,i);if((S[x.getDay()]||[]).includes(s))return x}};
 const studyTabOn=()=>!!(pl.study&&cfg.studyMode==='tab');
@@ -376,34 +459,48 @@ const studyHomeOn=()=>!!(pl.study&&cfg.studyMode==='home');
 const studyExamOn=()=>!!(pl.study&&cfg.studyMode==='exam');
 const fmtFaDate=s=>{const d=parse(s);return DN[d.getDay()]+' '+d.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})};
 let idx=0,yes=false,still=false,fresh=0,tmr=null,tki=null,P=null;
-let selDay='',searchQ='',homeMode='hw',quoteIdx=today.getDate()%QUOTES.length,fo=null,foI=null,foPreset='25/5',foTarget='free';
+let selDay='',searchQ='',homeMode='hw',quoteIdx=today.getDate()%QUOTES.length,fo=null,foI=null,foPreset='25/5',foTarget='free',foCat='exam',foCustom='',stFilter='all',stShowAll=false,openExId=0,spStrat='balanced';
 const ck=()=>checks[TK]||(checks[TK]={}),firstOpen=()=>getL().findIndex(s=>!ck()[s]);idx=firstOpen();
 
 function info(t){const due=t.due?parse(t.due):(nextClass(t.sub,parse(t.as))||add(parse(t.as),7)),diff=Math.round((due-today)/864e5);return{due,diff,g:diff<=0?'late':diff===1?'urg':'free'}}
 const est=t=>(pl.est&&t.est)||20,CAP=()=>pl.est?cfg.cap:Math.round(cfg.cap/20);
-function rem(t){if(t.done)return 0;let m=est(t);if(pl.sub&&t.subs&&t.subs.length)m*=1-t.subs.filter(s=>s.d).length/t.subs.length;if(pl.timer)m-=t.spent||0;return Math.max(5,Math.round(m))}
+function rem(t){if(!t||t.done)return 0;let m=est(t);if(pl.sub&&Array.isArray(t.subs)&&t.subs.length)m*=1-t.subs.filter(s=>s&&s.d).length/t.subs.length;if(pl.timer)m-=+(t.spent)||0;return Math.max(5,Math.round(m))}
 function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),2400)}
 function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#d97757','#ff8a6b','#2f7d4f','#ffd2c4'];const w=document.createElement('b');w.className='wave';$('fx').append(w);setTimeout(()=>w.remove(),1000);
  for(let i=0;i<22;i++){const e=document.createElement('i'),a=Math.random()*6.28,r=90+Math.random()*130;e.style.cssText='background:'+c[i%4]+';--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-40)+'px;--r:'+Math.random()*540+'deg';$('fx').append(e);setTimeout(()=>e.remove(),1000)}}
 
 /* ---- planner: decides which homework goes on which night ---- */
 function plan(){
- const days=[...Array(8)].map((_,i)=>{const d=add(today,i);return{d,it:[],m:0,cap:isSchool(d)?CAP():CAP()*2}});
+ const days=[...Array(8)].map((_,i)=>{const d=add(today,i);return{d,it:[],m:0,cap:isSchool(d)?CAP():CAP()*2,hv:0}});
  ex.forEach(e=>{const dd=Math.round((parse(e.date)-today)/864e5);const rm=study.examModes[e.id]==='heavy'?45:study.examModes[e.id]==='light'?20:25;for(let k=Math.max(0,dd-3);k<dd&&k<8;k++){days[k].it.push({k:'s',n:(e.kind==='مطالعه'?'مطالعه ':'مرور ')+e.sub,m:pl.est?rm:1});days[k].m+=pl.est?rm:1}});
+ const enDefer=!!(pl.examNight&&hasTomorrowExam()&&cfg.examNightActive);
  let forced=days[0].m;const pd={};
- tasks.filter(t=>!t.done&&!t.hidden).map(t=>({t,m:pl.est?rem(t):1,dl:Math.min(7,Math.max(0,info(t).diff-1))})).sort((a,b)=>a.dl-b.dl||b.m-a.m).forEach(x=>{
-  if(x.dl===0)forced+=x.m;let b=0,br=9;
-  for(let i=0;i<=x.dl;i++){const r=days[i].m/days[i].cap;if(r<br-1e-9){br=r;b=i}}
-  days[b].it.push({k:'t',t:x.t,m:x.m});days[b].m+=x.m;pd[x.t.id]=b});
+ tasks.filter(t=>!t.done&&!t.hidden).map(t=>{const df=info(t).diff;return{t,m:pl.est?rem(t):1,df,dl:Math.min(7,Math.max(0,df-1)),hv:pl.diff&&taskDiff(t)===3?1:0}}).sort((a,b)=>a.dl-b.dl||b.hv-a.hv||b.m-a.m).forEach(x=>{
+  if(x.dl===0)forced+=x.m;
+  const start=(enDefer&&x.dl>=1)?1:0;
+  let b=start,br=99;
+  for(let i=start;i<=x.dl;i++){
+   const r=days[i].m/days[i].cap+(x.hv&&days[i].hv>0?0.65*days[i].hv:0);
+   if(r<br-1e-9){br=r;b=i}
+  }
+  days[b].it.push({k:'t',t:x.t,m:x.m});days[b].m+=x.m;if(x.hv)days[b].hv++;pd[x.t.id]=b});
  const last=x=>x.k==='s'||((pl.type||studyHomeOn())&&(x.t.type==='املا و حفظ'||x.t.type==='مطالعه'))?1:0;
  days.forEach(d=>d.it.sort((a,b)=>last(a)-last(b)||b.m-a.m));
- return{days,pd,forced}}
+ return{days,pd,forced,enDefer}}
+function examNightCard(){
+ if(!hasTomorrowExam()&&cfg.examNightActive){cfg.examNightActive=false;save()}
+ if(!pl.examNight||!hasTomorrowExam())return '';
+ const on=!!cfg.examNightActive;
+ return `<div class="card en-card${on?' on':''}"><div><h3>حالت شب امتحان</h3><p class="mut">${on?'کارهای غیرفوری از امشب کنار گذاشته شدن تا روی امتحان تمرکز کنی.':'فردا امتحان داری؛ می‌تونی کارهای غیرفوری رو به شب‌های بعد منتقل کنی.'}</p></div><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="حالت شب امتحان" onclick="togExamNight()"></button></div>`;
+}
+window.togExamNight=()=>{cfg.examNightActive=!cfg.examNightActive;save();render();toast(cfg.examNightActive?'حالت شب امتحان روشن شد':'حالت شب امتحان خاموش شد')};
 function renderPlan(){const T=P.days[0];
- if(!T.it.length&&!tasks.some(t=>!t.done&&!t.hidden)){$('plan').innerHTML='';return}
+ const enHtml=examNightCard();
+ if(!T.it.length&&!tasks.some(t=>!t.done&&!t.hidden)){$('plan').innerHTML=enHtml;return}
  const r=T.m/T.cap,cl=r>1?'r':r>.8?'o':'',fo=P.forced>T.cap,un=pl.est?'دقیقه':'تکلیف';
  const msg=fo?`هشدار سنگینی: امشب ${pl.est?'حدود ':''}${fa(P.forced)} ${un} ${pl.est?'کار ':''}اجباری داری، ولی ظرفیتت ${fa(T.cap)} ${un}‌ست. زودتر شروع کن، سبک‌ها رو اول بزن یا از معلم مهلت بگیر.`:r>1?`امشب سنگینه: ${pl.est?'حدود ':''}${fa(T.m)} ${un} از ${fa(T.cap)}.`:T.m?(r>.8?'امشب تقریباً پره؛ بی‌وقفه پیش برو.':'امشب راحته؛ بیشتر از ظرفیتت نیست.'):'امشب کاری نداری.';
  const nights=P.days.slice(1,5).map(d=>`<div class="hb"><span>${DN[d.d.getDay()]}</span><div class="load ${d.m>d.cap?'r':d.m>d.cap*.8?'o':''}" style="margin:0"><u style="--w:${Math.min(100,d.m/d.cap*100)}%"></u></div><b>${fa(d.m)}${pl.est?'′':' تا'}</b></div>`).join('');
- $('plan').innerHTML=`<div class="card${fo?' warn':''}"><h2>برنامه‌ی امشب</h2><p class="mut msg">${msg}</p><div class="load ${cl}" role="img" aria-label="${fa(T.m)} ${un} از ${fa(T.cap)}"><u style="--w:${Math.min(100,r*100)}%"></u></div>`
+ $('plan').innerHTML=enHtml+`<div class="card${fo?' warn':''}"><h2>برنامه‌ی امشب</h2><p class="mut msg">${msg}</p><div class="load ${cl}" role="img" aria-label="${fa(T.m)} ${un} از ${fa(T.cap)}"><u style="--w:${Math.min(100,r*100)}%"></u></div>`
  +`<div class="top" style="margin:0"><span class="mut">${fa(T.m)} ${un}</span><span class="mut">ظرفیت: ${fa(T.cap)} ${un}</span></div>`
  +T.it.map((x,i)=>`<div class="pi"><span class="no">${fa(i+1)}</span><div class="nm">${x.k==='s'?esc(x.n)+' <span class="chip">امتحان</span>':esc(x.t.sub)+(x.t.txt?' — '+esc(x.t.txt):'')+((pl.type||x.t.type==='مطالعه')&&x.t.type?` <span class="chip${x.t.type==='مطالعه'?' st':''}">${esc(x.t.type)}</span>`:'')}</div>${pl.est?`<small>${fa(x.m)} دقیقه</small>`:''}${pl.timer&&x.k==='t'?`<button class="chip" onclick="startT(${x.t.id})">شروع</button>`:''}</div>`).join('')
  +(T.it.length>1?'<p class="mut" style="margin-top:8px">ترتیب پیشنهادی: اول سنگین‌ترها، حفظ و مرور آخر شب.</p>':'')+(!pl.est&&T.it.length?'<p class="mut" style="margin-top:6px">بدون افزونه‌ی «زمان تخمینی»، هشدار و پیش‌بینی شب‌ها بر اساس تعداد تکلیف‌هاست. برای حساب بر اساس دقیقه، از صفحه‌ی افزونه‌ها روشنش کن.</p>':'')
@@ -446,14 +543,14 @@ function renderCI(){const L=getL(),el=$('ci'),c=ck();
   el.innerHTML=`<div class="card ci step"><svg class="okmark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="23"/><path pathLength="1" d="M15 27l8 8 14-17"/></svg><h2>امروز تموم شد</h2><p class="mut">از ${fa(L.length)} درس، ${fa(n)} تا تکلیف ثبت شد. فردا هم همین موقع بپرسم.</p><div class="row"><button class="btn g" onclick="jump(0)">ویرایش جواب‌ها</button></div></div>`;return}
  const s=L[idx],dots=L.map((x,i)=>`<button class="dot${c[x]?' dn':''}${i===idx?' on':''}" onclick="jump(${i})" aria-label="${esc(x)}${c[x]?'، جواب داده شد':''}"${i===idx?' aria-current="step"':''}><i></i></button>`).join('');
  el.innerHTML=`<div class="card ci"><div class="top"><span class="mut">درس ${fa(idx+1)} از ${fa(L.length)}</span><div class="dots">${dots}</div></div><div class="step${still?' still':''}"><p class="ask">امروز تکلیف دادن؟</p><h2 class="subj">${esc(s)}</h2>`
- +(yes?`<form class="yes" onsubmit="return sendYes(event)" style="display:flex"><input id="yt" aria-label="تکلیف ${esc(s)}" placeholder="چی دادن؟ (اختیاری)">${pl.est?`<select id="ye" aria-label="زمان تخمینی">${EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'زمان؟'}</option>`).join('')}</select>`:''}<button class="btn c" type="submit">ثبت</button></form>`
+ +(yes?`<form class="yes" onsubmit="return sendYes(event)" style="display:flex"><input id="yt" aria-label="تکلیف ${esc(s)}" placeholder="چی دادن؟ (اختیاری)">${pl.est?`<select id="ye" aria-label="زمان تخمینی">${EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'زمان؟'}</option>`).join('')}</select>`:''}${pl.diff?`<select id="yd" aria-label="درجه سختی"><option value="1">سبک</option><option value="2" selected>متوسط</option><option value="3">سنگین</option></select>`:''}<button class="btn c" type="submit">ثبت</button></form>`
  :`<div class="row"><button class="btn g" onclick="ans()">نه، نداد</button><button class="btn" onclick="askYes()">آره، داد</button></div>`)+'</div></div>';
  still=false;if(yes)setTimeout(()=>$('yt')&&$('yt').focus(),30)}
 const clearCk=s=>{tasks=tasks.filter(t=>t.ck!==TK+'|'+s)};
 function next(){idx=firstOpen();yes=false;if(idx<0)burst();save();render()}
 window.jump=i=>{idx=i;yes=false;renderCI()};window.askYes=()=>{yes=true;still=true;renderCI()};
 window.ans=()=>{const s=getL()[idx];clearCk(s);ck()[s]='n';next()};
-window.sendYes=e=>{e.preventDefault();const s=getL()[idx];clearCk(s);ck()[s]='y';tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,est:(pl.est&&$('ye')&&+$('ye').value)||undefined,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
+window.sendYes=e=>{e.preventDefault();const s=getL()[idx];clearCk(s);ck()[s]='y';tasks.push({id:fresh=Date.now(),sub:s,txt:$('yt').value.trim(),as:TK,est:(pl.est&&$('ye')&&+$('ye').value)||undefined,diff:(pl.diff&&$('yd')&&+$('yd').value)||undefined,done:false,ck:TK+'|'+s});toast('ثبت شد: '+s);next();return false};
 
 /* ---- home: upcoming week clickable days ---- */
 window.pickDay=k=>{selDay=selDay===k?'':k;renderWK()};
@@ -463,7 +560,8 @@ function renderWK(){
  const ws=add(today,today.getDay()===5?1:-((today.getDay()+1)%7));let h='';
  for(let i=0;i<6;i++){
   const x=add(ws,i),k=iso(x),n=act.filter(a=>iso(a.i.due)===k).length,t=k===iso(today),p=k<iso(today),s=selDay===k;
-  h+=`<button type="button" class="wd${t?' tm':''}${p?' pst':''}${isSchool(x)?'':' off'}${s?' sel':''}" style="--i:${i}" onclick="pickDay('${k}')" aria-expanded="${s}" aria-pressed="${s}"${t?' aria-current="date"':''} aria-label="${DN[x.getDay()]}، ${fa(n)} تکلیف باز"><small>${DN[x.getDay()]}</small><b data-n="${n}">${fa(n)}</b><div class="bar"><u style="--w:${Math.min(100,n*25)}%"></u></div></button>`;
+  const hol=isHoliday(x);
+  h+=`<button type="button" class="wd${t?' tm':''}${p?' pst':''}${isSchool(x)?'':' off'}${hol?' hol':''}${s?' sel':''}" style="--i:${i}" onclick="pickDay('${k}')" aria-expanded="${s}" aria-pressed="${s}"${t?' aria-current="date"':''} aria-label="${DN[x.getDay()]}${hol?'، تعطیل':''}، ${fa(n)} تکلیف باز"><small>${hol?'تعطیل':DN[x.getDay()]}</small><b data-n="${n}">${fa(n)}</b><div class="bar"><u style="--w:${Math.min(100,n*25)}%"></u></div></button>`;
  }
  let panel='';
  if(selDay){
@@ -477,6 +575,22 @@ function renderWK(){
  $('wk').innerHTML=`<p class="mut" style="margin:0 4px 8px">تکلیف‌هایی که هر روز تحویل می‌دی (روی هر روز بزن)</p><div class="wk">${h}</div>${panel}`;
 }
 
+
+function holidayBar(){
+ const on=tmIsHol();
+ return `<div class="hol-bar${on?' on':''}"><span>${on?'فردا به‌عنوان تعطیل علامت‌گذاری شده (ظرفیت شب دو برابره)':'فردا مدرسه تعطیله؟'}</span><button type="button" class="btn ${on?'c':'g'} sm" onclick="togTomorrowHol()">${on?'لغو تعطیلی فردا':'فردا تعطیله'}</button></div>`;
+}
+window.togTomorrowHol=()=>{
+ const k=tmISO();
+ if(cfg.holidays.includes(k)){cfg.holidays=cfg.holidays.filter(x=>x!==k);toast('تعطیلی فردا لغو شد')}
+ else{cfg.holidays.push(k);toast('فردا تعطیل شد؛ ظرفیت برنامه‌ریزی دو برابر شد')}
+ save();render();
+};
+function renderHolidayHome(){
+ const el=$('hol-home');if(!el)return;
+ if(studyTabOn()){el.innerHTML='';el.hidden=true}
+ else{el.hidden=false;el.innerHTML=holidayBar()}
+}
 function renderBan(){const s=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0&&x.d<=3).sort((a,b)=>a.d-b.d);
  $('ban').innerHTML=s.length?`<div class="card ban"><h2>نزدیک‌ترین امتحان‌ها</h2>${s.map(x=>`<p class="mut" style="font-size:15px;color:var(--tx)">${esc(x.e.kind)} ${esc(x.e.sub)} · ${x.d?fa(x.d)+' روز دیگه':'امروز'}</p>`).join('')}</div>`:''}
 
@@ -485,15 +599,16 @@ function row(t,i,k){const lb=i.diff<=0?`تحویلش ${i.diff?'گذشته':'ام
  const showType=t.type==='مطالعه'||(pl.type&&t.type);
  return `<div class="t${t.done?' done':''}${t.id===fresh?' new':''}" id="r${t.id}" style="--i:${k}"><button class="ck" role="checkbox" aria-checked="${t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
  +`<div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
- +(t.done?`<div class="meta">${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}</div>`:`<div class="mut">${lb}</div><div class="meta">${pl.est?`<button class="chip" onclick="cyc(${t.id})" aria-label="تغییر زمان تخمینی">${t.est?fa(t.est)+' دقیقه':'زمان؟'}</button>`:''}${pdn!==undefined?`<span class="chip pn">${pdn===0?'پیشنهاد: امشب':'پیشنهاد: '+DN[P.days[pdn].d.getDay()]}</span>`:''}${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}${pl.timer&&t.spent?`<span class="chip">تمرکز: ${fa(t.spent)} دقیقه</span>`:''}</div>`)
+ +(t.done?`<div class="meta">${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}${pl.diff?`<button type="button" class="chip d${taskDiff(t)}" onclick="cycDiff(${t.id})" aria-label="تغییر درجه سختی">${DIFF_LB[taskDiff(t)]}</button>`:''}</div>`:`<div class="mut">${lb}</div><div class="meta">${pl.est?`<button class="chip" onclick="cyc(${t.id})" aria-label="تغییر زمان تخمینی">${t.est?fa(t.est)+' دقیقه':'زمان؟'}</button>`:''}${pdn!==undefined?`<span class="chip pn">${pdn===0?'پیشنهاد: امشب':'پیشنهاد: '+DN[P.days[pdn].d.getDay()]}</span>`:''}${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}${pl.timer&&t.spent?`<span class="chip">تمرکز: ${fa(t.spent)} دقیقه</span>`:''}</div>`)
  +(sb?`<div class="pb" style="margin-top:8px"><u style="--w:${pv}%"></u></div><div class="subs">${t.subs.map((s,j)=>`<button class="sk${s.d?' on':''}" role="checkbox" aria-checked="${s.d}" onclick="tgs(${t.id},${j})">${esc(s.t)}</button>`).join('')}</div>`:'')
  +(pl.timer&&!t.done?`<button class="tb" onclick="startT(${t.id})">۲۵ دقیقه تمرکز</button>`:'')
  +`</div><button class="x" aria-label="ویرایش تکلیف ${esc(t.sub)}" onclick="edit(${t.id})"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="x" aria-label="حذف تکلیف ${esc(t.sub)}" onclick="del(${t.id})">×</button></div>`}
-window.cyc=id=>{const t=tasks.find(x=>x.id===id);t.est=EST[(EST.indexOf(t.est||0)+1)%EST.length]||undefined;save();render()};
+window.cyc=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.est=EST[(EST.indexOf(t.est||0)+1)%EST.length]||undefined;save();render()};
+window.cycDiff=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.diff=(taskDiff(t)%3)+1;save();render()};
 window.tog=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;t.dn=t.done?TK:undefined;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.classList.toggle('just',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
  const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;save();if(t.done&&info(t).diff<=1&&left===0)burst();setTimeout(render,650)};
 window.tgs=(id,j)=>{const s=tasks.find(x=>x.id===id).subs[j];s.d=!s.d;save();render()};
-window.del=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;const e=$('r'+id);if(e)e.classList.add('out');setTimeout(()=>{if(t.done){t.hidden=true;toast('به آرشیو جستجو منتقل شد')}else{tasks=tasks.filter(x=>x.id!==id)}save();render()},230)};
+window.del=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;if(tmr&&tmr.id===id)stopT(true);const e=$('r'+id);if(e)e.classList.add('out');setTimeout(()=>{if(t.done){t.hidden=true;toast('به آرشیو جستجو منتقل شد')}else{tasks=tasks.filter(x=>x.id!==id)}save();render()},230)};
 window.clr=()=>{let n=0;tasks.forEach(t=>{if(t.done&&!t.hidden){t.hidden=true;n++}});if(n)toast(`${fa(n)} تکلیف انجام‌شده آرشیو شد (تو جستجو پیداشون می‌کنی)`);save();render()};
 window.unhide=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.hidden=false;save();render();toast('به لیست انجام‌شده‌ها برگشت')};
 
@@ -539,8 +654,8 @@ $('qc').onclick=()=>{searchQ='';$('q').value='';renderSearch();$('q').focus()};
 /* ---- timer plugin: spent minutes feed back into the plan ---- */
 const p2=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function tick(){if(!tmr)return;const r=Math.max(0,tmr.end-Date.now()),e=$('tmt');if(e)e.textContent=p2(Math.floor(r/6e4))+':'+p2(Math.floor(r%6e4/1e3));if(!r){stopT();burst();toast('تموم شد؛ ۵ دقیقه استراحت کن')}}
-window.startT=id=>{stopT(true);tmr={id,start:Date.now(),end:Date.now()+25*6e4};tki=setInterval(tick,500);renderTM();tick()};
-window.stopT=q=>{clearInterval(tki);if(tmr){const t=tasks.find(x=>x.id===tmr.id),m=Math.round((Math.min(Date.now(),tmr.end)-tmr.start)/6e4);if(t&&m>0){t.spent=(t.spent||0)+m;study.focusLog[TK]=(study.focusLog[TK]||0)+m;save()}}tmr=null;if(q!==true)render()};
+window.startT=id=>{if(fo)exitFocus();stopT(true);const t=tasks.find(x=>x.id===id&&!x.hidden);if(!t)return;tmr={id,start:Date.now(),end:Date.now()+25*6e4};tki=setInterval(tick,500);renderTM();tick()};
+window.stopT=q=>{clearInterval(tki);if(tmr){const t=tasks.find(x=>x.id===tmr.id),m=Math.round((Math.min(Date.now(),tmr.end)-tmr.start)/6e4);if(m>0){if(t&&!t.hidden)t.spent=(+(t.spent)||0)+m;study.focusLog[TK]=(+(study.focusLog[TK])||0)+m;save()}}tmr=null;if(q!==true)render()};
 function renderTM(){const t=tmr&&tasks.find(x=>x.id===tmr.id);$('tmw').innerHTML=t?`<div class="card tmr"><div><p class="mut">در حال تمرکز</p><h2>${esc(t.sub)}</h2></div><b class="big" id="tmt">۲۵:۰۰</b><button class="btn g" onclick="stopT()">توقف</button></div>`:''}
 
 /* ---- exams (upcoming only + collapsible history) ---- */
@@ -566,7 +681,7 @@ function renderEx(){
  const histHtml=past.length?`<details class="ex-hist"><summary><span>تاریخچه امتحانات <span class="n">${fa(past.length)}</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="ex-hist-body">`
  +past.map(x=>{const dObj=parse(x.e.date);return `<div class="ex-hist-item"><div class="b1"><div class="nm">${esc(x.e.sub)} <span class="chip">${esc(x.e.kind)}</span></div><div class="mut" style="font-size:13px">${DN[dObj.getDay()]} ${dObj.toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'})}${x.e.note?' · '+esc(x.e.note):''}</div></div><button class="x sm" aria-label="حذف از تاریخچه" onclick="delEx(${x.e.id})">×</button></div>`}).join('')
  +`<div class="row" style="margin-top:12px"><button type="button" class="btn g sm" onclick="expExHist()">دانلود تاریخچه (JSON)</button></div></div></details>`:'';
- $('exl').innerHTML=upHtml+histHtml;
+ $('exl').innerHTML=examNightCard()+upHtml+histHtml;
 }
 window.delEx=id=>{ex=ex.filter(e=>e.id!==id);delete study.examModes[id];save();render()};
 window.expExHist=()=>{
@@ -580,6 +695,81 @@ window.expExHist=()=>{
 };
 
 /* ---- study page (pl.study + studyMode === 'tab') ---- */
+
+function dueShort(d){return d<0?'گذشته':d===0?'تحویل امروز':d===1?'تحویل فردا':`${fa(d)} روز دیگه`}
+function buildSmartQueue(){
+ const items=[];
+ // 1. Active undone, non-hidden homework tasks
+ tasks.filter(t=>!t.done&&!t.hidden).forEach(t=>{
+  const i=info(t),lv=taskDiff(t),r=pl.est?rem(t):20;
+  const urgScore=i.diff<=0?100:i.diff===1?80:i.diff===2?55:Math.max(10,45-i.diff*5);
+  const diffScore=lv===3?40:lv===2?20:0;
+  const timeBonus=pl.est?Math.min(12,Math.round(r/10)):0;
+  const score=spStrat==='urgent'?(urgScore*2+diffScore*0.6+timeBonus):(urgScore+diffScore+timeBonus);
+  const reason=`${dueShort(i.diff)} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+  const stage=lv===3&&i.diff<=2?'heavy':lv===1&&i.diff>=2?'light':'mid';
+  items.push({kind:'task',id:t.id,title:`${t.sub}${t.txt?' — '+t.txt:''}`,lv,diff:i.diff,reason,score,stage,fo:'t:'+t.id,canCheck:true});
+ });
+ // 2. Upcoming exams within 7 days
+ ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0&&x.d<=7).forEach(({e,d})=>{
+  const mode=(study.examModes&&study.examModes[e.id])||'light';
+  const lv=mode==='heavy'?3:2;
+  const urgScore=d===0?98:d===1?88:d===2?72:Math.max(20,62-d*6);
+  const score=spStrat==='urgent'?(urgScore*2+lv*10):(urgScore+lv*10);
+  const reason=`${e.kind==='مطالعه'?'هدف مطالعه':'امتحان'} ${d===0?'امروز':d===1?'فردا':fa(d)+' روز دیگه'} · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+  const stage=(d<=1&&mode==='heavy')?'heavy':'mid';
+  items.push({kind:'exam',id:e.id,title:`${e.kind} ${e.sub}${e.note?' — '+e.note:''}`,lv,diff:d,reason,score,stage,fo:'ex:'+e.id,canCheck:false});
+ });
+ // 3. Active uncompleted custom study topics
+ (study.items||[]).filter(x=>!x.done).forEach(x=>{
+  const d=x.date?Math.round((parse(x.date)-today)/864e5):5;
+  const lv=x.intensity==='heavy'?3:1;
+  const urgScore=d<=0?75:d===1?62:Math.max(15,48-d*4);
+  const diffScore=lv===3?28:0;
+  const score=spStrat==='urgent'?(urgScore*2+diffScore*0.5):(urgScore+diffScore);
+  const reason=`مطالعه ${d<=0?'امروز':d===1?'فردا':fa(d)+' روز دیگه'} · ${lv===3?'سنگین':'سبک'}`;
+  const stage=lv===3&&d<=2?'heavy':lv===1?'light':'mid';
+  items.push({kind:'study',id:x.id,title:`${x.sub}${x.topic?' — '+x.topic:''}`,lv,diff:d,reason,score,stage,fo:'st:'+x.id,canCheck:true});
+ });
+ items.sort((a,b)=>{
+  if(spStrat==='balanced'){
+   const ord={heavy:0,mid:1,light:2};
+   if(ord[a.stage]!==ord[b.stage])return ord[a.stage]-ord[b.stage];
+  }
+  return b.score-a.score||a.diff-b.diff;
+ });
+ return items;
+}
+function renderUntimedPlan(){
+ if(!pl.diff||!cfg.smartPlan)return '';
+ const q=buildSmartQueue();
+ const stratBar=`<div class="seg tight" role="group" aria-label="روش مرتب‌سازی" style="margin-bottom:10px">`
+  +[['balanced','متوازن'],['urgent','فوری‌ترین']].map(([k,lb])=>`<button type="button" aria-pressed="${spStrat===k}" onclick="spStrat='${k}';renderStudy()">${lb}</button>`).join('')
+  +`</div>`;
+ let body='';
+ if(!q.length){
+  body=`<div class="sp-empty">همه کارها و مرورها مرتب انجام شدن!</div>`;
+ }else{
+  const stageLb={heavy:'سنگین و فوری',mid:'متوسط و مرور امتحان',light:'سبک و جمع‌بندی'};
+  let lastStage='',idxN=0;
+  body=q.map(x=>{
+   idxN++;
+   let hdr='';
+   if(spStrat==='balanced'&&x.stage!==lastStage){
+    lastStage=x.stage;
+    hdr=`<div class="sp-stage">${stageLb[x.stage]}</div>`;
+   }
+   const ckBtn=x.canCheck
+    ?(x.kind==='task'
+      ?`<button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="انجام شد: ${esc(x.title)}" onclick="tog(${x.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
+      :`<button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="تکمیل: ${esc(x.title)}" onclick="togStItem(${x.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`)
+    :`<span class="sp-num p${x.lv}">${fa(idxN)}</span>`;
+   const numOrCk=x.canCheck?`<span class="sp-num p${x.lv}">${fa(idxN)}</span>${ckBtn}`:ckBtn;
+   return hdr+`<div class="sp-item">${numOrCk}<div class="b1"><div class="nm">${esc(x.title)}</div><div class="meta"><span class="sp-reason">${esc(x.reason)}</span></div></div><button type="button" class="chip st" onclick="quickFocus('${x.fo}')">تمرکز</button></div>`;
+  }).join('');
+ }
+ return `<div class="card"><h2>برنامه‌ریزی هوشمند <span class="chip exp">آزمایشی</span></h2><p class="mut" style="margin-bottom:10px">ترتیب خودکار تکلیف‌ها، امتحان‌ها و مباحث مطالعه بدون ساعت‌بندی.</p>${stratBar}${body}</div>`;
+}
 function renderStudy(){
  const el=$('stl-study');if(!el)return;
  if(!studyTabOn()){el.innerHTML='';return}
@@ -588,46 +778,75 @@ function renderStudy(){
  const doneTopics=study.items.filter(x=>x.done).length;
  const totalTopics=study.items.length;
  const pctTopics=totalTopics?Math.round(doneTopics/totalTopics*100):0;
- const upEx=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d);
- const exCards=upEx.map(({e,d})=>{
+ const upExAll=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d);
+ const upEx=stFilter==='urgent'?upExAll.filter(x=>x.d<=7):upExAll;
+ const visibleEx=stShowAll?upEx:upEx.slice(0,3);
+ const hiddenExCnt=Math.max(0,upEx.length-3);
+
+ const exCards=visibleEx.map(({e,d})=>{
   const mode=study.examModes[e.id]||'light';
   const mMin=mode==='heavy'?45:20;
   const dObj=parse(e.date);
-  return `<div class="study-item"><div class="study-top"><div class="b1"><div class="nm">${esc(e.sub)} <span class="chip${e.kind==='مطالعه'?' st':''}">${esc(e.kind)}</span></div><div class="mut" style="font-size:13px">${DN[dObj.getDay()]} ${dObj.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})}${e.note?' · '+esc(e.note):''}</div></div><span class="chip${d<=2?' pn':''}">${d===0?'امروز':fa(d)+' روز مونده'}</span></div>`
-  +`<div class="study-ctl"><div class="int-toggle" role="group" aria-label="شدت مرور"><button type="button" aria-pressed="${mode==='light'}" onclick="setExMode(${e.id},'light')">مرور سبک · ۲۰′ </button><button type="button" class="hv" aria-pressed="${mode==='heavy'}" onclick="setExMode(${e.id},'heavy')">مرور سنگین · ۴۵′</button></div>`
-  +`<button type="button" class="chip" onclick="quickFocus('ex:${e.id}')">شروع تمرکز (${fa(mMin)}′)</button></div></div>`;
+  const isOpen=openExId===e.id;
+  return `<div class="study-item"><div class="study-top"><button type="button" class="ex-row-btn" aria-expanded="${isOpen}" onclick="togExAcc(${e.id})"><div class="b1"><div class="nm">${esc(e.sub)} <span class="chip${e.kind==='مطالعه'?' st':''}">${esc(e.kind)}</span></div><div class="mut" style="font-size:12.5px">${DN[dObj.getDay()]} ${dObj.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})} · ${mode==='heavy'?'سنگین ۴۵′':'سبک ۲۰′'}</div></div><span class="chip${d<=2?' pn':''}">${d===0?'امروز':fa(d)+' روز'}</span></button><button type="button" class="chip st" onclick="quickFocus('ex:${e.id}')">تمرکز</button></div>`
+  +`<div class="ex-detail${isOpen?' open':''}"><div><div class="ex-detail-in">${e.note?`<p class="mut" style="margin-bottom:8px;font-size:13px">${esc(e.note)}</p>`:''}<div class="study-ctl" style="margin-top:0"><div class="int-toggle" role="group" aria-label="شدت مرور"><button type="button" aria-pressed="${mode==='light'}" onclick="setExMode(${e.id},'light')">مرور سبک · ۲۰′</button><button type="button" class="hv" aria-pressed="${mode==='heavy'}" onclick="setExMode(${e.id},'heavy')">مرور سنگین · ۴۵′</button></div><button type="button" class="chip" onclick="quickFocus('ex:${e.id}')">شروع (${fa(mMin)}′)</button></div></div></div></div></div>`;
  }).join('');
+ const moreExBtn=hiddenExCnt>0?`<button type="button" class="ex-more" onclick="stShowAll=!stShowAll;renderStudy()">${stShowAll?'بستن':`نمایش ${fa(hiddenExCnt)} امتحان دیگه`}</button>`:'';
+
  const customCards=study.items.slice().sort((a,b)=>(a.done-b.done)||(a.date||'9999').localeCompare(b.date||'9999')).map(it=>{
   const d=it.date?Math.round((parse(it.date)-today)/864e5):null;
   const mode=it.intensity||'light';
-  return `<div class="study-item${it.done?' done':''}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="${!!it.done}" aria-label="تکمیل ${esc(it.sub)}" onclick="togStItem(${it.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</div><div class="meta">${d!==null?`<span class="chip${d<=1&&!it.done?' pn':''}">${d<0?'گذشته':d===0?'امروز':fa(d)+' روز مونده'}</span>`:''}<span class="chip">${mode==='heavy'?'مرور سنگین · ۴۵′':'مرور سبک · ۲۰′'}</span></div></div><button type="button" class="x sm" aria-label="حذف مبحث" onclick="delStItem(${it.id})">×</button></div>`
-  +(it.done?'':`<div class="study-ctl" style="padding-inline-start:38px"><div class="int-toggle" role="group" aria-label="شدت مرور"><button type="button" aria-pressed="${mode==='light'}" onclick="setStMode(${it.id},'light')">مرور سبک</button><button type="button" class="hv" aria-pressed="${mode==='heavy'}" onclick="setStMode(${it.id},'heavy')">مرور سنگین</button></div><button type="button" class="chip" onclick="quickFocus('st:${it.id}')">شروع تمرکز</button></div>`)+`</div>`;
+  return `<div class="study-item${it.done?' done':''}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="${!!it.done}" aria-label="تکمیل ${esc(it.sub)}" onclick="togStItem(${it.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</div><div class="meta">${d!==null?`<span class="chip${d<=1&&!it.done?' pn':''}">${d<0?'گذشته':d===0?'امروز':fa(d)+' روز'}</span>`:''}<span class="chip">${mode==='heavy'?'سنگین · ۴۵′':'سبک · ۲۰′'}</span></div></div>${it.done?'':`<button type="button" class="chip st" onclick="quickFocus('st:${it.id}')">تمرکز</button>`}<button type="button" class="x sm" aria-label="حذف مبحث" onclick="delStItem(${it.id})">×</button></div>`
+  +(it.done?'':`<div class="study-ctl" style="padding-inline-start:38px"><div class="int-toggle" role="group" aria-label="شدت مرور"><button type="button" aria-pressed="${mode==='light'}" onclick="setStMode(${it.id},'light')">مرور سبک</button><button type="button" class="hv" aria-pressed="${mode==='heavy'}" onclick="setStMode(${it.id},'heavy')">مرور سنگین</button></div></div>`)+`</div>`;
  }).join('');
- const actTasks=tasks.filter(t=>!t.done&&!t.hidden);
- const opts=[
-  `<option value="free"${foTarget==='free'?' selected':''}>تمرکز آزاد</option>`,
-  upEx.length?`<optgroup label="امتحان‌ها">${upEx.map(({e})=>`<option value="ex:${e.id}"${foTarget==='ex:'+e.id?' selected':''}>${esc(e.kind)} ${esc(e.sub)}</option>`).join('')}</optgroup>`:'',
-  study.items.filter(x=>!x.done).length?`<optgroup label="مباحث مطالعه">${study.items.filter(x=>!x.done).map(it=>`<option value="st:${it.id}"${foTarget==='st:'+it.id?' selected':''}>${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</option>`).join('')}</optgroup>`:'',
-  actTasks.length?`<optgroup label="تکلیف‌ها">${actTasks.map(t=>`<option value="t:${t.id}"${foTarget==='t:'+t.id?' selected':''}>${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</option>`).join('')}</optgroup>`:''
- ].join('');
+
+ // Upgraded Focus Mode target selector (3 crisp category chips: تکلیف / امتحان / آزاد)
+ const actTasks=tasks.filter(t=>!t.done&&!t.hidden).sort((a,b)=>info(a).diff-info(b).diff).slice(0,6);
+ const focusExItems=[
+  ...upExAll.slice(0,5).map(({e})=>({id:'ex:'+e.id,lb:`${e.kind} ${e.sub}`})),
+  ...study.items.filter(x=>!x.done).slice(0,5).map(it=>({id:'st:'+it.id,lb:`${it.sub}${it.topic?' — '+it.topic:''}`}))
+ ];
+ let foSelHtml='';
+ if(foCat==='free'){
+  foSelHtml=`<input id="fo-cust" placeholder="مثلاً تمرین ریاضی صفحه ۵۰" value="${esc(foCustom)}" oninput="foCustom=this.value" aria-label="موضوع تمرکز آزاد">`;
+ }else if(foCat==='task'){
+  foSelHtml=actTasks.length?`<select id="fo-tgt" onchange="foTarget=this.value">${actTasks.map(t=>`<option value="t:${t.id}"${foTarget==='t:'+t.id?' selected':''}>${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</option>`).join('')}</select>`:`<p class="mut" style="font-size:13px">تکلیف بازی نیست؛ می‌تونی حالت «آزاد» رو انتخاب کنی.</p>`;
+ }else{
+  foSelHtml=focusExItems.length?`<select id="fo-tgt" onchange="foTarget=this.value">${focusExItems.map(x=>`<option value="${x.id}"${foTarget===x.id?' selected':''}>${esc(x.lb)}</option>`).join('')}</select>`:`<p class="mut" style="font-size:13px">امتحان یا مبحثی ثبت نشده.</p>`;
+ }
+
  const subOpts=allSubs().map(s=>`<option>${esc(s)}</option>`).join('');
+ const showExSec=stFilter!=='custom';
+ const showCustomSec=stFilter!=='urgent';
+
  el.innerHTML=
   `<div class="card quote-card"><p>${q[0]}<small>${q[1]}</small></p><button type="button" class="x sm" aria-label="جمله‌ی بعدی" onclick="nextQuote()">↻</button></div>`
-  +`<div class="card"><h2>برنامه مرور هوشمند برای امتحانات</h2><p class="mut" style="margin-bottom:10px">شدت مرور هر امتحان رو تنظیم کن و مباحث دلخواهت رو اضافه کن.</p>`
+  +`<div class="card"><h2>برنامه مرور هوشمند برای امتحانات</h2><p class="mut" style="margin-bottom:10px">روی هر امتحان بزن تا تنظیمات مرور باز بشه.</p>`
   +`<div class="study-sum"><span class="chip st">تمرکز امروز: ${fa(todayMin)} دقیقه</span><span class="chip${doneTopics&&doneTopics===totalTopics?' ok':''}">مباحث تکمیل‌شده: ${fa(doneTopics)}${totalTopics?' از '+fa(totalTopics):''}</span></div>`
   +(totalTopics?`<div class="pb" style="margin-bottom:12px"><u style="--w:${pctTopics}%"></u></div>`:'')
-  +(exCards?`<div class="study-sec-h"><span>امتحان‌های پیش‌رو</span><span class="n">${fa(upEx.length)}</span></div>${exCards}`:'<p class="mut" style="margin-bottom:8px">فعلاً امتحان پیش‌رویی ثبت نشده.</p>')
-  +`<div class="study-sec-h" style="margin-top:18px"><span>مباحث مطالعه‌ی من</span><span class="n">${fa(totalTopics)}</span></div>`
-  +(customCards||'<p class="mut" style="margin-bottom:8px">هنوز مبحثی اضافه نکردی.</p>')
-  +`<form class="study-add" onsubmit="return addStItem(event)">`
-  +`<div class="two"><label>درس<select id="st-sub">${subOpts}</select></label><label>تاریخ هدف<input type="date" id="st-date" value="${TK}"></label></div>`
-  +`<div class="two"><label>مبحث یا فصل<input id="st-topic" placeholder="مثلاً فصل ۲: حرکت" required></label><label>شدت مرور<select id="st-int"><option value="light">مرور سبک (۲۰′)</option><option value="heavy">مرور سنگین (۴۵′)</option></select></label></div>`
-  +`<button class="btn g sm" type="submit">＋ افزودن مبحث</button></form></div>`
-  +`<div class="card focus-card"><h2>Focus Mode</h2><p class="mut" style="margin-bottom:10px">برای مطالعه یا انجام تکلیف‌ها بدون حواس‌پرتی. با شروع، کل صفحه تمام‌صفحه می‌شه.</p>`
+  +`<div class="seg tight" role="group" aria-label="فیلتر برنامه مرور" style="margin-bottom:8px">`
+  +[['urgent','فوری (۷ روز)'],['all','همه'],['custom','مباحث من']].map(([k,lb])=>`<button type="button" aria-pressed="${stFilter===k}" onclick="setStFilter('${k}')">${lb}</button>`).join('')
+  +`</div>`
+  +(showExSec?(exCards?`<div class="study-sec-h"><span>امتحان‌های پیش‌رو</span><span class="n">${fa(upEx.length)}</span></div>${exCards}${moreExBtn}`:'<p class="mut" style="margin:8px 0">تو این بازه امتحان پیش‌رویی نیست.</p>'):'')
+  +(showCustomSec?`<div class="study-sec-h" style="margin-top:16px"><span>مباحث مطالعه‌ی من</span><span class="n">${fa(totalTopics)}</span></div>`
+   +(customCards||'<p class="mut" style="margin-bottom:8px">هنوز مبحثی اضافه نکردی.</p>')
+   +`<form class="study-add" onsubmit="return addStItem(event)">`
+   +`<div class="two"><label>درس<select id="st-sub">${subOpts}</select></label><label>تاریخ هدف<input type="date" id="st-date" value="${TK}"></label></div>`
+   +`<div class="two"><label>مبحث یا فصل<input id="st-topic" placeholder="مثلاً فصل ۲: حرکت" required></label><label>شدت مرور<select id="st-int"><option value="light">مرور سبک (۲۰′)</option><option value="heavy">مرور سنگین (۴۵′)</option></select></label></div>`
+   +`<button class="btn g sm" type="submit">＋ افزودن مبحث</button></form>`:'')
+  +`</div>`
+  +renderUntimedPlan()+`<div class="card focus-card"><h2>Focus Mode</h2><p class="mut" style="margin-bottom:10px">روی چی کار می‌کنی؟</p>`
+  +`<div class="fo-cat" role="group" aria-label="دسته‌ی تمرکز">`
+  +[['task','تکلیف'],['exam','امتحان'],['free','آزاد']].map(([k,lb])=>`<button type="button" aria-pressed="${foCat===k}" onclick="setFoCat('${k}')">${lb}</button>`).join('')
+  +`</div>`
+  +`<div style="margin-bottom:12px">${foSelHtml}</div>`
   +`<div class="seg" role="group" aria-label="بازه پومودورو" style="margin-bottom:12px"><button type="button" aria-pressed="${foPreset==='25/5'}" onclick="setFoPreset('25/5')">۲۵/۵ (۲۵′ تمرکز · ۵′ استراحت)</button><button type="button" aria-pressed="${foPreset==='45/10'}" onclick="setFoPreset('45/10')">۴۵/۱۰ (۴۵′ تمرکز · ۱۰′ استراحت)</button></div>`
-  +`<label style="margin-bottom:12px">روی چی تمرکز می‌کنی؟<select id="fo-tgt" onchange="foTarget=this.value">${opts}</select></label>`
-  +`<button type="button" class="btn c" style="width:100%" onclick="startFocus()">شروع Focus Mode</button></div>`;
+  +`<button type="button" class="btn c" style="width:100%" onclick="startFocus()">شروع Focus Mode</button></div>`
+  +holidayBar();
 }
+window.setStFilter=f=>{stFilter=f;stShowAll=false;renderStudy()};
+window.togExAcc=id=>{openExId=openExId===id?0:id;renderStudy()};
+window.setFoCat=c=>{foCat=c;if(c==='free')foTarget='free';else if(c==='task'){const t=tasks.filter(x=>!x.done&&!x.hidden).sort((a,b)=>info(a).diff-info(b).diff)[0];foTarget=t?'t:'+t.id:'free'}else{const e=ex.map(x=>({x,d:Math.round((parse(x.date)-today)/864e5)})).filter(o=>o.d>=0).sort((a,b)=>a.d-b.d)[0];const s=study.items.find(x=>!x.done);foTarget=e?'ex:'+e.x.id:s?'st:'+s.id:'free'}renderStudy()};
 window.nextQuote=()=>{quoteIdx=(quoteIdx+1)%QUOTES.length;renderStudy()};
 window.setExMode=(id,m)=>{study.examModes[id]=m;save();render()};
 window.setStMode=(id,m)=>{const it=study.items.find(x=>x.id===id);if(it){it.intensity=m;save();renderStudy()}};
@@ -638,15 +857,16 @@ window.addStItem=e=>{e.preventDefault();const sub=$('st-sub').value,topic=$('st-
 
 /* ---- Focus Mode full-screen overlay ---- */
 function foInfo(){
+ if(foCat==='free')return{label:foCustom.trim()||'تمرکز آزاد',taskId:0};
  const[kind,idStr]=String(foTarget||'free').split(':'),id=+idStr;
  if(kind==='ex'){const e=ex.find(x=>x.id===id);if(e)return{label:`${e.kind} ${e.sub}`,taskId:0}}
  if(kind==='st'){const s=study.items.find(x=>x.id===id);if(s)return{label:`${s.sub}${s.topic?' — '+s.topic:''}`,taskId:0}}
  if(kind==='t'){const t=tasks.find(x=>x.id===id);if(t)return{label:`${t.sub}${t.txt?' — '+t.txt:''}`,taskId:t.id}}
- return{label:'تمرکز آزاد',taskId:0};
+ return{label:foCustom.trim()||'تمرکز آزاد',taskId:0};
 }
 const presetDur=()=>foPreset==='45/10'?{f:45,b:10}:{f:25,b:5};
 window.setFoPreset=p=>{foPreset=p;renderStudy()};
-window.quickFocus=tgt=>{foTarget=tgt;startFocus()};
+window.quickFocus=tgt=>{foCat=tgt.startsWith('t:')?'task':'exam';foTarget=tgt;startFocus()};
 function foCredit(mins){
  if(mins<=0||!fo)return;
  study.focusLog[TK]=(study.focusLog[TK]||0)+mins;
@@ -725,26 +945,54 @@ const PL=[['est','زمان تخمینی','برای هر مشق بنویس چقد
 ['type','نوع تکلیف','کتبی، املا و حفظ، پروژه یا مطالعه. حفظ و املا همیشه آخر شب می‌افتن.','<span class="chip">کتبی</span><span class="chip">املا و حفظ</span><span class="chip">پروژه</span>'],
 ['sub','زیرکار','یه تکلیف رو به چند مرحله بشکن. تکلیف نیمه‌کاره تو برنامه سبک‌تر حساب می‌شه.','<div class="pb" style="flex:1;min-width:120px"><u style="--w:60%"></u></div><span class="chip">۲ از ۳</span>'],
 ['timer','تایمر تمرکز','۲۵ دقیقه تمرکز کنار هر تکلیف. دقیقه‌هایی که کار کردی از زمان باقی‌مونده‌ی امشب کم می‌شه.','<b class="big" style="font-size:30px">۲۵:۰۰</b>'],
-['study','حالت خوندن','برنامه مرور هوشمند امتحانات و Focus Mode. انتخاب کن کجا نمایش داده بشه.','<span class="chip st">مطالعه</span><span class="chip">Focus Mode</span>']];
+['study','حالت خوندن','برنامه مرور هوشمند امتحانات و Focus Mode. انتخاب کن کجا نمایش داده بشه.','<span class="chip st">مطالعه</span><span class="chip">Focus Mode</span>'],
+['examNight','شب امتحان','وقتی فردا امتحان داری، یه دکمه میاد که کارهای غیرفوری رو از برنامه‌ی امشب به شب‌های بعدی منتقل کنه.','<span class="chip">حالت شب امتحان</span>'],
+['diff','درجه سختی','برای هر مشق سبک، متوسط یا سنگین بذار تا برنامه‌ریز دو تا مشق سنگین رو یه شب روی هم نندازه.','<span class="chip d1">سبک</span><span class="chip d2">متوسط</span><span class="chip d3">سنگین</span>',true]];
+function plCardHTML([k,n,d,pv,isExp]){
+ const isSt=k==='study',on=!!pl[k];
+ let ext='';
+ if(isSt){
+  ext=`<div class="pl-ext${on?' open':''}"><div><div class="pl-ext-in"><p class="mut" style="margin-bottom:8px">کجا نشونش بدم؟</p><div class="seg tight" role="radiogroup" aria-label="حالت نمایش حالت خوندن">`
+  +[['tab','تب'],['home','خانه'],['exam','امتحان']].map(([m,lb])=>`<button type="button" role="radio" aria-checked="${cfg.studyMode===m}" aria-pressed="${cfg.studyMode===m}" onclick="setStudyMode('${m}')">${lb}</button>`).join('')
+  +`</div><p class="mut" style="margin-top:8px;font-size:13px">${cfg.studyMode==='tab'?'تب «مطالعه» بین «خانه» و «امتحان» میاد و افزونه‌ها میره تو تنظیمات.':cfg.studyMode==='home'?'تو فرم ثبت تکلیف در خانه، سوئیچ «تکلیف / مطالعه» اضافه می‌شه.':'تو فرم امتحان‌ها گزینه‌ی «مطالعه» با شمارش معکوس اضافه می‌شه.'}</p></div></div></div>`;
+ }else if(k==='diff'){
+  const spOn=!!cfg.smartPlan;
+  ext=`<div class="pl-ext${on?' open':''}"><div><div class="pl-ext-in"><div class="sp-sub-sw"><div><strong style="font-size:15px">برنامه‌ریزی هوشمند <span class="chip exp">آزمایشی</span></strong><p class="mut" style="font-size:12.5px;margin-top:2px">تکلیف‌ها و مرور امتحان‌ها رو بدون ساعت‌بندی خودکار مرتب می‌کنه.</p></div><button type="button" class="sw" role="switch" aria-checked="${spOn}" aria-label="برنامه‌ریزی هوشمند" onclick="togSmartPlan()"></button></div></div></div></div>`;
+ }
+ return `<div class="card pl-card"><div class="pl"><div><h3>${n}${isExp?' <span class="chip exp">آزمایشی</span>':''}</h3><p class="mut">${d}</p><div class="pv" aria-hidden="true">${pv}</div></div><button class="sw" role="switch" aria-checked="${on}" aria-label="${n}" onclick="tp('${k}')"></button></div>${ext}</div>`;
+}
 function renderPl(){
- $('pll').innerHTML=PL.map(([k,n,d,pv])=>{
-  const isSt=k==='study',on=!!pl[k];
-  const ext=isSt?`<div class="pl-ext${on?' open':''}"><div><div class="pl-ext-in"><p class="mut" style="margin-bottom:8px">کجا نشونش بدم؟</p><div class="seg tight" role="radiogroup" aria-label="حالت نمایش حالت خوندن">`
-   +[['tab','تب'],['home','خانه'],['exam','امتحان']].map(([m,lb])=>`<button type="button" role="radio" aria-checked="${cfg.studyMode===m}" aria-pressed="${cfg.studyMode===m}" onclick="setStudyMode('${m}')">${lb}</button>`).join('')
-   +`</div><p class="mut" style="margin-top:8px;font-size:13px">${cfg.studyMode==='tab'?'تب «مطالعه» بین «خانه» و «امتحان» میاد و افزونه‌ها میره تو تنظیمات.':cfg.studyMode==='home'?'تو فرم ثبت تکلیف در خانه، سوئیچ «تکلیف / مطالعه» اضافه می‌شه.':'تو فرم امتحان‌ها گزینه‌ی «مطالعه» با شمارش معکوس اضافه می‌شه.'}</p></div></div></div>`:'';
-  return `<div class="card pl-card"><div class="pl"><div><h3>${n}</h3><p class="mut">${d}</p><div class="pv" aria-hidden="true">${pv}</div></div><button class="sw" role="switch" aria-checked="${on}" aria-label="${n}" onclick="tp('${k}')"></button></div>${ext}</div>`;
- }).join('')+'<p class="mut" style="text-align:center">افزونه‌های بیشتر بعداً اضافه می‌شن.</p>';
+ const stable=PL.filter(p=>!p[4]),exp=PL.filter(p=>p[4]);
+ $('pll').innerHTML=`<div class="pl-sec-h">افزونه‌ها</div>`+stable.map(plCardHTML).join('')
+  +`<div class="pl-sec-h">آزمایشی <span class="chip exp">در حال تکمیل</span></div><p class="mut" style="margin:0 4px 10px;font-size:13px">این قابلیت‌ها هنوز در حال بهبود هستن و ممکنه ظاهر یا رفتارشون تغییر کنه.</p>`
+  +exp.map(plCardHTML).join('');
  $('fest').hidden=!pl.est;$('fdue').hidden=!pl.due;$('ftype').hidden=!pl.type;$('fsub').hidden=!pl.sub;
+ if($('fdiff'))$('fdiff').hidden=!pl.diff;
  const fh=$('fmode');if(fh)fh.hidden=!studyHomeOn();
 }
+window.togSmartPlan=()=>{cfg.smartPlan=!cfg.smartPlan;save();render();toast('برنامه‌ریزی هوشمند'+(cfg.smartPlan?' روشن شد':' خاموش شد'))};
 window.tp=k=>{
  pl[k]=!pl[k];
+ if(k==='diff'&&pl[k])cfg.smartPlan=true;
  if(k==='timer'&&!pl[k])stopT(true);
- if(k==='study'&&!pl[k]){if(homeMode==='study')setHomeMode('hw')}
+ if(k==='study'&&!pl[k]){
+  if(homeMode==='study')setHomeMode('hw');
+  if(fo)exitFocus();
+  if(location.hash==='#study'){location.hash='#home';save();return}
+ }
  save();render();mv();
- toast(PL.find(p=>p[0]===k)[1]+(pl[k]?' روشن شد':' خاموش شد'));
+ const meta=PL.find(p=>p[0]===k);
+ if(meta)toast(meta[1]+(pl[k]?' روشن شد':' خاموش شد'));
 };
-window.setStudyMode=m=>{cfg.studyMode=m;if(m!=='home'&&homeMode==='study')setHomeMode('hw');save();render();mv()};
+window.setStudyMode=m=>{
+ cfg.studyMode=m;
+ if(m!=='home'&&homeMode==='study')setHomeMode('hw');
+ if(m!=='tab'){
+  if(fo)exitFocus();
+  if(location.hash==='#study'){location.hash='#home';save();return}
+ }
+ save();render();mv();
+};
 
 /* ---- prefs ---- */
 function renderPr(){
@@ -756,15 +1004,19 @@ function renderPr(){
  +`<div class="card"><h2>برنامه‌ی کلاسی</h2><p class="mut">فقط درس‌هایی که تکلیف می‌دن. روزی که خالیش کنی، تعطیل حساب می‌شه.</p></div>`
  +D6.map(d=>`<div class="card"><h3>${DN[d]}</h3><div class="chips">${(S[d]||[]).map((s,j)=>`<span class="chip">${esc(s)}<button aria-label="حذف ${esc(s)} از ${DN[d]}" onclick="rmS(${d},${j})">×</button></span>`).join('')||'<span class="mut">تعطیل</span>'}</div><form style="grid-template-columns:1fr auto" onsubmit="return addS(${d},event)"><input list="dl" id="ns${d}" aria-label="درس جدید برای ${DN[d]}" placeholder="اسم درس"><button class="btn g" type="submit">افزودن</button></form></div>`).join('')
  +`<div class="card"><h2>داده‌ها</h2><div class="row"><button class="btn g" onclick="rstS()">برنامه‌ی پیش‌فرض</button><button class="btn g" id="wipe" onclick="wipe()">پاک کردن همه‌چیز</button></div></div>`
- +`<div class="card"><h2>ظاهر برنامه</h2><p class="mut">روشن، تاریک یا مطابق تنظیم گوشی.</p><div class="seg">${[['','خودکار'],['light','روشن'],['dark','تاریک']].map(([v,n])=>`<button aria-pressed="${curTheme()===v}" onclick="setTheme('${v}')">${n}</button>`).join('')}</div></div>`;
+ +`<div class="card"><h2>ظاهر برنامه</h2><p class="mut">روشن، تاریک یا مطابق تنظیم گوشی.</p><div class="seg">${[['','خودکار'],['light','روشن'],['dark','تاریک']].map(([v,n])=>`<button aria-pressed="${curTheme()===v}" onclick="setTheme('${v}')">${n}</button>`).join('')}</div>`
+ +`<p class="mut" style="margin-top:14px">پالت‌های روشن</p><div class="pal-grid">${[['','کاغذ گرم','#f6f3ea','#d97757'],['sage','سبز آرام','#f2f5f1','#3e7a5a'],['slate','آبی دفتر','#f1f4f8','#4a6fa5']].map(([v,n,c1,c2])=>`<button type="button" class="pal-card" aria-pressed="${curPL()===v}" onclick="setPL('${v}')"><span class="pal-dots"><i style="background:${c1}"></i><i style="background:${c2}"></i></span><small>${n}</small></button>`).join('')}</div>`
+ +`<p class="mut" style="margin-top:14px">پالت‌های تاریک</p><div class="pal-grid">${[['','شب زغالی','#1f1e1d','#d97757'],['forest','جنگل شب','#171d1a','#6aa888'],['midnight','سرمه‌ای آرام','#151a24','#6f96d1']].map(([v,n,c1,c2])=>`<button type="button" class="pal-card" aria-pressed="${curPD()===v}" onclick="setPD('${v}')"><span class="pal-dots"><i style="background:${c1}"></i><i style="background:${c2}"></i></span><small>${n}</small></button>`).join('')}</div></div>`;
 }
 window.setTheme=v=>{try{v?localStorage.setItem('mashgh_theme',v):localStorage.removeItem('mashgh_theme')}catch(e){}applyTheme();render()};
+window.setPL=v=>{try{v?localStorage.setItem('mashgh_pl_theme',v):localStorage.removeItem('mashgh_pl_theme')}catch(e){}applyTheme();render()};
+window.setPD=v=>{try{v?localStorage.setItem('mashgh_pd_theme',v):localStorage.removeItem('mashgh_pd_theme')}catch(e){}applyTheme();render()};
 window.setCap=n=>{cfg.cap=n;save();render()};
 window.addS=(d,e)=>{e.preventDefault();const v=$('ns'+d).value.trim();if(v&&!(S[d]=S[d]||[]).includes(v)){S[d].push(v);idx=firstOpen();save();render()}return false};
 window.rmS=(d,j)=>{S[d].splice(j,1);idx=firstOpen();save();render()};
 window.rstS=()=>{S=JSON.parse(JSON.stringify(DEF));idx=firstOpen();save();render();toast('برنامه‌ی پیش‌فرض برگشت')};
 let wp=0;window.wipe=()=>{if(!wp){wp=1;$('wipe').textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{wp=0;if($('wipe'))$('wipe').textContent='پاک کردن همه‌چیز'},3000);return}
- try{Object.values(K).forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};cfg={cap:120,studyMode:'tab'};study=defStudy();selDay='';searchQ='';homeMode='hw';if($('q'))$('q').value='';wp=0;idx=firstOpen();go();toast('همه‌چیز پاک شد')};
+ try{Object.values(K).forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};cfg={cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true};study=defStudy();selDay='';searchQ='';homeMode='hw';stFilter='all';stShowAll=false;openExId=0;foCat='exam';foCustom='';spStrat='balanced';if($('q'))$('q').value='';wp=0;idx=firstOpen();go();toast('همه‌چیز پاک شد')};
 
 /* ---- forms ---- */
 window.setHomeMode=m=>{
@@ -782,11 +1034,11 @@ $('est').innerHTML=EST.map(m=>`<option value="${m}">${m?fa(m)+' دقیقه':'ن�
 $('sub').onchange=$('d').onchange=hint;
 $('tg').onclick=()=>{const o=$('fm').classList.toggle('open');$('tg').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('txt').focus(),300)};
 let editId=0;
-function resetF(){editId=0;$('txt').value=$('sbs').value=$('due').value='';$('est').value='0';$('d').value=TK;hint();$('fh').textContent=homeMode==='study'&&studyHomeOn()?'مطالعه‌ی جدید':'تکلیف جدید';$('sb').textContent=homeMode==='study'&&studyHomeOn()?'ثبت مطالعه':'اضافه کن';$('cx').hidden=true}
-window.edit=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;$('sub').value=t.sub;$('txt').value=t.txt||'';$('d').value=t.as;$('est').value=t.est||0;$('typ').value=t.type||'کتبی';$('due').value=t.due||'';$('sbs').value=(t.subs||[]).map(s=>s.t).join('، ');if(studyHomeOn())setHomeMode(t.type==='مطالعه'?'study':'hw');hint();$('fh').textContent='ویرایش تکلیف';$('sb').textContent='ذخیره‌ی تغییرات';$('cx').hidden=false;if(!$('fm').classList.contains('open'))$('tg').click();$('fm').scrollIntoView({behavior:'smooth',block:'center'})};
+function resetF(){editId=0;$('txt').value=$('sbs').value=$('due').value='';$('est').value='0';if($('diff'))$('diff').value='2';$('d').value=TK;hint();$('fh').textContent=homeMode==='study'&&studyHomeOn()?'مطالعه‌ی جدید':'تکلیف جدید';$('sb').textContent=homeMode==='study'&&studyHomeOn()?'ثبت مطالعه':'اضافه کن';$('cx').hidden=true}
+window.edit=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;$('sub').value=t.sub;$('txt').value=t.txt||'';$('d').value=t.as;$('est').value=t.est||0;if($('diff'))$('diff').value=String(taskDiff(t));$('typ').value=t.type||'کتبی';$('due').value=t.due||'';$('sbs').value=(t.subs||[]).map(s=>s.t).join('، ');if(studyHomeOn())setHomeMode(t.type==='مطالعه'?'study':'hw');hint();$('fh').textContent='ویرایش تکلیف';$('sb').textContent='ذخیره‌ی تغییرات';$('cx').hidden=false;if(!$('fm').classList.contains('open'))$('tg').click();$('fm').scrollIntoView({behavior:'smooth',block:'center'})};
 $('cx').onclick=resetF;
 $('f').onsubmit=e=>{e.preventDefault();const ed=editId&&tasks.find(x=>x.id===editId),o=ed||{id:fresh=Date.now(),done:false};o.sub=$('sub').value;o.txt=$('txt').value.trim();o.as=$('d').value;
- if(pl.est)o.est=+$('est').value||undefined;if(pl.due)o.due=$('due').value||undefined;
+ if(pl.est)o.est=+$('est').value||undefined;if(pl.due)o.due=$('due').value||undefined;if(pl.diff&&$('diff'))o.diff=+$('diff').value||2;
  if(studyHomeOn()&&homeMode==='study'){o.type='مطالعه'}
  else if(pl.type){o.type=$('typ').value}
  else if(studyHomeOn()&&homeMode==='hw'&&o.type==='مطالعه'){o.type=undefined}
@@ -794,7 +1046,7 @@ $('f').onsubmit=e=>{e.preventDefault();const ed=editId&&tasks.find(x=>x.id===edi
  if(!ed)tasks.push(o);resetF();save();render();toast(ed?'ذخیره شد':'اضافه شد')};
 $('ef').onsubmit=e=>{e.preventDefault();ex.push({id:Date.now(),sub:$('esub').value,kind:$('ekind').value,date:$('edate').value,note:$('enote').value.trim()});$('enote').value='';save();render();toast('ثبت شد')};
 
-function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl();renderTM();renderBan();renderCI();renderPlan();renderWK();renderOut();renderSearch();renderStudy();renderEx();renderSt();renderPr();
+function render(){P=plan();renderNav();fill('sub');fill('esub');hint();renderPl();renderTM();renderBan();renderCI();renderPlan();renderWK();renderOut();renderSearch();renderHolidayHome();renderStudy();renderEx();renderSt();renderPr();
  $('dt').textContent='امروز '+DN[today.getDay()]+' '+today.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})+(getL().length?' · '+fa(getL().length)+' درس با تکلیف':'')}
 $('d').value=TK;$('edate').value=TK;
 /* ---- Supabase sync ---- */
@@ -811,9 +1063,12 @@ async function push(){const d=snap();d._t=Date.now();
 function adopt(d){
  S=d.S&&Object.keys(d.S).length?d.S:S;
  tasks=d.tasks||[];checks=d.checks||{};ex=d.ex||[];pl=d.pl||{};
- cfg=Object.assign({cap:120,studyMode:'tab'},d.cfg||{});
+ cfg=Object.assign({cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true},d.cfg||{});
+ if(typeof cfg.smartPlan!=='boolean')cfg.smartPlan=true;
  if(!['tab','home','exam'].includes(cfg.studyMode))cfg.studyMode='tab';
- study=d.study&&typeof d.study==='object'?Object.assign(defStudy(),d.study):defStudy();
+ if(!Array.isArray(cfg.holidays))cfg.holidays=[];
+ if(!cfg.diff||typeof cfg.diff!=='object')cfg.diff={};
+ study=d.study&&typeof d.study==='object'?Object.assign(defStudy(),d.study):defStudy();if(!Array.isArray(study.plan))study.plan=[];if(!Array.isArray(study.items))study.items=[];if(!study.focusLog||typeof study.focusLog!=='object')study.focusLog={};if(!study.examModes||typeof study.examModes!=='object')study.examModes={};
  idx=firstOpen();save();render();mv();
 }
 async function pull(){if(!sb||!sbUser)return;
@@ -868,36 +1123,43 @@ function clean(r){const d=r&&r.data?r.data:r;if(!d||typeof d!=='object'||!Array.
  const tasks=d.tasks.filter(t=>t&&typeof t.sub==='string'&&isD(t.as)).map(t=>{
   const o={id:id(t.id),sub:t.sub.slice(0,60),txt:String(t.txt||'').slice(0,300),as:t.as,done:!!t.done};
   if(t.hidden)o.hidden=true;
-  if(+t.est>0)o.est=+t.est;if(isD(t.due))o.due=t.due;if(isD(t.dn))o.dn=t.dn;if(+t.spent>0)o.spent=+t.spent;
+  if(+t.est>0)o.est=+t.est;if(isD(t.due))o.due=t.due;if(isD(t.dn))o.dn=t.dn;if(+t.spent>0)o.spent=+t.spent;if(+t.diff===1||+t.diff===2||+t.diff===3)o.diff=+t.diff;
   if(typeof t.type==='string')o.type=t.type.slice(0,30);if(typeof t.ck==='string')o.ck=t.ck.slice(0,100);
   if(Array.isArray(t.subs))o.subs=t.subs.filter(s=>s&&typeof s.t==='string').map(s=>({t:s.t.slice(0,60),d:!!s.d}));
   return o});
  const ex=(Array.isArray(d.ex)?d.ex:[]).filter(e=>e&&typeof e.sub==='string'&&isD(e.date)).map(e=>({id:id(e.id),sub:e.sub.slice(0,60),kind:e.kind==='کوییز'?'کوییز':e.kind==='مطالعه'?'مطالعه':'امتحان',date:e.date,note:String(e.note||'').slice(0,100)}));
  const S2={};if(d.S&&typeof d.S==='object')for(const k of Object.keys(d.S))if(/^[0-6]$/.test(k)&&Array.isArray(d.S[k]))S2[k]=d.S[k].filter(x=>typeof x==='string').map(x=>x.slice(0,40));
  const checks={};if(d.checks&&typeof d.checks==='object')for(const k of Object.keys(d.checks))if(isD(k)&&d.checks[k]&&typeof d.checks[k]==='object'){checks[k]={};for(const s of Object.keys(d.checks[k]))checks[k][s]=d.checks[k][s]==='y'?'y':'n'}
- const pl2={};['est','due','type','sub','timer','study'].forEach(k=>{if(d.pl&&d.pl[k])pl2[k]=true});
+ const pl2={};['est','due','type','sub','timer','study','examNight','diff'].forEach(k=>{if(d.pl&&d.pl[k])pl2[k]=true});
  const studyMode=d.cfg&&['tab','home','exam'].includes(d.cfg.studyMode)?d.cfg.studyMode:'tab';
+ const holidays=d.cfg&&Array.isArray(d.cfg.holidays)?d.cfg.holidays.filter(isD):[];
+ const diffMap={};if(d.cfg&&d.cfg.diff&&typeof d.cfg.diff==='object')for(const s of Object.keys(d.cfg.diff)){const v=+d.cfg.diff[s];if(v===1||v===2||v===3)diffMap[s.slice(0,40)]=v}
+ const examNightActive=!!(d.cfg&&d.cfg.examNightActive);
+ const smartPlan=d.cfg&&typeof d.cfg.smartPlan==='boolean'?d.cfg.smartPlan:true;
  const stRaw=d.study&&typeof d.study==='object'?d.study:{};
  const stItems=(Array.isArray(stRaw.items)?stRaw.items:[]).filter(x=>x&&typeof x.sub==='string'&&typeof x.topic==='string').map(x=>({id:id(x.id),sub:x.sub.slice(0,60),topic:x.topic.slice(0,120),date:isD(x.date)?x.date:'',intensity:x.intensity==='heavy'?'heavy':'light',done:!!x.done}));
  const stQs=(Array.isArray(stRaw.questions)?stRaw.questions:[]).filter(x=>x&&typeof x.sub==='string'&&typeof x.text==='string').map(x=>({id:id(x.id),sub:x.sub.slice(0,60),text:x.text.slice(0,200),done:!!x.done}));
  const stLog={};if(stRaw.focusLog&&typeof stRaw.focusLog==='object')for(const k of Object.keys(stRaw.focusLog))if(isD(k)&&+stRaw.focusLog[k]>0)stLog[k]=Math.round(+stRaw.focusLog[k]);
  const stExM={};if(stRaw.examModes&&typeof stRaw.examModes==='object')for(const k of Object.keys(stRaw.examModes))if(stRaw.examModes[k]==='heavy'||stRaw.examModes[k]==='light')stExM[k]=stRaw.examModes[k];
- return{tasks,ex,S:S2,checks,pl:pl2,cap:d.cfg&&CAPS.includes(+d.cfg.cap)?+d.cfg.cap:0,studyMode,study:{items:stItems,questions:stQs,focusLog:stLog,examModes:stExM}}}
+ const stPlan=(Array.isArray(stRaw.plan)?stRaw.plan:[]).filter(x=>x&&typeof x.title==='string').map(x=>({id:id(x.id),title:x.title.slice(0,140),diff:+x.diff===1||+x.diff===3?+x.diff:2,done:!!x.done}));
+ return{tasks,ex,S:S2,checks,pl:pl2,cap:d.cfg&&CAPS.includes(+d.cfg.cap)?+d.cfg.cap:0,studyMode,holidays,diff:diffMap,examNightActive,smartPlan,study:{items:stItems,questions:stQs,focusLog:stLog,examModes:stExM,plan:stPlan}}}
 function dataUI(){const el=$('dataio');if(!el)return;
  el.innerHTML=`<div class="card"><h2>پشتیبان‌گیری</h2><p class="mut">تکلیف‌ها، امتحان‌ها، برنامه‌ی کلاسی، مطالعه‌ها و تنظیمات رو تو یه فایل ذخیره کن یا از فایل برگردون.</p>`
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:3,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:6,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
  f.text().then(t=>{try{pend=clean(JSON.parse(t))}catch(e){pend=null;toast('فایل معتبر نیست')}dataUI()})};
 window.impGo=m=>{if(!pend)return;const p=pend;
- if(m==='replace'){tasks=p.tasks;ex=p.ex;checks=p.checks;pl=p.pl;study=p.study;cfg.studyMode=p.studyMode;if(Object.keys(p.S).length)S=p.S;if(p.cap)cfg.cap=p.cap}
+ if(m==='replace'){tasks=p.tasks;ex=p.ex;checks=p.checks;pl=p.pl;study=p.study;cfg.studyMode=p.studyMode;cfg.holidays=p.holidays;cfg.diff=p.diff;cfg.examNightActive=p.examNightActive;cfg.smartPlan=p.smartPlan;if(Object.keys(p.S).length)S=p.S;if(p.cap)cfg.cap=p.cap}
  else{const ti=new Set(tasks.map(t=>t.id)),ei=new Set(ex.map(e=>e.id)),si=new Set(study.items.map(x=>x.id)),qi=new Set(study.questions.map(x=>x.id));
   p.tasks.forEach(t=>{if(!ti.has(t.id))tasks.push(t)});p.ex.forEach(e=>{if(!ei.has(e.id))ex.push(e)});
+  const pi=new Set((study.plan||[]).map(x=>x.id));
   p.study.items.forEach(x=>{if(!si.has(x.id))study.items.push(x)});p.study.questions.forEach(x=>{if(!qi.has(x.id))study.questions.push(x)});
+  (p.study.plan||[]).forEach(x=>{if(!pi.has(x.id))study.plan.push(x)});
   for(const k of Object.keys(p.study.focusLog))study.focusLog[k]=Math.max(study.focusLog[k]||0,p.study.focusLog[k]);
   Object.assign(study.examModes,p.study.examModes);
   for(const k of Object.keys(p.checks))checks[k]=Object.assign({},p.checks[k],checks[k]||{})}
