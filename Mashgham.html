@@ -275,10 +275,12 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
 .pg.enter .col u{animation:growy .8s var(--e) both;animation-delay:calc(var(--i)*70ms)}
 .pg.enter .heat i{animation:up .4s var(--e) both;animation-delay:calc(var(--i)*14ms)}
 .fw.open form{animation:up .45s var(--e) .1s both}
-.t .nm{text-decoration:line-through;text-decoration-color:transparent;transition:color .3s,text-decoration-color .3s}
-.t.done .nm{text-decoration-color:var(--mut)}
-.t.just{animation:doneglow 1.1s var(--e)}
-.t.just .ck span{animation:ckpop .5s var(--spring)}
+.t .nm,.wk-row .nm,.sr-item .nm,.study-item .nm,.sp-item .nm{text-decoration:line-through;text-decoration-color:transparent;transition:color .3s,text-decoration-color .3s}
+.t.done .nm,.wk-row.done .nm,.sr-item.done .nm,.study-item.done .nm,.sp-item.done .nm{color:var(--mut);text-decoration-color:var(--mut)}
+.t.just,.wk-row.just,.sr-item.just,.study-item.just,.sp-item.just{animation:doneglow .95s var(--e)}
+.t.just .ck span,.wk-row.just .ck span,.sr-item.just .ck span,.study-item.just .ck span,.sp-item.just .ck span{animation:ckpop .48s var(--spring)}
+.ck .chk-hit{pointer-events:none}
+.ck:active span{transform:scale(.92)}
 .sw::after{transition:transform .45s var(--spring),width .2s}.sw:active::after{width:30px}
 .okmark{display:block;width:56px;height:56px;margin-bottom:6px;fill:none;stroke:var(--grn);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .okmark circle,.okmark path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--e) both}
@@ -596,7 +598,7 @@ function renderWK(){
   const list=vis.filter(x=>iso(x.i.due)===selDay).sort((a,b)=>(a.t.done-b.t.done)||(a.t.id-b.t.id));
   const dlbl=fmtFaDate(selDay);
   panel=`<div class="wk-panel" role="region" aria-label="تکلیف‌های ${dlbl}"><div class="wk-panel-h"><h3>تحویلی‌های ${dlbl}</h3><button type="button" class="x sm" aria-label="بستن" onclick="pickDay('')">×</button></div>`
-  +(list.length?list.map(({t,i})=>`<div class="wk-row${t.done?' done':''}"><button type="button" class="ck" role="checkbox" aria-checked="${t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="meta"><span class="chip${t.done?' ok':''}">${t.done?'حل شده':i.diff<0?'گذشته':i.diff===0?'امروز':'در انتظار'}</span>${t.type==='مطالعه'||(pl.type&&t.type)?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}</div></div><button type="button" class="x sm" aria-label="ویرایش تکلیف ${esc(t.sub)}" onclick="edit(${t.id})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`).join('')
+  +(list.length?list.map(({t,i})=>`<div class="wk-row${t.done?' done':''}" data-tid="${t.id}"><button type="button" class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="meta"><span class="chip${t.done?' ok':''}">${t.done?'حل شده':i.diff<0?'گذشته':i.diff===0?'امروز':'در انتظار'}</span>${t.type==='مطالعه'||(pl.type&&t.type)?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}</div></div><button type="button" class="x sm" aria-label="ویرایش تکلیف ${esc(t.sub)}" onclick="edit(${t.id})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`).join('')
   :'<p class="mut">برای این روز تکلیفی ثبت نشده.</p>')
   +`</div>`;
  }
@@ -625,7 +627,7 @@ function renderBan(){const s=ex.map(e=>({e,d:Math.round((parse(e.date)-today)/86
 function row(t,i,k){const lb=i.diff<=0?`تحویلش ${i.diff?'گذشته':'امروزه'} (${DN[i.due.getDay()]})`:`تحویل: ${DN[i.due.getDay()]} · ${fa(i.diff)} روز دیگه`;
  const sb=pl.sub&&t.subs&&t.subs.length,pv=sb?Math.round(t.subs.filter(s=>s.d).length/t.subs.length*100):0,pdn=P.pd[t.id];
  const showType=t.type==='مطالعه'||(pl.type&&t.type);
- return `<div class="t${t.done?' done':''}${t.id===fresh?' new':''}" id="r${t.id}" style="--i:${k}"><button class="ck" role="checkbox" aria-checked="${t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
+ return `<div class="t${t.done?' done':''}${t.id===fresh?' new':''}" id="r${t.id}" data-tid="${t.id}" style="--i:${k}"><button type="button" class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`
  +`<div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
  +(t.done?`<div class="meta">${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}${pl.diff?`<button type="button" class="chip d${taskDiff(t)}" onclick="cycDiff(${t.id})" aria-label="تغییر درجه سختی">${DIFF_LB[taskDiff(t)]}</button>`:''}</div>`:`<div class="mut">${lb}</div><div class="meta">${pl.est?`<button class="chip" onclick="cyc(${t.id})" aria-label="تغییر زمان تخمینی">${t.est?fa(t.est)+' دقیقه':'زمان؟'}</button>`:''}${pdn!==undefined?`<span class="chip pn">${pdn===0?'پیشنهاد: امشب':'پیشنهاد: '+DN[P.days[pdn].d.getDay()]}</span>`:''}${showType?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:''}${pl.timer&&t.spent?`<span class="chip">تمرکز: ${fa(t.spent)} دقیقه</span>`:''}</div>`)
  +(sb?`<div class="pb" style="margin-top:8px"><u style="--w:${pv}%"></u></div><div class="subs">${t.subs.map((s,j)=>`<button class="sk${s.d?' on':''}" role="checkbox" aria-checked="${s.d}" onclick="tgs(${t.id},${j})">${esc(s.t)}</button>`).join('')}</div>`:'')
@@ -633,9 +635,45 @@ function row(t,i,k){const lb=i.diff<=0?`تحویلش ${i.diff?'گذشته':'ام
  +`</div><button class="x" aria-label="ویرایش تکلیف ${esc(t.sub)}" onclick="edit(${t.id})"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="x" aria-label="حذف تکلیف ${esc(t.sub)}" onclick="del(${t.id})">×</button></div>`}
 window.cyc=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.est=EST[(EST.indexOf(t.est||0)+1)%EST.length]||undefined;save();render()};
 window.cycDiff=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.diff=(taskDiff(t)%3)+1;save();render()};
-window.tog=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;t.dn=t.done?TK:undefined;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.classList.toggle('just',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
- const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;save();if(t.done&&info(t).diff<=1&&left===0)burst();setTimeout(render,650)};
-window.togSr=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;t.dn=t.done?TK:undefined;const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;save();if(t.done&&!t.hidden&&info(t).diff<=1&&left===0)burst();renderSearch();renderNav();renderOut();renderPlan();renderWK();renderSt();renderStudy()};
+const animLocks=new Set();let togTimer=0;
+function animateRows(attr,id,done){
+ document.querySelectorAll(`[${attr}="${id}"]`).forEach(row=>{
+  row.classList.toggle('done',done);
+  row.classList.remove('just');
+  if(done){void row.offsetWidth;row.classList.add('just')}
+  const btn=row.querySelector('.ck');
+  if(btn)btn.setAttribute('aria-checked',String(!!done));
+ });
+}
+function queueTogRender(fn){
+ clearTimeout(togTimer);
+ togTimer=setTimeout(fn,580);
+}
+window.tog=id=>{
+ const lk='t:'+id;if(animLocks.has(lk))return;
+ const t=tasks.find(x=>x.id===id);if(!t)return;
+ animLocks.add(lk);
+ t.done=!t.done;t.dn=t.done?TK:undefined;
+ animateRows('data-tid',id,t.done);
+ const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;
+ save();
+ if(t.done&&!t.hidden&&info(t).diff<=1&&left===0)burst();
+ queueTogRender(()=>{animLocks.delete(lk);render()});
+};
+window.togSr=id=>{
+ const lk='t:'+id;if(animLocks.has(lk))return;
+ const t=tasks.find(x=>x.id===id);if(!t)return;
+ animLocks.add(lk);
+ t.done=!t.done;t.dn=t.done?TK:undefined;
+ animateRows('data-tid',id,t.done);
+ const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;
+ save();
+ if(t.done&&!t.hidden&&info(t).diff<=1&&left===0)burst();
+ queueTogRender(()=>{
+  animLocks.delete(lk);
+  renderSearch();renderNav();renderOut();renderPlan();renderWK();renderSt();renderStudy();
+ });
+};
 window.tgs=(id,j)=>{const s=tasks.find(x=>x.id===id).subs[j];s.d=!s.d;save();render()};
 window.del=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;if(tmr&&tmr.id===id)stopT(true);const e=$('r'+id);if(e)e.classList.add('out');setTimeout(()=>{if(t.done){t.hidden=true;toast('به آرشیو جستجو منتقل شد')}else{tasks=tasks.filter(x=>x.id!==id)}save();render()},230)};
 window.clr=()=>{let n=0;tasks.forEach(t=>{if(t.done&&!t.hidden){t.hidden=true;n++}});if(n)toast(`${fa(n)} تکلیف انجام‌شده آرشیو شد (تو جستجو پیداشون می‌کنی)`);save();render()};
@@ -670,7 +708,7 @@ function renderSearch(){
   const statusChip=t.done?'<span class="chip ok">حل شده</span>':'<span class="chip pn">باز</span>';
   const hiddenChip=t.hidden?'<span class="chip ar">آرشیوشده</span>':'';
   const typeChip=t.type?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:'';
-  return `<div class="sr-item${t.done?' done':''}" style="--si:${Math.min(si,8)}"><button type="button" class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done?'باز کردن':'انجام شد'}: ${esc(t.sub)}" onclick="togSr(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
+  return `<div class="sr-item${t.done?' done':''}" data-tid="${t.id}" style="--si:${Math.min(si,8)}"><button type="button" class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done?'باز کردن':'انجام شد'}: ${esc(t.sub)}" onclick="togSr(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
   +`<div class="mut" style="font-size:13px">ثبت: ${asLbl} · تحویل: ${dueLbl}</div>`
   +`<div class="meta">${statusChip}${hiddenChip}${typeChip}</div></div>`
   +(t.hidden?`<button type="button" class="chip" onclick="unhide(${t.id})">برگردون</button>`:`<button type="button" class="chip" onclick="edit(${t.id})">ویرایش</button>`)
@@ -878,7 +916,8 @@ function renderUntimedPlan(){
       :`<button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="تکمیل: ${esc(x.title)}" onclick="togStItem(${x.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>`)
     :`<span class="sp-num p${x.lv}">${fa(idxN)}</span>`;
    const numOrCk=x.canCheck?`<span class="sp-num p${x.lv}">${fa(idxN)}</span>${ckBtn}`:ckBtn;
-   return hdr+`<div class="sp-item">${numOrCk}<div class="b1"><div class="nm">${esc(x.title)}</div><div class="meta"><span class="sp-reason">${esc(x.reason)}</span></div></div><button type="button" class="chip st" onclick="quickFocus('${x.fo}')">تمرکز</button></div>`;
+   const dAttr=x.kind==='task'?` data-tid="${x.id}"`:x.kind==='study'?` data-sid="${x.id}"`:'';
+   return hdr+`<div class="sp-item"${dAttr}>${numOrCk}<div class="b1"><div class="nm">${esc(x.title)}</div><div class="meta"><span class="sp-reason">${esc(x.reason)}</span></div></div><button type="button" class="chip st" onclick="quickFocus('${x.fo}')">تمرکز</button></div>`;
   }).join('');
  }
  return `<div class="card"><h2>برنامه‌ریزی هوشمند <span class="chip exp">آزمایشی</span></h2><p class="mut" style="margin-bottom:10px">ترتیب خودکار بر اساس برنامه‌ی کلاسی فردا، فوریت، درجه سختی و امتحان‌ها (بدون ساعت‌بندی).</p>${stratBar}${body}</div>`;
@@ -909,12 +948,12 @@ function renderStudy(){
  const studyTasks=tasks.filter(t=>!t.done&&!t.hidden&&t.type==='مطالعه').sort((a,b)=>info(a).diff-info(b).diff);
  const studyTaskCards=studyTasks.map(t=>{
   const i=info(t);
-  return `<div class="study-item"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="meta"><span class="chip">از تکالیف</span><span class="chip${i.diff<=1?' pn':''}">${dueShort(i.diff)}</span>${pl.diff?`<span class="chip d${taskDiff(t)}">${DIFF_LB[taskDiff(t)]}</span>`:''}</div></div><button type="button" class="chip st" onclick="quickFocus('t:${t.id}')">تمرکز</button></div></div>`;
+  return `<div class="study-item" data-tid="${t.id}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="false" aria-label="انجام شد: ${esc(t.sub)}" onclick="tog(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div><div class="meta"><span class="chip">از تکالیف</span><span class="chip${i.diff<=1?' pn':''}">${dueShort(i.diff)}</span>${pl.diff?`<span class="chip d${taskDiff(t)}">${DIFF_LB[taskDiff(t)]}</span>`:''}</div></div><button type="button" class="chip st" onclick="quickFocus('t:${t.id}')">تمرکز</button></div></div>`;
  }).join('');
   const customCards=study.items.slice().sort((a,b)=>(a.done-b.done)||(a.date||'9999').localeCompare(b.date||'9999')).map(it=>{
   const d=it.date?Math.round((parse(it.date)-today)/864e5):null;
   const mode=it.intensity||'light';
-  return `<div class="study-item${it.done?' done':''}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="${!!it.done}" aria-label="تکمیل ${esc(it.sub)}" onclick="togStItem(${it.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</div><div class="meta">${d!==null?`<span class="chip${d<=1&&!it.done?' pn':''}">${d<0?'گذشته':d===0?'امروز':fa(d)+' روز'}</span>`:''}<span class="chip">${mode==='heavy'?'سنگین · ۴۵′':'سبک · ۲۰′'}</span></div></div>${it.done?'':`<button type="button" class="chip st" onclick="quickFocus('st:${it.id}')">تمرکز</button>`}<button type="button" class="x sm" aria-label="حذف مبحث" onclick="delStItem(${it.id})">×</button></div>`
+  return `<div class="study-item${it.done?' done':''}" data-sid="${it.id}"><div class="study-top"><button type="button" class="ck" role="checkbox" aria-checked="${!!it.done}" aria-label="تکمیل ${esc(it.sub)}" onclick="togStItem(${it.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(it.sub)}${it.topic?' — '+esc(it.topic):''}</div><div class="meta">${d!==null?`<span class="chip${d<=1&&!it.done?' pn':''}">${d<0?'گذشته':d===0?'امروز':fa(d)+' روز'}</span>`:''}<span class="chip">${mode==='heavy'?'سنگین · ۴۵′':'سبک · ۲۰′'}</span></div></div>${it.done?'':`<button type="button" class="chip st" onclick="quickFocus('st:${it.id}')">تمرکز</button>`}<button type="button" class="x sm" aria-label="حذف مبحث" onclick="delStItem(${it.id})">×</button></div>`
   +(it.done?'':`<div class="study-ctl" style="padding-inline-start:38px"><div class="int-toggle" role="group" aria-label="شدت مرور"><button type="button" aria-pressed="${mode==='light'}" onclick="setStMode(${it.id},'light')">مرور سبک</button><button type="button" class="hv" aria-pressed="${mode==='heavy'}" onclick="setStMode(${it.id},'heavy')">مرور سنگین</button></div></div>`)+`</div>`;
  }).join('');
 
@@ -969,7 +1008,16 @@ window.setFoCat=c=>{foCat=c;if(c==='free')foTarget='free';else if(c==='task'){co
 window.nextQuote=()=>{quoteIdx=(quoteIdx+1)%QUOTES.length;renderStudy()};
 window.setExMode=(id,m)=>{study.examModes[id]=m;save();render()};
 window.setStMode=(id,m)=>{const it=study.items.find(x=>x.id===id);if(it){it.intensity=m;save();renderStudy()}};
-window.togStItem=id=>{const it=study.items.find(x=>x.id===id);if(!it)return;it.done=!it.done;save();if(it.done&&study.items.every(x=>x.done))burst();renderNav();renderStudy()};
+window.togStItem=id=>{
+ const lk='s:'+id;if(animLocks.has(lk))return;
+ const it=study.items.find(x=>x.id===id);if(!it)return;
+ animLocks.add(lk);
+ it.done=!it.done;
+ animateRows('data-sid',id,it.done);
+ save();
+ if(it.done&&study.items.length&&study.items.every(x=>x.done))burst();
+ queueTogRender(()=>{animLocks.delete(lk);renderNav();renderStudy()});
+};
 window.delStItem=id=>{study.items=study.items.filter(x=>x.id!==id);save();renderNav();renderStudy()};
 window.addStItem=e=>{e.preventDefault();const sub=$('st-sub').value,topic=$('st-topic').value.trim(),date=$('st-date').value,intensity=$('st-int').value;if(!topic)return false;study.items.push({id:Date.now(),sub,topic,date,intensity,done:false});save();renderNav();renderStudy();toast('مبحث اضافه شد');return false};
 
@@ -1061,7 +1109,7 @@ function renderFocus(){
 window.toggleFocus=()=>{if(!fo)return;fo.paused=!fo.paused;fo.last=Date.now();foPopBtn('fo-pb');updateFocusDOM()};
 window.resetFocus=()=>{if(!fo)return;const d=presetDur();fo.rem=(fo.phase==='focus'?d.f:d.b)*60;fo.total=fo.rem;fo.elapsed=0;fo.last=Date.now();foPopBtn('fo-rs');updateFocusDOM()};
 window.skipFocus=()=>{if(!fo)return;const d=presetDur();if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1)foCredit(mins);fo.phase='break';fo.total=d.b*60;fo.rem=d.b*60;fo.elapsed=0}else{fo.phase='focus';fo.total=d.f*60;fo.rem=d.f*60;fo.elapsed=0}fo.last=Date.now();foPopBtn('fo-sk');renderFocus()};
-window.exitFocus=()=>{clearInterval(foI);if(!fo)return;if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1){foCredit(mins);toast(`${fa(mins)} دقیقه تمرکز ذخیره شد`)}}const ov=$('focus-ov');fo=null;ov.classList.add('closing');setTimeout(()=>{document.body.classList.remove('focusing');ov.hidden=true;ov.classList.remove('brk-bg','closing');render()},240)};
+window.exitFocus=()=>{clearInterval(foI);if(!fo)return;if(fo.phase==='focus'){const mins=Math.floor(fo.elapsed/60);if(mins>=1){foCredit(mins);toast(`${fa(mins)} دقیقه تمرکز ذخیره شد`)}}const ov=$('focus-ov');fo=null;if(ov){ov.classList.add('closing');setTimeout(()=>{document.body.classList.remove('focusing');ov.hidden=true;ov.classList.remove('brk-bg','closing');render()},240)}else{document.body.classList.remove('focusing');render()}};
 
 /* ---- stats ---- */
 function renderSt(){const dn=tasks.filter(t=>t.done),openCnt=tasks.filter(t=>!t.done&&!t.hidden).length,mins=dn.reduce((a,t)=>a+est(t),0);let st=0;
@@ -1288,7 +1336,7 @@ function dataUI(){const el=$('dataio');if(!el)return;
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:11,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:12,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
