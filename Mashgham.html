@@ -123,7 +123,8 @@ button.chip{cursor:pointer;font:inherit;font-size:12px}button.chip:hover{outline
 .search-wrap .si{position:absolute;inset-inline-start:14px;width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;pointer-events:none}
 .search-wrap .sc{position:absolute;inset-inline-end:4px;width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;border-radius:50%;display:grid;place-items:center}
 .search-wrap .sc:hover{background:var(--soft);color:var(--tx)}
-.sr-item{padding:11px 0;border-top:1px solid var(--bd);display:flex;gap:10px;align-items:flex-start;animation:up .28s var(--e) both;animation-delay:calc(var(--si,0)*35ms)}
+.sr-item{padding:11px 0;border-top:1px solid var(--bd);display:flex;gap:8px;align-items:flex-start;animation:up .28s var(--e) both;animation-delay:calc(var(--si,0)*35ms)}
+.sr-item .ck{margin:-4px -6px -4px 0}
 .sr-item .b1{flex:1;min-width:0}
 .sr-item.done .nm{color:var(--mut);text-decoration:line-through}
 .sr-item .meta{margin-top:4px}
@@ -356,7 +357,12 @@ nav a[aria-current] svg{animation:navpop .55s var(--spring)}
 .sp-reason{display:inline-block;font-size:11.5px;color:var(--mut);background:var(--soft);border-radius:99px;padding:0 9px;line-height:1.75}
 .sp-sub-sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sp-empty{text-align:center;padding:16px 8px;color:var(--grn);font-weight:600;font-size:15px}
-.sp-stage{font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 2px;display:flex;align-items:center;gap:6px}
+.sp-stage{font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 3px;display:flex;align-items:center;gap:6px}
+.sp-stage.t1{color:var(--red)}
+.sp-stage.t2{color:var(--cd)}
+.sp-stage.t3{color:var(--mut)}
+.sp-stage.t4{color:var(--grn)}
+.sp-note{font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--soft) 75%,transparent);border-radius:12px;padding:6px 12px;margin:0 0 8px}
 </style>
 </head>
 <body class="an">
@@ -481,7 +487,7 @@ const studyHomeOn=()=>!!(pl.study&&cfg.studyMode==='home');
 const studyExamOn=()=>!!(pl.study&&cfg.studyMode==='exam');
 const fmtFaDate=s=>{const d=parse(s);return DN[d.getDay()]+' '+d.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})};
 let idx=0,yes=false,still=false,fresh=0,tmr=null,tki=null,P=null;
-let selDay='',searchQ='',homeMode='hw',quoteIdx=today.getDate()%QUOTES.length,fo=null,foI=null,foPreset='25/5',foTarget='free',foCat='exam',foCustom='',stFilter='all',stShowAll=false,openExId=0,spStrat='balanced';
+let selDay='',searchQ='',homeMode='hw',quoteIdx=today.getDate()%QUOTES.length,fo=null,foI=null,foPreset='25/5',foTarget='free',foCat='exam',foCustom='',stFilter='all',stShowAll=false,openExId=0,spStrat='smart';
 const ck=()=>checks[TK]||(checks[TK]={}),firstOpen=()=>getL().findIndex(s=>!ck()[s]);idx=firstOpen();
 
 function info(t){const due=t.due?parse(t.due):(nextClass(t.sub,parse(t.as))||add(parse(t.as),7)),diff=Math.round((due-today)/864e5);return{due,diff,g:diff<=0?'late':diff===1?'urg':'free'}}
@@ -629,6 +635,7 @@ window.cyc=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.est=EST[(EST.ind
 window.cycDiff=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.diff=(taskDiff(t)%3)+1;save();render()};
 window.tog=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;t.dn=t.done?TK:undefined;const r=$('r'+id);if(r){r.classList.toggle('done',t.done);r.classList.toggle('just',t.done);r.querySelector('.ck').setAttribute('aria-checked',t.done)}
  const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;save();if(t.done&&info(t).diff<=1&&left===0)burst();setTimeout(render,650)};
+window.togSr=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;t.dn=t.done?TK:undefined;const left=tasks.filter(x=>!x.done&&!x.hidden&&info(x).diff<=1).length;save();if(t.done&&!t.hidden&&info(t).diff<=1&&left===0)burst();renderSearch();renderNav();renderOut();renderPlan();renderWK();renderSt();renderStudy()};
 window.tgs=(id,j)=>{const s=tasks.find(x=>x.id===id).subs[j];s.d=!s.d;save();render()};
 window.del=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;if(tmr&&tmr.id===id)stopT(true);const e=$('r'+id);if(e)e.classList.add('out');setTimeout(()=>{if(t.done){t.hidden=true;toast('به آرشیو جستجو منتقل شد')}else{tasks=tasks.filter(x=>x.id!==id)}save();render()},230)};
 window.clr=()=>{let n=0;tasks.forEach(t=>{if(t.done&&!t.hidden){t.hidden=true;n++}});if(n)toast(`${fa(n)} تکلیف انجام‌شده آرشیو شد (تو جستجو پیداشون می‌کنی)`);save();render()};
@@ -663,7 +670,7 @@ function renderSearch(){
   const statusChip=t.done?'<span class="chip ok">حل شده</span>':'<span class="chip pn">باز</span>';
   const hiddenChip=t.hidden?'<span class="chip ar">آرشیوشده</span>':'';
   const typeChip=t.type?`<span class="chip${t.type==='مطالعه'?' st':''}">${esc(t.type)}</span>`:'';
-  return `<div class="sr-item${t.done?' done':''}" style="--si:${Math.min(si,8)}"><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
+  return `<div class="sr-item${t.done?' done':''}" style="--si:${Math.min(si,8)}"><button type="button" class="ck" role="checkbox" aria-checked="${!!t.done}" aria-label="${t.done?'باز کردن':'انجام شد'}: ${esc(t.sub)}" onclick="togSr(${t.id})"><span><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><div class="b1"><div class="nm">${esc(t.sub)}${t.txt?' — '+esc(t.txt):''}</div>`
   +`<div class="mut" style="font-size:13px">ثبت: ${asLbl} · تحویل: ${dueLbl}</div>`
   +`<div class="meta">${statusChip}${hiddenChip}${typeChip}</div></div>`
   +(t.hidden?`<button type="button" class="chip" onclick="unhide(${t.id})">برگردون</button>`:`<button type="button" class="chip" onclick="edit(${t.id})">ویرایش</button>`)
@@ -719,30 +726,88 @@ window.expExHist=()=>{
 /* ---- study page (pl.study + studyMode === 'tab') ---- */
 
 function dueShort(d){return d<0?'گذشته':d===0?'تحویل امروز':d===1?'تحویل فردا':`${fa(d)} روز دیگه`}
+function nextSchoolDayInfo(){
+ for(let i=1;i<=14;i++){
+  const d=add(today,i);
+  if(isSchool(d))return{d,offset:i,subs:S[d.getDay()]||[],isTomorrow:i===1};
+ }
+ const d=add(today,1);
+ return{d,offset:1,subs:S[d.getDay()]||[],isTomorrow:true};
+}
+function nextClassOffset(sub){
+ const nc=nextClass(sub,today);
+ return nc?Math.round((nc-today)/864e5):99;
+}
 function buildSmartQueue(){
  const items=[];
+ const ns=nextSchoolDayInfo();
+ const nextLbl=ns.isTomorrow?'فردا':`کلاس بعدی (${DN[ns.d.getDay()]})`;
+
  // 1. Active undone, non-hidden homework tasks
  tasks.filter(t=>!t.done&&!t.hidden).forEach(t=>{
   const i=info(t),lv=taskDiff(t),r=pl.est?rem(t):20;
+  const isStTask=t.type==='مطالعه';
+  const isMemo=t.type==='املا و حفظ';
+  const inNext=ns.subs.includes(t.sub);
   const urgScore=i.diff<=0?100:i.diff===1?80:i.diff===2?55:Math.max(10,45-i.diff*5);
   const diffScore=lv===3?40:lv===2?20:0;
   const timeBonus=pl.est?Math.min(12,Math.round(r/10)):0;
   const score=spStrat==='urgent'?(urgScore*2+diffScore*0.6+timeBonus):(urgScore+diffScore+timeBonus);
-  const isStTask=t.type==='مطالعه';
-  const reason=`${isStTask?'تکلیف مطالعه · ':''}${dueShort(i.diff)} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+
+  let tier='t4',tRank=0,reason='';
+  if(spStrat==='smart'){
+   if(i.diff<=0&&(inNext||i.diff===0)){
+    tier='t1';
+    tRank=(i.diff<0&&inNext)?100:80;
+    const tag=i.diff<0?`عقب‌مونده · ${ns.isTomorrow?'فردا کلاسش هست':'کلاس بعدی: '+DN[ns.d.getDay()]}`:'تحویل امروز';
+    reason=`${isStTask?'تکلیف مطالعه · ':''}${tag} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+   }else if(i.diff===1){
+    tier='t2';
+    tRank=isMemo?10:50;
+    reason=`${isStTask?'تکلیف مطالعه · ':''}امشب · ${isMemo?'حفظی (آخر کار)':DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+   }else if(i.diff<0&&!inNext){
+    tier='t3';
+    const nc=nextClass(t.sub,today);
+    const ncTxt=nc?'کلاس بعدی: '+DN[nc.getDay()]:'بدون کلاس نزدیک';
+    reason=`${isStTask?'تکلیف مطالعه · ':''}عقب‌مونده · ${ncTxt} · ${DIFF_LB[lv]}`;
+   }else{
+    tier='t4';
+    reason=`${isStTask?'تکلیف مطالعه · ':''}تحویل ${DN[i.due.getDay()]} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+   }
+  }else{
+   reason=`${isStTask?'تکلیف مطالعه · ':''}${dueShort(i.diff)} · ${DIFF_LB[lv]}${pl.est?' · '+fa(r)+'′':''}`;
+  }
   const stage=lv===3&&i.diff<=2?'heavy':lv===1&&i.diff>=2?'light':'mid';
-  items.push({kind:'task',id:t.id,title:`${t.sub}${t.txt?' — '+t.txt:''}`,lv,diff:i.diff,reason,score,stage,fo:'t:'+t.id,canCheck:true});
+  const ncOff=nextClassOffset(t.sub);
+  items.push({kind:'task',id:t.id,title:`${t.sub}${t.txt?' — '+t.txt:''}`,lv,diff:i.diff,est:r,reason,score,stage,tier,tRank,ncOff,fo:'t:'+t.id,canCheck:true});
  });
+
  // 2. Upcoming exams within 7 days
  ex.map(e=>({e,d:Math.round((parse(e.date)-today)/864e5)})).filter(x=>x.d>=0&&x.d<=7).forEach(({e,d})=>{
   const mode=(study.examModes&&study.examModes[e.id])||'light';
   const lv=mode==='heavy'?3:2;
   const urgScore=d===0?98:d===1?88:d===2?72:Math.max(20,62-d*6);
   const score=spStrat==='urgent'?(urgScore*2+lv*10):(urgScore+lv*10);
-  const reason=`${e.kind==='مطالعه'?'هدف مطالعه':'امتحان'} ${d===0?'امروز':d===1?'فردا':fa(d)+' روز دیگه'} · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+  let tier='t4',tRank=0,reason='';
+  const kLbl=e.kind==='مطالعه'?'هدف مطالعه':'امتحان';
+  if(spStrat==='smart'){
+   if(d<=1){
+    tier='t1';tRank=90;
+    reason=`${kLbl} ${d===0?'امروز':'فردا'} · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+   }else if(d===2){
+    tier='t2';tRank=40;
+    reason=`${kLbl} ۲ روز دیگه · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+   }else{
+    tier='t4';
+    reason=`${kLbl} ${fa(d)} روز دیگه · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+   }
+  }else{
+   reason=`${kLbl} ${d===0?'امروز':d===1?'فردا':fa(d)+' روز دیگه'} · مرور ${mode==='heavy'?'سنگین':'سبک'}`;
+  }
   const stage=(d<=1&&mode==='heavy')?'heavy':'mid';
-  items.push({kind:'exam',id:e.id,title:`${e.kind} ${e.sub}${e.note?' — '+e.note:''}`,lv,diff:d,reason,score,stage,fo:'ex:'+e.id,canCheck:false});
+  items.push({kind:'exam',id:e.id,title:`${e.kind} ${e.sub}${e.note?' — '+e.note:''}`,lv,diff:d,est:mode==='heavy'?45:20,reason,score,stage,tier,tRank,ncOff:d,fo:'ex:'+e.id,canCheck:false});
  });
+
  // 3. Active uncompleted custom study topics
  (study.items||[]).filter(x=>!x.done).forEach(x=>{
   const d=x.date?Math.round((parse(x.date)-today)/864e5):5;
@@ -752,34 +817,60 @@ function buildSmartQueue(){
   const score=spStrat==='urgent'?(urgScore*2+diffScore*0.5):(urgScore+diffScore);
   const reason=`مطالعه ${d<=0?'امروز':d===1?'فردا':fa(d)+' روز دیگه'} · ${lv===3?'سنگین':'سبک'}`;
   const stage=lv===3&&d<=2?'heavy':lv===1?'light':'mid';
-  items.push({kind:'study',id:x.id,title:`${x.sub}${x.topic?' — '+x.topic:''}`,lv,diff:d,reason,score,stage,fo:'st:'+x.id,canCheck:true});
+  const tier=spStrat==='smart'?'t4':'mid';
+  items.push({kind:'study',id:x.id,title:`${x.sub}${x.topic?' — '+x.topic:''}`,lv,diff:d,est:lv===3?45:20,reason,score,stage,tier,tRank:0,ncOff:d,fo:'st:'+x.id,canCheck:true});
  });
- items.sort((a,b)=>{
-  if(spStrat==='balanced'){
-   const ord={heavy:0,mid:1,light:2};
-   if(ord[a.stage]!==ord[b.stage])return ord[a.stage]-ord[b.stage];
-  }
-  return b.score-a.score||a.diff-b.diff;
- });
+
+ if(spStrat==='smart'){
+  const tOrd={t1:0,t2:1,t3:2,t4:3};
+  items.sort((a,b)=>{
+   if(tOrd[a.tier]!==tOrd[b.tier])return tOrd[a.tier]-tOrd[b.tier];
+   if(a.tier==='t1')return b.tRank-a.tRank||b.lv-a.lv||b.est-a.est;
+   if(a.tier==='t2')return b.tRank-a.tRank||b.lv-a.lv||b.est-a.est;
+   if(a.tier==='t3')return a.ncOff-b.ncOff||b.lv-a.lv;
+   return a.diff-b.diff||b.lv-a.lv;
+  });
+  items._ns=ns;
+ }else{
+  items.sort((a,b)=>{
+   if(spStrat==='balanced'){
+    const ord={heavy:0,mid:1,light:2};
+    if(ord[a.stage]!==ord[b.stage])return ord[a.stage]-ord[b.stage];
+   }
+   return b.score-a.score||a.diff-b.diff;
+  });
+ }
  return items;
 }
 function renderUntimedPlan(){
  if(!pl.diff||!cfg.smartPlan)return '';
  const q=buildSmartQueue();
  const stratBar=`<div class="seg tight" role="group" aria-label="روش مرتب‌سازی" style="margin-bottom:10px">`
-  +[['balanced','متوازن'],['urgent','فوری‌ترین']].map(([k,lb])=>`<button type="button" aria-pressed="${spStrat===k}" onclick="spStrat='${k}';renderStudy()">${lb}</button>`).join('')
+  +[['smart','هوشمند'],['balanced','متوازن'],['urgent','فوری‌ترین']].map(([k,lb])=>`<button type="button" aria-pressed="${spStrat===k}" onclick="spStrat='${k}';renderStudy()">${lb}</button>`).join('')
   +`</div>`;
  let body='';
  if(!q.length){
   body=`<div class="sp-empty">همه کارها و مرورها مرتب انجام شدن!</div>`;
  }else{
+  const ns=q._ns;
+  const noteHtml=(spStrat==='smart'&&ns&&!ns.isTomorrow)
+   ?`<div class="sp-note">فردا مدرسه نیست؛ اولویت‌ها بر اساس کلاس بعدی (${DN[ns.d.getDay()]}) چیده شدن.</div>`:'';
+  const tierLb={
+   t1:ns&&!ns.isTomorrow?`اول همینا: کلاس بعدی (${DN[ns.d.getDay()]})`:'اول همینا: فردا معلم می‌خواد',
+   t2:'باید امشب انجام بشه',
+   t3:ns&&!ns.isTomorrow?'عقب‌مونده (کلاس بعدی نیست)':'عقب‌مونده (فردا کلاسش نیست)',
+   t4:'می‌تونم انجام بدم (روزهای دیگه)'
+  };
   const stageLb={heavy:'سنگین و فوری',mid:'متوسط و مرور امتحان',light:'سبک و جمع‌بندی'};
-  let lastStage='',idxN=0;
-  body=q.map(x=>{
+  let lastGrp='',idxN=0;
+  body=noteHtml+q.map(x=>{
    idxN++;
    let hdr='';
-   if(spStrat==='balanced'&&x.stage!==lastStage){
-    lastStage=x.stage;
+   if(spStrat==='smart'&&x.tier!==lastGrp){
+    lastGrp=x.tier;
+    hdr=`<div class="sp-stage ${x.tier}">${tierLb[x.tier]}</div>`;
+   }else if(spStrat==='balanced'&&x.stage!==lastGrp){
+    lastGrp=x.stage;
     hdr=`<div class="sp-stage">${stageLb[x.stage]}</div>`;
    }
    const ckBtn=x.canCheck
@@ -791,7 +882,7 @@ function renderUntimedPlan(){
    return hdr+`<div class="sp-item">${numOrCk}<div class="b1"><div class="nm">${esc(x.title)}</div><div class="meta"><span class="sp-reason">${esc(x.reason)}</span></div></div><button type="button" class="chip st" onclick="quickFocus('${x.fo}')">تمرکز</button></div>`;
   }).join('');
  }
- return `<div class="card"><h2>برنامه‌ریزی هوشمند <span class="chip exp">آزمایشی</span></h2><p class="mut" style="margin-bottom:10px">ترتیب خودکار تکلیف‌ها، امتحان‌ها و مباحث مطالعه بدون ساعت‌بندی.</p>${stratBar}${body}</div>`;
+ return `<div class="card"><h2>برنامه‌ریزی هوشمند <span class="chip exp">آزمایشی</span></h2><p class="mut" style="margin-bottom:10px">ترتیب خودکار بر اساس برنامه‌ی کلاسی فردا، فوریت، درجه سختی و امتحان‌ها (بدون ساعت‌بندی).</p>${stratBar}${body}</div>`;
 }
 function renderStudy(){
  const el=$('stl-study');if(!el)return;
@@ -1061,7 +1152,7 @@ window.addS=(d,e)=>{e.preventDefault();const v=$('ns'+d).value.trim();if(v&&!(S[
 window.rmS=(d,j)=>{S[d].splice(j,1);idx=firstOpen();save();render()};
 window.rstS=()=>{S=JSON.parse(JSON.stringify(DEF));idx=firstOpen();save();render();toast('برنامه‌ی پیش‌فرض برگشت')};
 let wp=0;window.wipe=()=>{if(!wp){wp=1;$('wipe').textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{wp=0;if($('wipe'))$('wipe').textContent='پاک کردن همه‌چیز'},3000);return}
- try{Object.values(K).forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};cfg={cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true};study=defStudy();selDay='';searchQ='';homeMode='hw';stFilter='all';stShowAll=false;openExId=0;foCat='exam';foCustom='';spStrat='balanced';if($('q'))$('q').value='';wp=0;idx=firstOpen();go();toast('همه‌چیز پاک شد')};
+ try{Object.values(K).forEach(k=>localStorage.removeItem(k))}catch(e){}S=JSON.parse(JSON.stringify(DEF));tasks=[];checks={};ex=[];pl={};cfg={cap:120,studyMode:'tab',holidays:[],diff:{},examNightActive:false,smartPlan:true};study=defStudy();selDay='';searchQ='';homeMode='hw';stFilter='all';stShowAll=false;openExId=0;foCat='exam';foCustom='';spStrat='smart';if($('q'))$('q').value='';wp=0;idx=firstOpen();go();toast('همه‌چیز پاک شد')};
 
 /* ---- forms ---- */
 window.setHomeMode=(m,fromTyp)=>{
@@ -1198,7 +1289,7 @@ function dataUI(){const el=$('dataio');if(!el)return;
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:9,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:10,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
