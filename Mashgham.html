@@ -855,20 +855,19 @@ function renderUntimedPlan(){
   const ns=q._ns;
   const noteHtml=(spStrat==='smart'&&ns&&!ns.isTomorrow)
    ?`<div class="sp-note">فردا مدرسه نیست؛ اولویت‌ها بر اساس کلاس بعدی (${DN[ns.d.getDay()]}) چیده شدن.</div>`:'';
-  const tierLb={
-   t1:ns&&!ns.isTomorrow?`اول همینا: کلاس بعدی (${DN[ns.d.getDay()]})`:'اول همینا: فردا معلم می‌خواد',
-   t2:'باید امشب انجام بشه',
-   t3:ns&&!ns.isTomorrow?'عقب‌مونده (کلاس بعدی نیست)':'عقب‌مونده (فردا کلاسش نیست)',
-   t4:'می‌تونم انجام بدم (روزهای دیگه)'
+  const grpLb={
+   g1:ns&&!ns.isTomorrow?`اولویت کلاس بعدی (${DN[ns.d.getDay()]})`:'اولویت امشب',
+   g2:'عقب‌مونده و روزهای دیگه'
   };
   const stageLb={heavy:'سنگین و فوری',mid:'متوسط و مرور امتحان',light:'سبک و جمع‌بندی'};
   let lastGrp='',idxN=0;
   body=noteHtml+q.map(x=>{
    idxN++;
    let hdr='';
-   if(spStrat==='smart'&&x.tier!==lastGrp){
-    lastGrp=x.tier;
-    hdr=`<div class="sp-stage ${x.tier}">${tierLb[x.tier]}</div>`;
+   const gKey=(x.tier==='t1'||x.tier==='t2')?'g1':'g2';
+   if(spStrat==='smart'&&gKey!==lastGrp){
+    lastGrp=gKey;
+    hdr=`<div class="sp-stage ${gKey==='g1'?'t1':'t3'}">${grpLb[gKey]}</div>`;
    }else if(spStrat==='balanced'&&x.stage!==lastGrp){
     lastGrp=x.stage;
     hdr=`<div class="sp-stage">${stageLb[x.stage]}</div>`;
@@ -1289,7 +1288,7 @@ function dataUI(){const el=$('dataio');if(!el)return;
  +(pend?`<p style="margin:10px 0 0">فایل خوانده شد: ${fa(pend.tasks.length)} تکلیف و ${fa(pend.ex.length)} امتحان.</p><div class="row"><button class="btn" onclick="impGo('replace')">جایگزین کن</button><button class="btn g" onclick="impGo('merge')">ادغام کن</button><button class="btn g" onclick="impCancel()">انصراف</button></div><p class="mut" style="margin-top:8px">«جایگزین» همه‌ی داده‌های فعلی رو پاک می‌کنه. «ادغام» فقط چیزهای جدید رو اضافه می‌کنه.</p>`
  :`<div class="row"><button class="btn" onclick="expData()">دریافت فایل پشتیبان</button><button class="btn g" onclick="document.getElementById('impf').click()">وارد کردن از فایل</button></div>`)
  +`<input type="file" id="impf" accept=".json,application/json" hidden onchange="impRead(this)"></div>`}
-window.expData=()=>{const o={app:'mashgham',v:10,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
+window.expData=()=>{const o={app:'mashgham',v:11,exported:new Date().toISOString(),data:{S,tasks,checks,ex,pl,cfg,study}};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='mashgham-'+TK+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل پشتیبان ساخته شد')};
 window.impRead=inp=>{const f=inp.files[0];inp.value='';if(!f)return;if(f.size>2e6){toast('فایل خیلی بزرگه');return}
