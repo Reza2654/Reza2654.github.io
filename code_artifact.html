@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آمادگی امتحان زیست‌شناسی هشتم | کامل و تعاملی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Vazirmatn Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .accordion-content {
+                display: block !important;
+                max-height: none !important;
+                opacity: 1 !important;
+            }
+            .print-break {
+                page-break-inside: avoid;
+            }
+            #app-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+        }
+        /* Smooth Accordion */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.3s ease-out;
+            overflow: hidden;
+        }
+        /* Flashcard 3D flip effect */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center text-white shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">زیست‌شناسی هشتم</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">پکیج کامل آمادگی امتحان</p>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="window.print()" title="چاپ جزوه و سؤالات" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition flex items-center gap-2 text-sm font-medium">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span class="hidden sm:inline">چاپ</span>
+                    </button>
+                    <button id="theme-toggle" onclick="toggleDarkMode()" title="تغییر تم روشن/تاریک" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+                        <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="بخش‌های سایت">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-teal-600 text-white shadow-sm">
+                    <span>🏠</span> داشبورد
+                </button>
+                <button onclick="switchTab('ch5')" id="tab-ch5" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>👁️</span> فصل ۵: حس و حرکت
+                </button>
+                <button onclick="switchTab('ch6')" id="tab-ch6" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>⚗️</span> فصل ۶: دستگاه هورمونی
+                </button>
+                <button onclick="switchTab('nervous')" id="tab-nervous" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>🧠</span> مرور سریع: تنظیم عصبی
+                </button>
+                <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>🎯</span> آزمون / فلش‌کارت
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Search & Filter Bar (visible on Question tabs & Dashboard search) -->
+        <div id="search-filter-bar" class="mb-6 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="جستجو در تمام سؤالات و پاسخ‌ها (مثلاً: تیروئید، شبکیه، آشیل...)" class="w-full pr-11 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm transition">
+                </div>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <select id="status-filter" onchange="handleSearch()" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <option value="all">همه وضعیت‌ها</option>
+                        <option value="learned">✅ یاد گرفته‌ام</option>
+                        <option value="review">🔄 نیاز به مرور</option>
+                        <option value="bookmarked">⭐ نشانه‌گذاری‌شده</option>
+                        <option value="unmarked">⚪ بدون وضعیت</option>
+                    </select>
+                    <button onclick="toggleAllAccordions(true)" class="px-3 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-900/30 dark:hover:bg-teal-900/50 text-teal-700 dark:text-teal-300 text-xs font-semibold transition">باز کردن همه</button>
+                    <button onclick="toggleAllAccordions(false)" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">بستن همه</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: Dashboard -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-l from-teal-600 via-teal-500 to-blue-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">آمادگی شب امتحان 🌟</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">همه چیز برای نمره ۲۰ زیست‌شناسی هشتم!</h2>
+                    <p class="text-teal-50 text-sm sm:text-base leading-relaxed mb-5">تمامی ۶۸ سؤال نمونه فصل‌های ۵ و ۶ به همراه خلاصه طلایی تنظیم عصبی در اینجا آماده است. پیشرفت شما به‌طور خودکار در مرورگر ذخیره می‌شود.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('flashcard')" class="px-5 py-2.5 rounded-xl bg-white text-teal-700 font-bold text-sm hover:bg-teal-50 transition shadow-sm">شروع آزمون / فلش‌کارت</button>
+                        <button onclick="switchTab('ch5')" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold text-sm transition backdrop-blur-sm">مرور سؤالات فصل ۵</button>
+                    </div>
+                </div>
+                <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 opacity-20">
+                    <svg class="w-44 h-44" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">درصد پیشرفت کل</span>
+                        <span class="text-xl">📈</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-teal-600 dark:text-teal-400" id="stat-percent">0%</div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 mt-3 overflow-hidden">
+                        <div id="stat-progress-bar" class="bg-gradient-to-l from-teal-500 to-blue-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">یاد گرفته‌ام</span>
+                        <span class="text-xl">✅</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400"><span id="stat-learned">0</span> <span class="text-sm font-normal text-slate-400">از ۶۸</span></div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">سؤالاتی که کاملاً مسلط هستید</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">نیاز به مرور</span>
+                        <span class="text-xl">🔄</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-amber-500" id="stat-review">0</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">برای مرور مجدد پیش از امتحان</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">نشانه‌گذاری‌شده</span>
+                        <span class="text-xl">⭐</span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-blue-500" id="stat-bookmarked">0</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">سؤالات مهم و کلیدی شما</p>
+                </div>
+            </div>
+
+            <!-- Chapter Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div onclick="switchTab('ch5')" class="cursor-pointer group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-teal-500 dark:hover:border-teal-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">👁️</div>
+                    <h3 class="font-bold text-lg mb-1">فصل ۵: حس و حرکت</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">۳۶ سؤال نمونه کامل از حواس پنج‌گانه، استخوان، غضروف و ماهیچه</p>
+                    <div class="text-xs font-semibold text-teal-600 dark:text-teal-400 flex items-center justify-between">
+                        <span id="ch5-progress-text">0 از 36 یادگرفته</span>
+                        <span>← مشاهده</span>
+                    </div>
+                </div>
+
+                <div onclick="switchTab('ch6')" class="cursor-pointer group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">⚗️</div>
+                    <h3 class="font-bold text-lg mb-1">فصل ۶: دستگاه هورمونی</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">۳۲ سؤال نمونه کامل از هیپوفیز، تیروئید، پانکراس، فوق‌کلیه و بلوغ</p>
+                    <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center justify-between">
+                        <span id="ch6-progress-text">0 از 32 یادگرفته</span>
+                        <span>← مشاهده</span>
+                    </div>
+                </div>
+
+                <div onclick="switchTab('nervous')" class="cursor-pointer group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-500 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🧠</div>
+                    <h3 class="font-bold text-lg mb-1">مرور سریع: تنظیم عصبی</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">نکات طلایی مغز، مخچه، بصل‌النخاع، نخاع، نورون و انواع عصب</p>
+                    <div class="text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center justify-between">
+                        <span>خلاصه کاربردی</span>
+                        <span>← مطالعه</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset Progress & Tip -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <p class="text-sm text-slate-600 dark:text-slate-400">💡 <strong>پیشنهاد مطالعه:</strong> ابتدا سؤالات را به‌صورت آکاردئونی بخوانید، موارد سخت را با «نیاز به مرور» علامت بزنید و در پایان با حالت فلش‌کارت خودتان را بسنجید.</p>
+                <button onclick="resetProgress()" class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/20 dark:hover:bg-rose-900/40 transition">پاک کردن پیشرفت ذخیره‌شده</button>
+            </div>
+
+            <!-- Search Results Container on Dashboard -->
+            <div id="dashboard-search-results" class="hidden space-y-3">
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">نتایج جستجو:</h3>
+                <div id="dashboard-results-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- VIEW: Chapter 5 -->
+        <section id="view-ch5" class="hidden space-y-4">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">فصل ۵: حس و حرکت</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">۳۶ سؤال نمونه کامل با پاسخ‌های دقیق بر اساس جزوه</p>
+                </div>
+            </div>
+            <div id="ch5-list" class="space-y-3"></div>
+        </section>
+
+        <!-- VIEW: Chapter 6 -->
+        <section id="view-ch6" class="hidden space-y-4">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">فصل ۶: دستگاه هورمونی</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">۳۲ سؤال نمونه کامل با پاسخ‌های دقیق بر اساس جزوه</p>
+                </div>
+            </div>
+            <div id="ch6-list" class="space-y-3"></div>
+        </section>
+
+        <!-- VIEW: Nervous System Quick Review -->
+        <section id="view-nervous" class="hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">مرور سریع: فصل تنظیم عصبی</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">خلاصه نکات کلیدی، ساختار مغز، مخچه، بصل‌النخاع، نخاع، نورون و انواع عصب</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-teal-600 dark:text-teal-400 mb-2 flex items-center gap-2"><span>⚡</span> وظیفه کلی دستگاه عصبی</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">کنترل، ارتباط و هماهنگی؛ دریافت و بررسی اطلاعات محیطی و دادن پاسخ مناسب.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-2"><span>🗂️</span> بخش‌های دستگاه عصبی</h3>
+                    <ul class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-1 list-disc list-inside">
+                        <li><strong>مرکزی (CNS):</strong> شامل مغز و نخاع</li>
+                        <li><strong>محیطی (PNS):</strong> شامل اعصاب متصل به بخش مرکزی و سایر اندام‌ها</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break md:col-span-2">
+                    <h3 class="font-bold text-purple-600 dark:text-purple-400 mb-2 flex items-center gap-2"><span>🧠</span> مغز (درون جمجمه)</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">در جمجمه قرار دارد؛ <strong>قشر خاکستری</strong> آن مرکز اعمال ارادی است؛ <strong>نیم‌کره راست</strong> حرکات نیمه چپ بدن و <strong>نیم‌کره چپ</strong> حرکات نیمه راست بدن را کنترل می‌کند (چپ به استدلال/ریاضی و راست به امور هنری/ادبی مربوط است).</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2 flex items-center gap-2"><span>⚖️</span> مخچه</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">زیر مخ قرار دارد و مرکز <strong>حفظ تعادل</strong> بدن است.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-rose-600 dark:text-rose-400 mb-2 flex items-center gap-2"><span>💓</span> ساقه مغز و بصل‌النخاع</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">بصل‌النخاع (<strong>«گره حیات»</strong>) مرکز فعالیت‌های غیرارادی حیاتی مثل ضربان قلب، فشار خون و تنفس است.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-amber-600 dark:text-amber-400 mb-2 flex items-center gap-2"><span>🦴</span> نخاع</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">درون ستون مهره‌ها قرار دارد؛ رابط بین مغز و بخش محیطی و مرکز برخی انعکاس‌ها (مثل سرفه و عطسه) است.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break">
+                    <h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2 flex items-center gap-2"><span>🔌</span> انواع عصب</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"><strong>حسی</strong>، <strong>حرکتی</strong> و <strong>مختلط</strong> (مثل عصب سیاتیک).</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-break md:col-span-2">
+                    <h3 class="font-bold text-cyan-600 dark:text-cyan-400 mb-2 flex items-center gap-2"><span>🔬</span> نورون و سلول پشتیبان</h3>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">نورون‌ها پیام عصبی منتقل می‌کنند (<strong>دندریت</strong> پیام را به جسم سلولی می‌آورد و <strong>آکسون</strong> خارج می‌کند؛ <strong>غلاف میلین</strong> نقش محافظتی و سرعت‌بخشی دارد)؛ <strong>سلول‌های پشتیبان (نوروگلیا)</strong> از نورون‌ها تغذیه، حفاظت و پشتیبانی می‌کنند.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Flashcard / Exam Mode -->
+        <section id="view-flashcard" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">حالت آزمون / فلش‌کارت تعاملی</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">اول پاسخ را در ذهن خودتان بگویید، سپس کارت را برگردانید و وضعیتتان را ثبت کنید.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="fc-chapter-select" onchange="initFlashcards()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <option value="all">همه سؤالات (۶۸ سؤال)</option>
+                        <option value="ch5">فقط فصل ۵ (۳۶ سؤال)</option>
+                        <option value="ch6">فقط فصل ۶ (۳۲ سؤال)</option>
+                        <option value="review">فقط نیازمند مرور</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Flashcard Progress -->
+            <div id="fc-active-area" class="max-w-2xl mx-auto space-y-5">
+                <div class="flex items-center justify-between text-sm font-semibold text-slate-600 dark:text-slate-400">
+                    <span id="fc-counter">سؤال ۱ از ۶۸</span>
+                    <span id="fc-score-badge" class="text-teal-600 dark:text-teal-400">بلدم: ۰ | مرور: ۰</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="fc-progress-bar" class="bg-teal-500 h-2 transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Card Container -->
+                <div class="perspective h-80 sm:h-72 w-full">
+                    <div id="fc-inner" class="flip-inner relative w-full h-full">
+                        <!-- Front -->
+                        <div class="flip-front absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span id="fc-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300 mb-4">فصل ۵</span>
+                            <p id="fc-question" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed"></p>
+                            <button onclick="flipCard()" class="mt-6 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition shadow-sm">نمایش پاسخ</button>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-back absolute inset-0 bg-gradient-to-br from-teal-50 to-blue-50 dark:from-slate-800 dark:to-slate-900 rounded-3xl border-2 border-teal-400 dark:border-teal-600 shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center overflow-y-auto">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 mb-3">پاسخ دقیق</span>
+                            <p id="fc-answer" class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+                            <button onclick="flipCard()" class="mt-5 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline">بازگشت به سؤال</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="markFlashcard('review')" class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/30 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-sm transition flex items-center justify-center gap-2">
+                        <span>🔄</span> نیاز به مرور
+                    </button>
+                    <button onclick="markFlashcard('learned')" class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <span>✅</span> بلدم!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="fc-result-area" class="hidden max-w-lg mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-lg space-y-4">
+                <div class="text-5xl">🎉</div>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">آزمون تمام شد!</h3>
+                <p id="fc-final-text" class="text-slate-600 dark:text-slate-300 text-base"></p>
+                <div class="text-4xl font-black text-teal-600 dark:text-teal-400 py-2" id="fc-final-score"></div>
+                <button onclick="initFlashcards()" class="px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition shadow-sm">شروع دوباره آزمون</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+        طراحی‌شده برای موفقیت در امتحان زیست‌شناسی هشتم • ذخیره خودکار پیشرفت در مرورگر شما
+    </footer>
+
+    <!-- Toast Message Box -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 no-print"></div>
+
+    <script>
+        // --- Complete Dataset ---
+        const questionsData = [
+            // Chapter 5: 36 questions
+            { id: 'c5-1', ch: 'ch5', num: 1, q: 'اندام‌های حسی را تعریف نمایید؟', a: 'اندام‌هایی هستند که توسط گیرنده‌های خاصی محرک‌های محیطی را دریافت کرده و آن‌ها را به پیام عصبی تبدیل می‌کنند و به مراکز عصبی می‌فرستند.' },
+            { id: 'c5-2', ch: 'ch5', num: 2, q: 'انواع اندام‌های حسی بدن را نام ببرید؟', a: 'حواس پنج‌گانه: بینایی (چشم)، شنوایی (گوش)، بویایی (بینی)، چشایی (زبان)، لامسه (پوست).' },
+            { id: 'c5-3', ch: 'ch5', num: 3, q: 'مرکز حسی بینایی بخش ....... قشر مخ است.', a: 'لوب پس‌سری (در قشر مخ).' },
+            { id: 'c5-4', ch: 'ch5', num: 4, q: 'مرکز حسی شنوایی بخش ....... قشر مخ است.', a: 'لوب گیجگاهی (در قشر مخ).' },
+            { id: 'c5-5', ch: 'ch5', num: 5, q: 'مرکز حسی بویایی بخش ....... نیمکره‌های مخ است.', a: 'بخش بویایی قشر مخ (لوب پیشانی).' },
+            { id: 'c5-6', ch: 'ch5', num: 6, q: 'چگونه اجسام و رنگ‌ها را می‌بینیم؟', a: 'نور به چشم برخورد کرده و تصویر جسم روی سلول‌های گیرنده شبکیه اثر می‌گذارد؛ پیام ایجادشده به بخش پس‌سری قشر مخ می‌رود و ما اجسام و رنگ‌ها را می‌بینیم.' },
+            { id: 'c5-7', ch: 'ch5', num: 7, q: 'سلول‌های لایه داخلی چشم (شبکیه) را نام ببرید؟', a: 'سلول‌های گیرنده نوری: استوانه‌ای و مخروطی.' },
+            { id: 'c5-8', ch: 'ch5', num: 8, q: 'عملکرد سلول‌های نوری چشم چگونه است؟', a: 'نور/تصویر را دریافت و به پیام عصبی تبدیل می‌کنند؛ سلول‌های استوانه‌ای به سیاه‌وسفید و سلول‌های مخروطی به رنگ‌ها حساس‌اند.' },
+            { id: 'c5-9', ch: 'ch5', num: 9, q: 'گیرنده‌های مخروطی به ۳ دسته تقسیم می‌شوند؛ آن‌ها را نام ببرید؟', a: 'حساس به رنگ‌های قرمز، سبز و آبی (RGB).' },
+            { id: 'c5-10', ch: 'ch5', num: 10, q: 'اجزای گوش را بنویسید؟', a: 'گوش خارجی: لاله گوش و مجرای گوش | گوش میانی: استخوان‌های کوچک گوش و شیپور استاش (به حلق راه دارد) | گوش داخلی: بخش حلزونی (عصبی/شنوایی) و مجرای نیم‌دایره‌ای.' },
+            { id: 'c5-11', ch: 'ch5', num: 11, q: 'چگونه صداهای مختلف را می‌شنویم؟', a: 'امواج صوتی وارد گوش شده، تقویت و منتقل می‌شوند و در بخش حلزونی به پیام عصبی تبدیل شده و به بخش شنوایی قشر مخ (لوب گیجگاهی) می‌روند.' },
+            { id: 'c5-12', ch: 'ch5', num: 12, q: 'عملکرد اجزای گوش چگونه است؟', a: 'گوش خارجی: دریافت امواج صوتی و انتقال به گوش میانی | گوش میانی: تقویت امواج صوتی و انتقال به گوش داخلی؛ شیپور استاش فشار هوا را در گوش میانی تنظیم می‌کند | گوش داخلی: بخش حلزونی پیام شنوایی می‌سازد و مجرای نیم‌دایره‌ای به حفظ تعادل کمک می‌کند.' },
+            { id: 'c5-13', ch: 'ch5', num: 13, q: 'از وجود بو در محیط چگونه آگاه می‌شویم؟', a: 'مولکول‌های بو وارد بینی شده، گیرنده‌های بویایی را تحریک می‌کنند و پیام عصبی به بخش بویایی قشر مخ (لوب پیشانی) می‌رود.' },
+            { id: 'c5-14', ch: 'ch5', num: 14, q: 'از وجود مزه در غذاها چگونه آگاه می‌شویم؟', a: 'مواد غذایی پس از حل شدن در بزاق دهان، گیرنده‌های چشایی را تحریک کرده و پیام عصبی به بخش چشایی قشر مخ می‌رود.' },
+            { id: 'c5-15', ch: 'ch5', num: 15, q: 'مزه‌های مختلف در کدام قسمت زبان احساس می‌شود؟', a: 'بخش‌های تلخی، ترشی، شوری و شیرینی روی زبان (بر اساس نمودار جایگاه مزه‌ها در جزوه).' },
+            { id: 'c5-16', ch: 'ch5', num: 16, q: 'گیرنده‌های حسی پوست را بنویسید؟', a: 'گیرنده‌های مربوط به درد، فشار، گرما و سرما (بیشترین گیرنده‌ها در نوک زبان و کف دست هستند).' },
+            { id: 'c5-17', ch: 'ch5', num: 17, q: 'نقش گیرنده‌های متفاوت پوست در سالم ماندن بدن را نام ببرید؟', a: 'درد: علامت هشدار برای پیدا کردن و رفع عامل آسیب‌زا | فشار: کمک به دوری ارادی از عوامل فشار آسیب‌رسان | گرما: کمک به خروج گرمای اضافی (تعریق) برای جلوگیری از آسیب به سلول‌ها | سرما: تنگ شدن رگ‌های سطح پوست و کند شدن جریان خون برای جلوگیری از هدررفت گرما.' },
+            { id: 'c5-18', ch: 'ch5', num: 18, q: 'وظیفه ماهیچه‌های ظریف کنار ریشه موها چیست؟', a: 'با انقباض (سیخ شدن موها) به جلوگیری از هدررفت گرمای بدن کمک می‌کنند.' },
+            { id: 'c5-19', ch: 'ch5', num: 19, q: 'اجزای لازم برای حرکت بدن را نام ببرید؟', a: 'ماهیچه‌ها و اسکلت (استخوان‌ها، غضروف‌ها، مفاصل، رباط‌ها و تاندون‌ها به همراه دستگاه عصبی).' },
+            { id: 'c5-20', ch: 'ch5', num: 20, q: 'دستگاه اسکلت چیست؟', a: 'مجموعه‌ای از استخوان‌ها، غضروف و اتصالات آن‌ها که از طریق بافت پیوندی به هم متصل هستند.' },
+            { id: 'c5-21', ch: 'ch5', num: 21, q: 'غضروف با جذب مواد معدنی مثل ....... و ....... به استخوان تبدیل می‌گردد.', a: 'کلسیم و فسفر.' },
+            { id: 'c5-22', ch: 'ch5', num: 22, q: 'استفاده از منابع غذایی که کلسیم و فسفر فراوانی دارند باعث می‌شود تا ....... نداشته باشیم.', a: 'ضعف/کمبود استخوانی (باعث می‌شود استخوان‌ها به‌خوبی تشکیل و محکم شوند).' },
+            { id: 'c5-23', ch: 'ch5', num: 23, q: 'دو نوع بافت استخوانی در بدن را نام ببرید؟', a: 'در جزوه به بافت استخوانی متراکم (در استخوان‌های دراز) و بخش‌های استخوانی اشاره شده است.' },
+            { id: 'c5-24', ch: 'ch5', num: 24, q: 'وظایف استخوان‌ها چیست؟', a: 'شکل و فرم دادن به بدن، محافظت از اندام‌های داخلی (مثل قلب و شش)، کمک به حرکت بدن توسط ماهیچه‌ها، تولید سلول‌های خونی در مغز استخوان.' },
+            { id: 'c5-25', ch: 'ch5', num: 25, q: 'غضروف چیست؟', a: 'بخش نرم و قابل‌انعطاف دستگاه اسکلتی است (انواع آن مثل ارتجاعی و فیبری در لاله گوش، نوک بینی و دیسک بین مهره‌ها وجود دارد).' },
+            { id: 'c5-26', ch: 'ch5', num: 26, q: 'وظیفه غضروف چیست؟', a: 'تسهیل حرکت استخوان‌ها در محل مفاصل، شکل‌دهی و انعطاف‌پذیری در بخش‌هایی مثل گوش، بینی و ستون مهره‌ها.' },
+            { id: 'c5-27', ch: 'ch5', num: 27, q: 'غضروف رگ و خون ندارد به همین دلیل ....... نمی‌شود.', a: 'به‌سختی/کندتر ترمیم می‌شود (در جزوه آمده که غضروف رگ خونی ندارد و به همین دلیل در ترمیم آن محدودیت وجود دارد).' },
+            { id: 'c5-28', ch: 'ch5', num: 28, q: 'مفصل چیست؟', a: 'محل اتصال استخوان‌ها به یکدیگر.' },
+            { id: 'c5-29', ch: 'ch5', num: 29, q: 'رباط چیست؟', a: 'رابط بین دو استخوان است.' },
+            { id: 'c5-30', ch: 'ch5', num: 30, q: 'انواع مفاصل از نظر حرکت را نام ببرید؟', a: 'در جزوه برگه ۱۳ فقط به حرکت و انقباض و انبساط اشاره شده و دسته‌بندی کامل انواع مفاصل نیامده است.' },
+            { id: 'c5-31', ch: 'ch5', num: 31, q: 'منظور از ماهیچه چیست؟', a: 'اندامی از جنس پروتئین که از اجتماع رشته‌های ماهیچه‌ای (متشکل از سلول‌های ماهیچه‌ای متصل به هم با بافت پیوندی) تشکیل شده و با انقباض و انبساط باعث حرکت می‌شود.' },
+            { id: 'c5-32', ch: 'ch5', num: 32, q: 'انواع حرکت بدن را نام ببرید؟', a: 'در جزوه به فعالیت‌های حرکتی و انقباض و انبساط ماهیچه‌ها اشاره شده است.' },
+            { id: 'c5-33', ch: 'ch5', num: 33, q: 'ویژگی سلول‌های ماهیچه‌ای را بنویسید؟', a: 'درازا و باریکی، داشتن رشته‌های پروتئینی درون آن‌ها که قابلیت انقباض و کوتاه شدن دارند و اتصالشان به هم از طریق بافت پیوندی.' },
+            { id: 'c5-34', ch: 'ch5', num: 34, q: 'زردپی (تاندون) چیست؟', a: 'طناب محکم از جنس بافت پیوندی است که ماهیچه را به استخوان متصل می‌کند.' },
+            { id: 'c5-35', ch: 'ch5', num: 35, q: 'بزرگ‌ترین زردپی بدن است که در پشت ساق پا قرار دارد.', a: 'زردپی آشیل.' },
+            { id: 'c5-36', ch: 'ch5', num: 36, q: 'عمل متقابل ماهیچه‌ها چگونه است؟', a: 'ماهیچه‌ها به‌صورت جفت‌جفت و متقابل کار می‌کنند؛ وقتی یکی منقبض می‌شود، دیگری منبسط می‌شود تا حرکت انجام گیرد.' },
+
+            // Chapter 6: 32 questions
+            { id: 'c6-1', ch: 'ch6', num: 1, q: 'دستگاه هورمونی چیست؟', a: 'گروهی از غدد و سلول‌هایی که هورمون تولید می‌کنند.' },
+            { id: 'c6-2', ch: 'ch6', num: 2, q: 'هورمون چیست؟', a: 'ترکیبات شیمیایی هستند که توسط غدد مختلف ترشح شده و وارد خون می‌شوند تا به سمت اندام هدف بروند و فعالیت‌ها را تنظیم کنند.' },
+            { id: 'c6-3', ch: 'ch6', num: 3, q: 'ویژگی هورمون‌ها را نام ببرید؟', a: 'دارای اندام هدف خاص هستند، وارد خون می‌شوند و به سمت اندام هدف می‌روند، به مقدار معین و متناسب فعالیت‌ها را تنظیم می‌کنند.' },
+            { id: 'c6-4', ch: 'ch6', num: 4, q: 'اندام هدف چیست؟', a: 'اندامی که هورمون روی آن اثر می‌گذارد.' },
+            { id: 'c6-5', ch: 'ch6', num: 5, q: 'دستگاه هورمونی اعمال مختلفی در بدن انجام می‌دهد؛ نام ببرید؟', a: 'تنظیم رشد، تنظیم سوخت‌وساز بدن، تنظیم قند و کلسیم خون، واکنش به استرس و تغییرات بلوغ/جنسی.' },
+            { id: 'c6-6', ch: 'ch6', num: 6, q: 'عملکرد هورمون رشد را توضیح دهید؟', a: 'توسط غده هیپوفیز ترشح می‌شود و روی رشد استخوان‌ها (به‌ویژه صفحات رشد استخوان‌های بلند تا حدود ۲۰ سالگی) و رشد بدن اثر می‌گذارد؛ کم یا زیاد بودن آن باعث کوتاهی یا بلندی غیرعادی قد می‌شود.' },
+            { id: 'c6-7', ch: 'ch6', num: 7, q: 'غده هیپوفیز در کجا قرار دارد؟', a: 'در زیر مغز قرار دارد (غده فرمانده).' },
+            { id: 'c6-8', ch: 'ch6', num: 8, q: 'رشد قد تا حدود ....... سالگی ادامه دارد.', a: '۲۰ سالگی.' },
+            { id: 'c6-9', ch: 'ch6', num: 9, q: 'عوامل مختلف بر میزان رشد را بنویسید؟', a: 'عوامل ژنتیکی، تغذیه، ورزش و ترشح هورمون رشد.' },
+            { id: 'c6-10', ch: 'ch6', num: 10, q: 'غده تیروئید در ....... قرار دارد.', a: 'زیر حنجره و بالای نای.' },
+            { id: 'c6-11', ch: 'ch6', num: 11, q: 'عملکرد هورمون‌های غده تیروئید چیست؟', a: 'تنظیم سوخت‌وساز (متابولیسم)، تولید و ذخیره انرژی در سلول‌ها و اثر بر اندام‌هایی مثل قلب، رگ‌ها، پوست و کبد.' },
+            { id: 'c6-12', ch: 'ch6', num: 12, q: 'وظیفه هورمون غده تیروئید در دوران‌های مختلف زندگی انسان را بنویسید؟', a: 'دوران کودکی: نقش مهم در رشد دستگاه عصبی و رشد اندام‌ها (کمبود آن باعث کاهش رشد عصبی و عقب‌ماندگی ذهنی می‌شود) | بزرگ‌سالی: کمک به حفظ هوشیاری و تنظیم سوخت‌وساز.' },
+            { id: 'c6-13', ch: 'ch6', num: 13, q: 'در ساخته شدن هورمون‌های غده تیروئید کدام عنصر نقش فراوان دارد؟', a: 'عنصر ید.' },
+            { id: 'c6-14', ch: 'ch6', num: 14, q: 'غده تیروئید عنصر ید را از چه غذاهایی و از چه طریقی دریافت می‌کند؟', a: 'از طریق غذاهای دریایی (مثل ماهی) و نمک یددار (وارد خون شده و توسط تیروئید جذب می‌شود).' },
+            { id: 'c6-15', ch: 'ch6', num: 15, q: 'علائم کم‌کاری تیروئید را نام ببرید؟', a: 'کاهش سرعت سوخت‌وساز و فعالیت‌ها؛ در کودکی می‌تواند به اختلال رشد عصبی و ذهنی منجر شود.' },
+            { id: 'c6-16', ch: 'ch6', num: 16, q: 'علائم پرکاری تیروئید را نام ببرید؟', a: 'افزایش سوخت‌وساز و فعالیت‌هایی مثل ضربان قلب و تعرق.' },
+            { id: 'c6-17', ch: 'ch6', num: 17, q: 'نقش کلسیم در بدن چیست؟', a: 'کمک به استحکام استخوان‌ها و دندان‌ها و عملکرد صحیح اعصاب، ماهیچه‌ها و قلب.' },
+            { id: 'c6-18', ch: 'ch6', num: 18, q: 'وظیفه هورمون پاراتیروئید چیست؟', a: 'تنظیم مقدار کلسیم خون و کمک به حفظ سطح مناسب کلسیم برای استخوان، اعصاب و ماهیچه‌ها.' },
+            { id: 'c6-19', ch: 'ch6', num: 19, q: 'تنظیم کلسیم خون به‌وسیله هورمون غده پاراتیروئید چگونه است؟', a: 'هورمون پاراتیروئید (PTH) باعث افزایش کلسیم خون می‌شود (در مقابل، کلسی‌تونین کاهنده کلسیم خون است و اندام‌های هدف استخوان، روده و کلیه هستند).' },
+            { id: 'c6-20', ch: 'ch6', num: 20, q: 'قند خون توسط چند غده تنظیم می‌شود؛ نام ببرید؟', a: 'نقش اصلی با غده پانکراس (لوزالمعده) از طریق انسولین و گلوکاگون است و کبد اندام هدف اصلی است (کورتیزول فوق‌کلیه در زمان استرس و تیروئید نیز اثر دارند).' },
+            { id: 'c6-21', ch: 'ch6', num: 21, q: 'انواع دیابت کدام است؛ نام ببرید؟', a: 'دیابت نوع ۱ (ارثی / جوانی) و دیابت نوع ۲ (بزرگ‌سالی).' },
+            { id: 'c6-22', ch: 'ch6', num: 22, q: 'هورمون‌های غده پانکراس (لوزالمعده) را نام ببرید؟', a: 'انسولین و گلوکاگون.' },
+            { id: 'c6-23', ch: 'ch6', num: 23, q: 'عملکرد هورمون زیادکننده قند (گلوکاگون) چگونه است؟', a: 'در هنگام گرسنگی روی سلول‌های کبد اثر گذاشته و باعث تجزیه گلیکوژن و افزایش قند خون می‌شود.' },
+            { id: 'c6-24', ch: 'ch6', num: 24, q: 'عملکرد هورمون کاهنده قند (انسولین) چگونه است؟', a: 'هنگام خوردن غذا باعث می‌شود سلول‌های کبد گلوکز را از خون جذب کنند و در نتیجه قند خون کاهش یابد.' },
+            { id: 'c6-25', ch: 'ch6', num: 25, q: 'وظیفه چندگانه غده فوق‌کلیه را نام ببرید؟', a: 'واکنش بدن به استرس و تنظیم هورمون‌ها؛ بخش قشری کورتیزول (افزایش قند در خون هنگام فشار روانی/جسمی) و بخش مرکزی آدرنالین ترشح می‌کند.' },
+            { id: 'c6-26', ch: 'ch6', num: 26, q: 'انواع غدد جنسی در انسان را نام ببرید؟', a: 'بیضه‌ها (در مرد) و تخمدان‌ها (در زن).' },
+            { id: 'c6-27', ch: 'ch6', num: 27, q: 'عملکرد تخمدان‌ها را توضیح دهید؟', a: 'تولید سلول جنسی ماده (تخمک) و ترشح هورمون‌های جنسی زنانه.' },
+            { id: 'c6-28', ch: 'ch6', num: 28, q: 'نقش هورمون‌های استروژن و پروژسترون چیست؟', a: 'هورمون‌های جنسی زنانه که در تغییرات بلوغ و بروز صفات ثانویه جنسی در زنان (مثل رشد استخوان لگن، رشد سینه‌ها و...) نقش دارند.' },
+            { id: 'c6-29', ch: 'ch6', num: 29, q: 'عملکرد بیضه‌ها را توضیح دهید؟', a: 'تولید سلول جنسی نر (اسپرم) و ترشح هورمون جنسی مردانه.' },
+            { id: 'c6-30', ch: 'ch6', num: 30, q: 'نقش تستوسترون چیست؟', a: 'هورمون جنسی مردانه که باعث تغییرات بلوغ و بروز صفات ثانویه جنسی در مردان (مثل بم شدن صدا، رویش مو، جوش پوستی و افزایش حجم عضلات) می‌شود.' },
+            { id: 'c6-31', ch: 'ch6', num: 31, q: 'در مردان بعد از دوران بلوغ اسپرم زیادی تولید می‌شود ولی در خانم‌ها از دوران بلوغ هر ماه ....... تخمک از تخمدان‌ها آزاد می‌شود.', a: '۱ تا ۲ تخمک.' },
+            { id: 'c6-32', ch: 'ch6', num: 32, q: 'خودتنظیمی چیست؟', a: 'توانایی دستگاه هورمونی برای تنظیم میزان ترشح هورمون‌ها متناسب با نیاز بدن؛ اگر افزایش یابد خودتنظیمی مثبت و اگر کاهش یابد خودتنظیمی منفی است.' }
+        ];
+
+        // --- State & Storage ---
+        const STORAGE_KEY = 'bio8_exam_prep_v1';
+        let userState = {
+            statuses: {}, // id -> 'learned' | 'review'
+            bookmarks: {}, // id -> true
+            darkMode: false
+        };
+        let currentTab = 'dashboard';
+
+        // Flashcard state
+        let fcDeck = [];
+        let fcIndex = 0;
+        let fcLearnedCount = 0;
+        let fcReviewCount = 0;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    userState = { ...userState, ...parsed };
+                }
+            } catch (e) {
+                console.error('Error loading state:', e);
+            }
+            if (userState.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+            } catch (e) {
+                console.error('Error saving state:', e);
+            }
+            updateDashboardStats();
+        }
+
+        function toggleDarkMode() {
+            userState.darkMode = !userState.darkMode;
+            document.documentElement.classList.toggle('dark', userState.darkMode);
+            saveState();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+
+        // --- Tabs ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+            const tabs = ['dashboard', 'ch5', 'ch6', 'nervous', 'flashcard'];
+            tabs.forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabId) {
+                    view.classList.remove('hidden');
+                    btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+                } else {
+                    view.classList.add('hidden');
+                    btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+                }
+            });
+
+            const searchBar = document.getElementById('search-filter-bar');
+            if (tabId === 'nervous' || tabId === 'flashcard') {
+                searchBar.classList.add('hidden');
+            } else {
+                searchBar.classList.remove('hidden');
+            }
+
+            if (tabId === 'flashcard') {
+                initFlashcards();
+            } else {
+                handleSearch();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Render Question Card ---
+        function createQuestionCardHTML(item) {
+            const status = userState.statuses[item.id] || '';
+            const isBookmarked = !!userState.bookmarks[item.id];
+            const chLabel = item.ch === 'ch5' ? 'فصل ۵' : 'فصل ۶';
+            const chColor = item.ch === 'ch5'
+                ? 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
+                : 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
+
+            let borderClass = 'border-slate-200 dark:border-slate-800';
+            if (status === 'learned') borderClass = 'border-emerald-300 dark:border-emerald-700';
+            if (status === 'review') borderClass = 'border-amber-300 dark:border-amber-700';
+
+            return `
+                <div class="q-card bg-white dark:bg-slate-900 rounded-2xl border ${borderClass} shadow-sm transition hover:shadow-md print-break" data-id="${item.id}">
+                    <div class="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer" onclick="toggleAccordion('${item.id}')">
+                        <div class="flex items-start gap-3 flex-1">
+                            <span class="shrink-0 w-8 h-8 rounded-lg ${chColor} font-bold text-sm flex items-center justify-center mt-0.5">${item.num}</span>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${chColor}">${chLabel}</span>
+                                    ${status === 'learned' ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">✅ یاد گرفتم</span>' : ''}
+                                    ${status === 'review' ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">🔄 نیاز به مرور</span>' : ''}
+                                </div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0 no-print">
+                            <button onclick="event.stopPropagation(); toggleBookmark('${item.id}')" title="نشانه‌گذاری" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition text-lg">
+                                ${isBookmarked ? '⭐' : '☆'}
+                            </button>
+                            <svg id="icon-${item.id}" class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div id="content-${item.id}" class="accordion-content max-h-0 opacity-0">
+                        <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800">
+                            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed mb-3">
+                                <strong class="text-teal-600 dark:text-teal-400 ml-1">پاسخ:</strong> ${item.a}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 no-print">
+                                <button onclick="setQuestionStatus('${item.id}', 'learned')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${status === 'learned' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300'}">
+                                    <span>✅</span> یاد گرفتم
+                                </button>
+                                <button onclick="setQuestionStatus('${item.id}', 'review')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${status === 'review' ? 'bg-amber-500 text-white' : 'bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300'}">
+                                    <span>🔄</span> نیاز به مرور
+                                </button>
+                                ${status ? `<button onclick="setQuestionStatus('${item.id}', '')" class="px-3 py-1.5 rounded-xl text-xs text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">پاک کردن وضعیت</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            if (!content) return;
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+            if (isOpen) {
+                content.style.maxHeight = '0px';
+                content.classList.add('opacity-0');
+                icon?.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + 40 + 'px';
+                content.classList.remove('opacity-0');
+                icon?.classList.add('rotate-180');
+            }
+        }
+
+        function toggleAllAccordions(open) {
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                const id = el.id.replace('content-', '');
+                const icon = document.getElementById(`icon-${id}`);
+                if (open) {
+                    el.style.maxHeight = el.scrollHeight + 40 + 'px';
+                    el.classList.remove('opacity-0');
+                    icon?.classList.add('rotate-180');
+                } else {
+                    el.style.maxHeight = '0px';
+                    el.classList.add('opacity-0');
+                    icon?.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        function setQuestionStatus(id, status) {
+            if (!status) {
+                delete userState.statuses[id];
+            } else {
+                userState.statuses[id] = status;
+                showToast(status === 'learned' ? 'عالی! به‌عنوان «یادگرفته» ثبت شد.' : 'برای مرور مجدد علامت‌گذاری شد.');
+            }
+            saveState();
+            handleSearch();
+        }
+
+        function toggleBookmark(id) {
+            if (userState.bookmarks[id]) {
+                delete userState.bookmarks[id];
+                showToast('از نشانه‌گذاری‌ها حذف شد.');
+            } else {
+                userState.bookmarks[id] = true;
+                showToast('به سؤالات مهم نشانه‌گذاری‌شده اضافه شد ⭐');
+            }
+            saveState();
+            handleSearch();
+        }
+
+        // --- Search & Filter ---
+        function filterQuestions(list) {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+
+            return list.filter(item => {
+                const matchesQuery = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query);
+                if (!matchesQuery) return false;
+
+                const st = userState.statuses[item.id] || '';
+                const bm = !!userState.bookmarks[item.id];
+                if (statusFilter === 'learned') return st === 'learned';
+                if (statusFilter === 'review') return st === 'review';
+                if (statusFilter === 'bookmarked') return bm;
+                if (statusFilter === 'unmarked') return !st;
+                return true;
+            });
+        }
+
+        function renderEmptyState() {
+            return `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">
+                <div class="text-3xl mb-2">🔍</div>
+                هیچ سؤالی با این فیلتر یا عبارت جستجو پیدا نشد.
+            </div>`;
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('search-input').value.trim();
+            const statusFilter = document.getElementById('status-filter').value;
+
+            // Render Dashboard search results if active
+            const dashResBox = document.getElementById('dashboard-search-results');
+            const dashResList = document.getElementById('dashboard-results-list');
+            if (currentTab === 'dashboard' && (query || statusFilter !== 'all')) {
+                const filtered = filterQuestions(questionsData);
+                dashResBox.classList.remove('hidden');
+                dashResList.innerHTML = filtered.length ? filtered.map(createQuestionCardHTML).join('') : renderEmptyState();
+            } else {
+                dashResBox.classList.add('hidden');
+            }
+
+            // Render Chapter 5
+            const ch5List = filterQuestions(questionsData.filter(x => x.ch === 'ch5'));
+            document.getElementById('ch5-list').innerHTML = ch5List.length ? ch5List.map(createQuestionCardHTML).join('') : renderEmptyState();
+
+            // Render Chapter 6
+            const ch6List = filterQuestions(questionsData.filter(x => x.ch === 'ch6'));
+            document.getElementById('ch6-list').innerHTML = ch6List.length ? ch6List.map(createQuestionCardHTML).join('') : renderEmptyState();
+        }
+
+        // --- Dashboard Stats ---
+        function updateDashboardStats() {
+            const total = questionsData.length;
+            let learned = 0, review = 0, bookmarked = 0;
+            let ch5Learned = 0, ch6Learned = 0;
+
+            questionsData.forEach(item => {
+                const st = userState.statuses[item.id];
+                if (st === 'learned') {
+                    learned++;
+                    if (item.ch === 'ch5') ch5Learned++;
+                    if (item.ch === 'ch6') ch6Learned++;
+                }
+                if (st === 'review') review++;
+                if (userState.bookmarks[item.id]) bookmarked++;
+            });
+
+            const percent = total ? Math.round((learned / total) * 100) : 0;
+            document.getElementById('stat-percent').textContent = percent + '%';
+            document.getElementById('stat-progress-bar').style.width = percent + '%';
+            document.getElementById('stat-learned').textContent = learned;
+            document.getElementById('stat-review').textContent = review;
+            document.getElementById('stat-bookmarked').textContent = bookmarked;
+            document.getElementById('ch5-progress-text').textContent = `${ch5Learned} از ۳۶ یادگرفته`;
+            document.getElementById('ch6-progress-text').textContent = `${ch6Learned} از ۳۲ یادگرفته`;
+        }
+
+        function resetProgress() {
+            userState.statuses = {};
+            userState.bookmarks = {};
+            saveState();
+            handleSearch();
+            showToast('پیشرفت مطالعه پاک شد.');
+        }
+
+        // --- Flashcard / Exam Mode ---
+        function initFlashcards() {
+            const mode = document.getElementById('fc-chapter-select').value;
+            if (mode === 'ch5') fcDeck = questionsData.filter(x => x.ch === 'ch5');
+            else if (mode === 'ch6') fcDeck = questionsData.filter(x => x.ch === 'ch6');
+            else if (mode === 'review') fcDeck = questionsData.filter(x => userState.statuses[x.id] === 'review');
+            else fcDeck = [...questionsData];
+
+            fcIndex = 0;
+            fcLearnedCount = 0;
+            fcReviewCount = 0;
+
+            const activeArea = document.getElementById('fc-active-area');
+            const resultArea = document.getElementById('fc-result-area');
+
+            if (fcDeck.length === 0) {
+                activeArea.classList.add('hidden');
+                resultArea.classList.remove('hidden');
+                document.getElementById('fc-final-text').textContent = 'در این دسته فعلاً سؤالی وجود ندارد. می‌توانید فیلتر را روی «همه سؤالات» بگذارید.';
+                document.getElementById('fc-final-score').textContent = '—';
+                return;
+            }
+
+            activeArea.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = fcDeck[fcIndex];
+            document.getElementById('fc-inner').classList.remove('is-flipped');
+            document.getElementById('fc-badge').textContent = card.ch === 'ch5' ? `فصل ۵ • سؤال ${card.num}` : `فصل ۶ • سؤال ${card.num}`;
+            document.getElementById('fc-question').textContent = card.q;
+            document.getElementById('fc-answer').textContent = card.a;
+            document.getElementById('fc-counter').textContent = `سؤال ${fcIndex + 1} از ${fcDeck.length}`;
+            document.getElementById('fc-score-badge').textContent = `بلدم: ${fcLearnedCount} | مرور: ${fcReviewCount}`;
+            document.getElementById('fc-progress-bar').style.width = `${((fcIndex) / fcDeck.length) * 100}%`;
+        }
+
+        function flipCard() {
+            document.getElementById('fc-inner').classList.toggle('is-flipped');
+        }
+
+        function markFlashcard(status) {
+            const card = fcDeck[fcIndex];
+            userState.statuses[card.id] = status;
+            if (status === 'learned') fcLearnedCount++;
+            else fcReviewCount++;
+            saveState();
+
+            fcIndex++;
+            if (fcIndex >= fcDeck.length) {
+                document.getElementById('fc-active-area').classList.add('hidden');
+                document.getElementById('fc-result-area').classList.remove('hidden');
+                const pct = Math.round((fcLearnedCount / fcDeck.length) * 100);
+                document.getElementById('fc-final-score').textContent = `${pct}%`;
+                document.getElementById('fc-final-text').textContent = `شما به ${fcLearnedCount} سؤال از ${fcDeck.length} سؤال مسلط بودید و ${fcReviewCount} سؤال برای مرور مجدد ثبت شد.`;
+            } else {
+                renderFlashcard();
+            }
+        }
+
+        // --- Init ---
+        window.onload = function () {
+            loadState();
+            updateDashboardStats();
+            handleSearch();
+        };
+    </script>
+</body>
+</html>
